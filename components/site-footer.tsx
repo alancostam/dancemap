@@ -11,8 +11,11 @@ export async function SiteFooter() {
       <div className="pt-4">
         <p className="font-bold uppercase">{copy.brand.name}</p>
         <p className="text-black/60">
-          {copy.brand.tagline}
-          <span aria-hidden="true" className="px-2">•</span>
+          {/* No desktop o slogan já está no pé da barra lateral: aqui só no celular. */}
+          <span className="lg:hidden">
+            {copy.brand.tagline}
+            <span aria-hidden="true" className="px-2">•</span>
+          </span>
           {copy.footer.tickets}
         </p>
       </div>
