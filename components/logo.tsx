@@ -1,10 +1,10 @@
 import { LOGO_PATH, LOGO_SYMBOL_VIEWBOX, LOGO_VIEWBOX } from "@/lib/logo-path";
 
-/** Logo DanceMap em vetor; herda a cor do texto (use text-sage sobre o verde). */
+/** Logo Dance Map em vetor; herda a cor do texto (use text-sage sobre o verde). */
 export function Logo({
   className = "",
   symbolOnly = false,
-  title = "DanceMap",
+  title = "Dance Map",
 }: {
   className?: string;
   symbolOnly?: boolean;

@@ -1,7 +1,7 @@
 /** Textos da interface pública, em PT-BR. */
 export const copy = {
   brand: {
-    name: "DanceMap",
+    name: "Dance Map",
     tagline: "Nosso destino é a pista",
     description:
       "Descubra festas, clubes e festivais de música eletrônica pelo Brasil: mapa, agenda e ingressos pelos canais oficiais.",
@@ -101,7 +101,7 @@ export const copy = {
     buy: "Comprar no site oficial",
     buyOffer: "Usar oferta no site oficial",
     share: "Compartilhar no WhatsApp",
-    openInMap: "Ver no mapa do DanceMap",
+    openInMap: "Ver no mapa do Dance Map",
     officialLinks: "Redes oficiais",
     related: "Próximos eventos relacionados",
     seeAgenda: "Ver agenda completa",
@@ -118,7 +118,7 @@ export const copy = {
   },
   footer: {
     tickets: "Ingressos sempre pelos canais oficiais de cada evento.",
-    citiesTitle: "DanceMap pelo Brasil",
+    citiesTitle: "Dance Map pelo Brasil",
   },
   demo: {
     badge: "Demonstração",

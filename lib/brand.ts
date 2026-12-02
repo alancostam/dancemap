@@ -1,5 +1,5 @@
 /**
- * Paleta oficial do DanceMap. Além destas, só preto e branco puros.
+ * Paleta oficial do Dance Map. Além destas, só preto e branco puros.
  * Verde: superfícies de marca (cabeçalho, rodapé, mapa). Sálvia: a logo sobre
  * o verde e, no conteúdo, o destaque de ofertas.
  */

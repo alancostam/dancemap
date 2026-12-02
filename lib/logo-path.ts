@@ -1,4 +1,4 @@
-// Traçado vetorial da logo DanceMap (gerado a partir da arte oficial).
+// Traçado vetorial da logo Dance Map (gerado a partir da arte oficial).
 // Coordenadas no viewBox "0 0 3396 920"; o símbolo ocupa x ≈ 2700–3370.
 export const LOGO_VIEWBOX = "0 0 3396 920";
 export const LOGO_SYMBOL_VIEWBOX = "2600 0 880 920";

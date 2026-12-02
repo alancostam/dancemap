@@ -4,7 +4,7 @@ import { getEventBySlug, getEventSlugs } from "@/lib/data";
 import { formatWhenShort, genresLine, placeLine } from "@/lib/event-format";
 import { ogFonts, OgLogo, ogFrame } from "@/lib/og-brand";
 
-export const alt = "Arte do evento no DanceMap";
+export const alt = "Arte do evento no Dance Map";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

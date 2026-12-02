@@ -1,4 +1,4 @@
-# DanceMap
+# Dance Map
 
 Descoberta de eventos de música eletrônica no Brasil. Regras do projeto em [`CLAUDE.md`](./CLAUDE.md).
 

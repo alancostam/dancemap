@@ -2,7 +2,7 @@ import { copy } from "@/lib/copy";
 import { getCities, getCityBySlug } from "@/lib/data";
 import { landingOgImage, ogSize } from "@/lib/og-landing";
 
-export const alt = "Eventos de música eletrônica na cidade, no DanceMap";
+export const alt = "Eventos de música eletrônica na cidade, no Dance Map";
 export const size = ogSize;
 export const contentType = "image/png";
 

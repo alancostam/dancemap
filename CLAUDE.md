@@ -1,9 +1,10 @@
-# DanceMap (Z Nite)
+# Dance Map (Z Nite)
 
 Plataforma de descoberta de eventos de música eletrônica no Brasil: mapa interativo, agenda nacional e ofertas de ingressos. Deve parecer um produto cultural editorial, não um site de ingressos.
 
 ## Regras que valem sempre
 
+- O nome da marca é **Dance Map**, sempre assim: duas palavras, separadas, com iniciais maiúsculas (em caixa alta: DANCE MAP). Nunca "DanceMap", "Dancemap" ou "dance map" em texto da interface, metadados ou imagens.
 - Interface pública 100% em português do Brasil. Datas no formato brasileiro (`08 dez`, `08/12/2026`), fuso `America/Sao_Paulo`, valores em BRL (`R$ 60`, `a partir de R$ 120`).
 - Descoberta pública nunca exige cadastro.
 - Mobile first. Toda tela é testada primeiro em 375px de largura.
