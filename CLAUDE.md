@@ -1,0 +1,58 @@
+# DanceMap (Z Nite)
+
+Plataforma de descoberta de eventos de música eletrônica no Brasil: mapa interativo, agenda nacional e ofertas de ingressos. Deve parecer um produto cultural editorial, não um site de ingressos.
+
+## Regras que valem sempre
+
+- Interface pública 100% em português do Brasil. Datas no formato brasileiro (`08 dez`, `08/12/2026`), fuso `America/Sao_Paulo`, valores em BRL (`R$ 60`, `a partir de R$ 120`).
+- Descoberta pública nunca exige cadastro.
+- Mobile first. Toda tela é testada primeiro em 375px de largura.
+- Dados de demonstração: todo registro fictício tem `is_demo = true` e a interface mostra isso de forma visível (selo "Demonstração" no card e na página do evento, e um aviso discreto no rodapé enquanto houver dados demo). Nunca apresentar evento, oferta ou disponibilidade fictícia como informação verificada.
+- Compra de ingresso sempre por link externo oficial, passando por `/r/[offerId]` ou `/r/evento/[eventId]` para registrar o clique. Sem pagamento interno.
+- Descrição de evento curta e objetiva: no máximo 800 caracteres (`DESCRIPTION_MAX_LENGTH` em `lib/data.ts`; o build falha se algum evento passar disso). Texto próprio, informativo, sem hipérbole e sem copiar legendas de divulgação.
+- Não gerar páginas de SEO vazias: página de cidade ou gênero só é indexável com pelo menos 3 eventos futuros; abaixo disso, `noindex`.
+
+## Stack
+
+- Next.js (App Router, TypeScript, Server Components por padrão)
+- Tailwind CSS
+- Supabase (Postgres + Auth + Row Level Security). Schema em `supabase/schema.sql`.
+- Mapbox GL JS via `react-map-gl`, com clustering nativo. Token em `NEXT_PUBLIC_MAPBOX_TOKEN`.
+- Deploy na Vercel.
+
+Enquanto o Supabase não estiver configurado, a camada de dados lê `data/demo-events.json`. Todo acesso a dados passa por `lib/data.ts`, para que a troca para o Supabase mude só esse arquivo.
+
+## Estrutura de rotas
+
+- `/` Explorar: mapa como interface principal, alternância mapa/lista, filtros de data, cidade e gênero persistidos na URL (query string).
+- `/agenda` lista cronológica com filtros: hoje, amanhã, este fim de semana, próximos 7/30 dias; cidade e UF; gênero; artista; venue/festival/organizador; gratuito ou pago; com oferta.
+- `/oportunidades` ofertas ativas (desconto, lote especial, código, tempo limitado, cortesia autorizada, campanha de parceiro).
+- `/evento/[slug]` página do evento: arte, data e horário, cidade, venue e endereço, mini mapa, descrição, line-up, gêneros, organizador, redes oficiais, link oficial de ingresso, ofertas com validade, eventos relacionados e próximos.
+- `/cidade/[slug]`, `/genero/[slug]` landing pages dinâmicas (regra de indexação acima).
+- `/organizadores` apresentação + formulário simples de envio de evento (vai para a fila de validação).
+- `/admin` área restrita (papel `admin`): eventos ativos, pendentes, atualizados e cancelados; criação e edição; fila de validação; distribuição geográfica.
+
+## SEO e compartilhamento
+
+- `generateMetadata` em toda página de evento, cidade e gênero, com Open Graph e imagem gerada (`opengraph-image.tsx`).
+- JSON-LD `MusicEvent` na página do evento.
+- Botão de compartilhar no WhatsApp (`https://wa.me/?text=`) com título, data, cidade e URL.
+- `sitemap.ts` e `robots.ts` respeitando a regra de páginas vazias.
+
+## Identidade visual
+
+Referências: design editorial contemporâneo, plataformas culturais digitais, cartografia sofisticada. Minimalismo com personalidade, tipografia forte, cor usada com função.
+
+Evitar: neon em excesso, clichês de balada futurista, cara de template de marketplace ou de site de ingressos, elementos decorativos sem função, estética de dashboard nas páginas públicas.
+
+O mapa é parte central da identidade: estilo Mapbox customizado, discreto, que deixe os marcadores e a arte dos eventos em primeiro plano. Ofertas destacadas com uma cor de acento única, usada só para isso.
+
+## Fases
+
+Fase atual: **Fase 1 (MVP)**. Não implementar marketplace completo, contas de organizador, importação automática ou personalização antes da hora; apenas deixar o schema e a estrutura prontos para isso.
+
+## Convenções
+
+- Componentes em `components/`, sem bibliotecas de UI prontas que imponham estética de template.
+- Textos da interface centralizados em `lib/copy.ts`, em PT-BR, sem hipérbole.
+- Antes de concluir uma tarefa: `npm run build` sem erros e verificação visual em mobile e desktop.

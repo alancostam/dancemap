@@ -1,0 +1,119 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useTransition } from "react";
+import { copy } from "@/lib/copy";
+import { DATE_PRESETS, exploreHref, type ExploreState } from "@/lib/filters";
+import type { City, DatePreset, Genre } from "@/lib/types";
+
+export function ExploreFilters({
+  state,
+  cities,
+  genres,
+}: {
+  state: ExploreState;
+  cities: City[];
+  genres: Genre[];
+}) {
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
+
+  const go = (patch: Partial<ExploreState>) => {
+    const href = exploreHref({ ...state, evento: undefined, ...patch });
+    startTransition(() => router.push(href, { scroll: false }));
+  };
+
+  const chip = (active: boolean) =>
+    `shrink-0 rounded-full border px-3 py-1.5 text-sm transition-colors ${
+      active
+        ? "border-ink bg-ink text-paper"
+        : "border-line bg-surface text-ink hover:border-ink"
+    }`;
+
+  const select =
+    "w-full appearance-none rounded-full border border-line bg-surface py-1.5 pl-3 pr-8 text-sm text-ink hover:border-ink focus:border-ink focus:outline-none";
+
+  return (
+    <div
+      role="group"
+      aria-label={copy.filters.label}
+      aria-busy={pending}
+      className={`flex flex-col gap-2 md:flex-row md:items-center ${pending ? "opacity-70" : ""}`}
+    >
+      <div
+        className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 md:mx-0 md:px-0"
+        role="radiogroup"
+        aria-label={copy.filters.date}
+      >
+        <button
+          type="button"
+          role="radio"
+          aria-checked={!state.data}
+          className={chip(!state.data)}
+          onClick={() => go({ data: undefined })}
+        >
+          {copy.filters.anyDate}
+        </button>
+        {DATE_PRESETS.map((p: DatePreset) => (
+          <button
+            key={p}
+            type="button"
+            role="radio"
+            aria-checked={state.data === p}
+            className={chip(state.data === p)}
+            onClick={() => go({ data: state.data === p ? undefined : p })}
+          >
+            {copy.filters.presets[p]}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-2 gap-1.5 md:flex md:shrink-0">
+        <label className="relative">
+          <span className="sr-only">{copy.filters.city}</span>
+          <select
+            className={select}
+            value={state.cidade ?? ""}
+            onChange={(e) => go({ cidade: e.target.value || undefined })}
+          >
+            <option value="">{copy.filters.anyCity}</option>
+            {cities.map((c) => (
+              <option key={c.slug} value={c.slug}>
+                {c.name} · {c.uf}
+              </option>
+            ))}
+          </select>
+          <Caret />
+        </label>
+        <label className="relative">
+          <span className="sr-only">{copy.filters.genre}</span>
+          <select
+            className={select}
+            value={state.genero ?? ""}
+            onChange={(e) => go({ genero: e.target.value || undefined })}
+          >
+            <option value="">{copy.filters.anyGenre}</option>
+            {genres.map((g) => (
+              <option key={g.slug} value={g.slug}>
+                {g.name}
+              </option>
+            ))}
+          </select>
+          <Caret />
+        </label>
+      </div>
+    </div>
+  );
+}
+
+function Caret() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 10 6"
+      className="pointer-events-none absolute right-3 top-1/2 h-1.5 w-2.5 -translate-y-1/2"
+    >
+      <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}

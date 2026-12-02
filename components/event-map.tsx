@@ -1,0 +1,43 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useCallback } from "react";
+import { copy } from "@/lib/copy";
+import type { DanceEvent } from "@/lib/types";
+
+const EventMapCanvas = dynamic(() => import("./event-map-canvas"), {
+  ssr: false,
+  loading: () => <MapPlaceholder />,
+});
+
+function MapPlaceholder() {
+  return (
+    <div className="flex h-full w-full items-center justify-center bg-surface text-sm text-muted">
+      {copy.explore.loading}
+    </div>
+  );
+}
+
+export function EventMap({
+  events,
+  initialSlug,
+}: {
+  events: DanceEvent[];
+  initialSlug?: string;
+}) {
+  // Mantém o evento selecionado na URL (compartilhável) sem refazer a renderização no servidor.
+  const onSelectSlug = useCallback((slug: string | undefined) => {
+    const url = new URL(window.location.href);
+    if (slug) url.searchParams.set("evento", slug);
+    else url.searchParams.delete("evento");
+    window.history.replaceState(null, "", url);
+  }, []);
+
+  return (
+    <EventMapCanvas
+      events={events}
+      initialSlug={initialSlug}
+      onSelectSlug={onSelectSlug}
+    />
+  );
+}

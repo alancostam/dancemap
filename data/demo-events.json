@@ -1,0 +1,37 @@
+{
+  "events": [
+    {
+      "id": "evt-0001",
+      "slug": "zero-um-7-anos-vera-balneario-camboriu-2026-12-04",
+      "title": "Zero Um 7 anos apresenta Vera",
+      "description": "A DJ e produtora alemã Vera, radicada em Berlim e residente do clube Robert Johnson desde 2004, comanda o aniversário de 7 anos do coletivo catarinense Zero Um no Pista Clube. Seus sets transitam entre house, minimal, microhouse e techno, com referências do house de Chicago e do techno de Detroit. Completam o line-up Meliq, Tati Pimont e Holz b2b Vinicius.",
+      "starts_at": "2026-12-05T01:00:00Z",
+      "ends_at": "2026-12-05T09:00:00Z",
+      "city": { "slug": "balneario-camboriu", "name": "Balneário Camboriú", "uf": "SC" },
+      "venue": {
+        "name": "Pista Clube",
+        "address": "R. José Francisco Correia, 900",
+        "lat": -26.9906,
+        "lng": -48.6348,
+        "geo_precision": "approximate"
+      },
+      "genres": [
+        { "slug": "house", "name": "House" },
+        { "slug": "minimal", "name": "Minimal" },
+        { "slug": "techno", "name": "Techno" }
+      ],
+      "lineup": ["Vera", "Meliq", "Tati Pimont", "Holz b2b Vinicius"],
+      "organizer": { "name": "Pista Clube e Zero Um" },
+      "is_free": false,
+      "price_min": null,
+      "currency": "BRL",
+      "ticket_url": null,
+      "ticket_platform": "Shotgun",
+      "image_url": null,
+      "offers": [],
+      "source": "Post oficial de @pista.clube e @zeroum.xyz no Instagram (18/11/2026)",
+      "status": "published",
+      "is_demo": false
+    }
+  ]
+}
