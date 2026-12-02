@@ -153,8 +153,8 @@
       "venue": {
         "name": "Mercado Livre Arena Pacaembu",
         "address": "Praça Charles Miller, s/n – Pacaembu",
-        "lat": -23.5477,
-        "lng": -46.6652,
+        "lat": -23.5485641,
+        "lng": -46.6653519,
         "geo_precision": "exact"
       },
       "genres": [
@@ -246,9 +246,9 @@
       "venue": {
         "name": "Cento&Quatro",
         "address": "Praça Rui Barbosa, 104 – Centro",
-        "lat": -19.9171,
-        "lng": -43.9338,
-        "geo_precision": "approximate"
+        "lat": -19.9153429,
+        "lng": -43.9345444,
+        "geo_precision": "exact"
       },
       "genres": [],
       "lineup": [],
@@ -292,8 +292,8 @@
       "venue": {
         "name": "Terraza Music Park",
         "address": "Rod. Jornalista Maurício Sirotsky Sobrinho, 1050 – Jurerê Internacional",
-        "lat": -27.4422,
-        "lng": -48.493,
+        "lat": -27.4745691,
+        "lng": -48.4890358,
         "geo_precision": "approximate"
       },
       "genres": [],
@@ -344,8 +344,8 @@
       "venue": {
         "name": "Terraza Music Park",
         "address": "Rod. Jornalista Maurício Sirotsky Sobrinho, 1050 – Jurerê Internacional",
-        "lat": -27.4422,
-        "lng": -48.493,
+        "lat": -27.4745691,
+        "lng": -48.4890358,
         "geo_precision": "approximate"
       },
       "genres": [
