@@ -4,7 +4,7 @@
  */
 import demo from "@/data/demo-events.json";
 import { dayKey, presetRange } from "./dates";
-import type { City, DanceEvent, ExploreFilters, Genre } from "./types";
+import type { City, DanceEvent, EventFilters, Genre } from "./types";
 
 /** Regra editorial: descrição curta e objetiva. */
 export const DESCRIPTION_MAX_LENGTH = 800;
@@ -26,16 +26,40 @@ const byName = (a: { name: string }, b: { name: string }) =>
   a.name.localeCompare(b.name, "pt-BR");
 
 /** Eventos que ainda não terminaram, com os filtros aplicados. */
+/** Minúsculas e sem acentos, para busca textual. */
+export function normalizeText(s: string): string {
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+export function hasActiveOffer(e: DanceEvent, nowIso: string): boolean {
+  return e.offers.some((o) => o.valid_until > nowIso);
+}
+
 export async function getEvents(
-  filters: ExploreFilters = {},
+  filters: EventFilters = {},
   now: Date = new Date(),
 ): Promise<DanceEvent[]> {
   const range = filters.data ? presetRange(filters.data, now) : null;
   const nowIso = now.toISOString();
+  const artista = filters.artista ? normalizeText(filters.artista) : "";
+  const local = filters.local ? normalizeText(filters.local) : "";
 
   return allEvents.filter((e) => {
     if (e.ends_at <= nowIso) return false;
     if (filters.cidade && e.city.slug !== filters.cidade) return false;
+    if (filters.uf && e.city.uf !== filters.uf) return false;
+    if (filters.preco === "gratuito" && !e.is_free) return false;
+    if (filters.preco === "pago" && e.is_free) return false;
+    if (filters.oferta && !hasActiveOffer(e, nowIso)) return false;
+    if (artista && !e.lineup.some((a) => normalizeText(a).includes(artista)))
+      return false;
+    if (
+      local &&
+      ![e.venue.name, e.title, e.organizer.name].some((s) =>
+        normalizeText(s).includes(local),
+      )
+    )
+      return false;
     if (filters.genero && !e.genres.some((g) => g.slug === filters.genero))
       return false;
     if (range) {
@@ -49,6 +73,23 @@ export async function getEvents(
 export async function getCities(): Promise<City[]> {
   const map = new Map(allEvents.map((e) => [e.city.slug, e.city]));
   return [...map.values()].sort(byName);
+}
+
+export async function getUfs(): Promise<string[]> {
+  return [...new Set(allEvents.map((e) => e.city.uf))].sort();
+}
+
+/** Sugestões para os campos de busca da agenda. */
+export async function getSearchSuggestions(): Promise<{
+  artists: string[];
+  places: string[];
+}> {
+  const sort = (xs: string[]) =>
+    [...new Set(xs)].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  return {
+    artists: sort(allEvents.flatMap((e) => e.lineup)),
+    places: sort(allEvents.flatMap((e) => [e.venue.name, e.organizer.name])),
+  };
 }
 
 export async function getGenres(): Promise<Genre[]> {

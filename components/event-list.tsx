@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { copy } from "@/lib/copy";
 import { formatFullDate, formatTime, formatWeekday } from "@/lib/dates";
-import { exploreHref, type ExploreState } from "@/lib/filters";
+import { exploreHref } from "@/lib/filters";
 import { formatEventPrice } from "@/lib/money";
 import { eventPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
@@ -11,15 +11,16 @@ import { OfferTag } from "./offer-tag";
 
 export function EventList({
   events,
-  state,
+  mapHref = (e) => exploreHref({ view: "mapa", evento: e.slug }),
 }: {
   events: DanceEvent[];
-  state: ExploreState;
+  /** Destino do link "Ver no mapa" de cada evento. */
+  mapHref?: (e: DanceEvent) => string;
 }) {
   return (
-    <ul className="grid grid-cols-1 gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 xl:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
       {events.map((e) => (
-        <li key={e.id} className="flex gap-3 bg-paper p-3 md:p-4">
+        <li key={e.id} className="flex gap-3 border border-line bg-paper p-3 md:p-4">
           <EventDateTile startsAt={e.starts_at} />
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <div className="flex items-start justify-between gap-2">
@@ -48,7 +49,7 @@ export function EventList({
                 ))}
               </div>
               <Link
-                href={exploreHref({ ...state, view: "mapa", evento: e.slug })}
+                href={mapHref(e)}
                 scroll={false}
                 className="text-sm underline underline-offset-4 hover:no-underline"
               >

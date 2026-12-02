@@ -67,3 +67,17 @@ export type ExploreFilters = {
   cidade?: string;
   genero?: string;
 };
+
+export type PriceFilter = "gratuito" | "pago";
+
+/** Filtros completos da agenda (superconjunto dos do Explorar). */
+export type EventFilters = ExploreFilters & {
+  uf?: string;
+  /** Busca por nome de artista no line-up. */
+  artista?: string;
+  /** Busca por venue, festival (título) ou organizador. */
+  local?: string;
+  preco?: PriceFilter;
+  /** Apenas eventos com oferta ativa. */
+  oferta?: boolean;
+};

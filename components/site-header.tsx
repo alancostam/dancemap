@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { NavLink } from "./nav-link";
 import { copy } from "@/lib/copy";
 
 export function SiteHeader() {
@@ -12,14 +14,24 @@ export function SiteHeader() {
         >
           Dance<span className="font-normal">Map</span>
         </Link>
-        <nav aria-label="Principal">
-          <Link
-            href="/"
-            className="text-sm font-medium underline decoration-2 underline-offset-[6px]"
-            aria-current="page"
-          >
-            {copy.nav.explore}
-          </Link>
+        <nav aria-label={copy.nav.label} className="flex items-center gap-5">
+          {(
+            [
+              ["/", copy.nav.explore],
+              ["/agenda", copy.nav.agenda],
+            ] as const
+          ).map(([href, label]) => (
+            <Suspense
+              key={href}
+              fallback={
+                <Link href={href} className="text-sm font-medium">
+                  {label}
+                </Link>
+              }
+            >
+              <NavLink href={href}>{label}</NavLink>
+            </Suspense>
+          ))}
         </nav>
       </div>
     </header>

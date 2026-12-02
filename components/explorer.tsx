@@ -70,7 +70,10 @@ export async function Explorer({
       ) : (
         events.length > 0 && (
           <div className="mx-auto w-full max-w-screen-2xl px-4 py-4 md:px-6 md:py-6">
-            <EventList events={events} state={state} />
+            <EventList
+              events={events}
+              mapHref={(e) => exploreHref({ ...state, view: "mapa", evento: e.slug })}
+            />
           </div>
         )
       )}

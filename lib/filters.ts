@@ -1,4 +1,9 @@
-import type { DatePreset, ExploreFilters, ExploreView } from "./types";
+import type {
+  DatePreset,
+  EventFilters,
+  ExploreFilters,
+  ExploreView,
+} from "./types";
 
 export const DATE_PRESETS: DatePreset[] = [
   "hoje",
@@ -45,4 +50,46 @@ export function exploreHref(state: ExploreState): string {
   if (state.evento) q.set("evento", state.evento);
   const s = q.toString();
   return s ? `/?${s}` : "/";
+}
+
+export type AgendaState = EventFilters;
+
+const text = (v: string | undefined) => {
+  const t = v?.trim().slice(0, 60);
+  return t ? t : undefined;
+};
+
+/** Lê os filtros da agenda da query string. */
+export function parseAgendaParams(params: RawParams): AgendaState {
+  const base = parseExploreParams(params);
+  const uf = first(params.uf)?.toUpperCase();
+  const preco = first(params.preco);
+  return {
+    data: base.data,
+    cidade: base.cidade,
+    genero: base.genero,
+    uf: uf && /^[A-Z]{2}$/.test(uf) ? uf : undefined,
+    artista: text(first(params.artista)),
+    local: text(first(params.local)),
+    preco: preco === "gratuito" || preco === "pago" ? preco : undefined,
+    oferta: first(params.oferta) === "1" || undefined,
+  };
+}
+
+export function agendaHref(state: AgendaState): string {
+  const q = new URLSearchParams();
+  if (state.data) q.set("data", state.data);
+  if (state.cidade) q.set("cidade", state.cidade);
+  if (state.uf) q.set("uf", state.uf);
+  if (state.genero) q.set("genero", state.genero);
+  if (state.artista) q.set("artista", state.artista);
+  if (state.local) q.set("local", state.local);
+  if (state.preco) q.set("preco", state.preco);
+  if (state.oferta) q.set("oferta", "1");
+  const s = q.toString();
+  return s ? `/agenda?${s}` : "/agenda";
+}
+
+export function hasAgendaFilters(state: AgendaState): boolean {
+  return Object.values(state).some(Boolean);
 }
