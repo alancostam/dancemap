@@ -1,0 +1,108 @@
+import Link from "next/link";
+import { copy } from "@/lib/copy";
+import { formatWhenShort, genresLine, placeLine } from "@/lib/event-format";
+import { formatEventPrice } from "@/lib/money";
+import { eventPath } from "@/lib/site";
+import type { DanceEvent } from "@/lib/types";
+import { DemoBadge } from "./demo-badge";
+import { EventArt } from "./event-art";
+
+/** Linha de metadados em caixa alta pequena (sobre o verde). */
+function Meta({ e }: { e: DanceEvent }) {
+  return (
+    <p className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] uppercase tracking-wider text-sage">
+      <span>{formatWhenShort(e)}</span>
+      {genresLine(e) && <span>{genresLine(e)}</span>}
+    </p>
+  );
+}
+
+function Actions({ e }: { e: DanceEvent }) {
+  return (
+    <div className="flex flex-wrap gap-2 pt-1">
+      <Link href={eventPath(e.slug)} className="bg-white px-4 py-2 text-sm text-black hover:bg-sage">
+        {copy.home.seeEvent} →
+      </Link>
+      {e.ticket_url && (
+        <a href={`/r/evento/${e.id}`} rel="nofollow" className="border border-white px-4 py-2 text-sm text-white hover:bg-white hover:text-black">
+          {copy.home.buy} ↗
+        </a>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Topo da página inicial: 3 eventos em destaque sobre o verde da marca.
+ * Desktop: o primeiro grande (flyer + informações ao lado) e dois menores.
+ * Celular: carrossel com deslize lateral, um destaque por vez.
+ */
+export function FeaturedHero({ events }: { events: DanceEvent[] }) {
+  if (events.length === 0) return null;
+  const [main, ...others] = events;
+  return (
+    <section aria-labelledby="destaques" className="bg-green text-white">
+      <div className="px-4 pb-6 pt-5 md:px-6 lg:pb-8">
+        <h2 id="destaques" className="mb-4 text-[11px] font-normal uppercase tracking-wider text-sage">
+          {copy.home.featured}
+        </h2>
+
+        {/* Celular e tablet: carrossel */}
+        <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 lg:hidden">
+          {events.map((e, i) => (
+            <li key={e.id} className="relative w-[82%] shrink-0 snap-start sm:w-[45%]">
+              <Link href={eventPath(e.slug)} tabIndex={-1} aria-hidden="true">
+                <EventArt event={e} size="card" />
+              </Link>
+              <div className="flex flex-col gap-1.5 pt-3">
+                <Meta e={e} />
+                <h3 className="text-2xl font-bold uppercase leading-[0.95] tracking-tight">
+                  <Link href={eventPath(e.slug)} className="hover:underline">{e.title}</Link>
+                </h3>
+                <p className="text-base text-white/80">{placeLine(e)}</p>
+                {e.is_demo && <DemoBadge className="self-start bg-white" />}
+                <span className="sr-only">{`${i + 1} de ${events.length}`}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        {/* Desktop: destaque principal + dois menores */}
+        <div className="hidden gap-6 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <article className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6">
+            <Link href={eventPath(main.slug)} tabIndex={-1} aria-hidden="true">
+              <EventArt event={main} size="card" priority />
+            </Link>
+            <div className="flex flex-col justify-end gap-3">
+              <Meta e={main} />
+              <h3 className="text-5xl font-bold uppercase leading-[0.9] tracking-tight">
+                <Link href={eventPath(main.slug)} className="hover:underline">{main.title}</Link>
+              </h3>
+              <p className="text-xl leading-snug text-white/80">{placeLine(main)}</p>
+              {formatEventPrice(main) && <p className="text-base">{formatEventPrice(main)}</p>}
+              {main.is_demo && <DemoBadge className="self-start bg-white" />}
+              <Actions e={main} />
+            </div>
+          </article>
+          <div className="flex flex-col gap-6">
+            {others.map((e) => (
+              <article key={e.id} className="grid grid-cols-[9rem_minmax(0,1fr)] gap-4 border-t border-dotted border-white/50 pt-6 first:border-t-0 first:pt-0">
+                <Link href={eventPath(e.slug)} tabIndex={-1} aria-hidden="true">
+                  <EventArt event={e} size="card" />
+                </Link>
+                <div className="flex flex-col justify-end gap-2">
+                  <Meta e={e} />
+                  <h3 className="text-2xl font-bold uppercase leading-[0.95] tracking-tight">
+                    <Link href={eventPath(e.slug)} className="hover:underline">{e.title}</Link>
+                  </h3>
+                  <p className="text-base text-white/80">{placeLine(e)}</p>
+                  {e.is_demo && <DemoBadge className="self-start bg-white" />}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

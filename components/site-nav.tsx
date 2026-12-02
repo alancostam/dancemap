@@ -4,8 +4,8 @@ import { copy } from "@/lib/copy";
 import { NavLink } from "./nav-link";
 
 const MAIN = [
-  ["/", copy.nav.explore],
-  ["/agenda", copy.nav.agenda],
+  ["/", copy.nav.home],
+  ["/mapa", copy.nav.explore],
 ] as const;
 
 function Item({ href, label, size }: { href: string; label: string; size: "lg" | "md" }) {

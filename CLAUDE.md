@@ -37,8 +37,9 @@ Enquanto o Supabase não estiver configurado, a camada de dados lê `data/demo-e
 
 ## Estrutura de rotas
 
-- `/` Explorar: mapa como interface principal, alternância mapa/lista, filtros de data, cidade e gênero persistidos na URL (query string). O produto é só Brasil, então o mapa não é global: a visão geral é o Brasil em pixel (`components/pixel-brazil.tsx`, grade em `lib/brazil-grid.ts`), com cidades como blocos e a contagem de eventos; ao escolher uma cidade (bloco, lista ou filtro) ou um evento, abre o mapa real travado no Brasil, com "← Brasil" para voltar.
-- `/agenda` lista cronológica com filtros: hoje, amanhã, este fim de semana, próximos 7/30 dias; cidade e UF; gênero; artista; venue/festival/organizador; gratuito ou pago; com oferta.
+- Menu principal: só **Agenda** e **Mapa**.
+- `/` Agenda (página inicial): topo com 3 eventos em destaque sobre o verde (campo `featured` 1–3 em cada evento; se faltar, completa com os próximos; o topo some quando há filtro) e, abaixo, a lista de eventos por dia com a barra de filtros de data, cidade e gênero na URL. Cards em lista: flyer 4:5 inteiro à esquerda, informações resumidas à direita. `/agenda` redireciona para `/` (mantendo a query).
+- `/mapa` Mapa: o produto é só Brasil, então o mapa não é global. Visão geral: o Brasil em pixel (`components/pixel-brazil.tsx`, grade em `lib/brazil-grid.ts`) com divisas e tons alternados entre estados, estados com eventos em sálvia, cidades como blocos com a contagem e a lista "Estados com eventos". Ao escolher uma cidade (bloco ou filtro), um estado (lista) ou um evento, abre o mapa real travado no Brasil (`?foco=<cidade>` ou `?foco=estado-<uf>`), com "← Brasil" para voltar. Sem alternância mapa/lista.
 - `/oportunidades` ofertas ativas (desconto, lote especial, código, tempo limitado, cortesia autorizada, campanha de parceiro).
 - `/evento/[slug]` página do evento: arte, data e horário, cidade, venue e endereço, mini mapa, descrição, line-up, gêneros, organizador, redes oficiais, link oficial de ingresso, ofertas com validade, eventos relacionados e próximos.
 - `/cidade/[slug]`, `/genero/[slug]` landing pages dinâmicas (regra de indexação acima).

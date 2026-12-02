@@ -2,7 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { copy } from "@/lib/copy";
 import { getEvents } from "@/lib/data";
-import { agendaHref, exploreHref } from "@/lib/filters";
+import { agendaListHref, exploreHref } from "@/lib/filters";
 import type { EventFilters } from "@/lib/types";
 import { EventDayList } from "./event-day-list";
 import { PillLink } from "./section-heading";
@@ -25,8 +25,8 @@ export async function LandingEvents({
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dotted border-black pb-3">
         <p className="text-[11px] uppercase tracking-wider text-black/60">{copy.landing.upcoming(events.length)}</p>
         <div className="flex flex-wrap gap-2">
-          <PillLink href={exploreHref({ ...filters, view: "mapa" })}>{copy.landing.seeMap}</PillLink>
-          <PillLink href={agendaHref(filters)}>{copy.landing.seeAgenda}</PillLink>
+          <PillLink href={exploreHref({ ...filters })}>{copy.landing.seeMap}</PillLink>
+          <PillLink href={agendaListHref(filters)}>{copy.landing.seeAgenda}</PillLink>
         </div>
       </div>
       {events.length ? (

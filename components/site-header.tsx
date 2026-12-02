@@ -30,17 +30,13 @@ export function SiteHeader() {
 /** Barra lateral do desktop: navegação no topo e logo no pé, como assinatura. */
 export function SiteSidebar() {
   return (
-    <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col justify-between py-4 pl-4 pr-6 lg:flex">
+    <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-4 py-4 pl-4 pr-6 lg:flex">
       <RuleVertical className="absolute right-0 top-0 h-full" />
-      <div className="flex flex-col gap-3 overflow-y-auto">
-        <p className="border-b border-dotted border-black pb-3 text-base leading-snug">
-          {copy.brand.tagline}
-        </p>
-        <SiteNav />
-      </div>
-      <Link href="/" aria-label={`${copy.brand.name}, página inicial`} className="block pt-4 text-green">
+      <Link href="/" aria-label={`${copy.brand.name}, página inicial`} className="block text-green">
         <Logo className="h-auto w-full" />
       </Link>
+      <p className="border-b border-dotted border-black pb-3 text-base leading-snug">{copy.brand.tagline}</p>
+      <SiteNav />
     </aside>
   );
 }

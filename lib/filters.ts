@@ -1,9 +1,4 @@
-import type {
-  DatePreset,
-  EventFilters,
-  ExploreFilters,
-  ExploreView,
-} from "./types";
+import type { DatePreset, ExploreFilters, ExploreView } from "./types";
 
 export const DATE_PRESETS: DatePreset[] = [
   "hoje",
@@ -19,7 +14,8 @@ const first = (v: string | string[] | undefined) =>
   Array.isArray(v) ? v[0] : v;
 
 export type ExploreState = ExploreFilters & {
-  view: ExploreView;
+  /** Legado: a alternância mapa/lista saiu (a lista é a Agenda, na página inicial). */
+  view?: ExploreView;
   evento?: string;
   /** Cidade aberta no mapa real a partir da visão em pixel (não filtra a lista). */
   foco?: string;
@@ -43,57 +39,24 @@ export function parseExploreParams(params: RawParams): ExploreState {
   };
 }
 
-/** Monta a URL de Explorar a partir do estado, omitindo valores padrão. */
-export function exploreHref(state: ExploreState): string {
+/** Monta a URL com os filtros na query string, omitindo valores padrão. */
+export function filtersHref(base: "/" | "/mapa", state: ExploreState): string {
   const q = new URLSearchParams();
   if (state.data) q.set("data", state.data);
   if (state.cidade) q.set("cidade", state.cidade);
   if (state.genero) q.set("genero", state.genero);
-  if (state.view === "lista") q.set("view", "lista");
   if (state.evento) q.set("evento", state.evento);
   if (state.foco) q.set("foco", state.foco);
   const s = q.toString();
-  return s ? `/?${s}` : "/";
+  return s ? `${base}?${s}` : base;
 }
 
-export type AgendaState = EventFilters;
+/** URL do mapa (/mapa). */
+export const exploreHref = (state: ExploreState) => filtersHref("/mapa", state);
 
-const text = (v: string | undefined) => {
-  const t = v?.trim().slice(0, 60);
-  return t ? t : undefined;
-};
+/** URL da Agenda (página inicial). */
+export const agendaListHref = (state: ExploreState) => filtersHref("/", { ...state, evento: undefined, foco: undefined });
 
-/** Lê os filtros da agenda da query string. */
-export function parseAgendaParams(params: RawParams): AgendaState {
-  const base = parseExploreParams(params);
-  const uf = first(params.uf)?.toUpperCase();
-  const preco = first(params.preco);
-  return {
-    data: base.data,
-    cidade: base.cidade,
-    genero: base.genero,
-    uf: uf && /^[A-Z]{2}$/.test(uf) ? uf : undefined,
-    artista: text(first(params.artista)),
-    local: text(first(params.local)),
-    preco: preco === "gratuito" || preco === "pago" ? preco : undefined,
-    oferta: first(params.oferta) === "1" || undefined,
-  };
-}
-
-export function agendaHref(state: AgendaState): string {
-  const q = new URLSearchParams();
-  if (state.data) q.set("data", state.data);
-  if (state.cidade) q.set("cidade", state.cidade);
-  if (state.uf) q.set("uf", state.uf);
-  if (state.genero) q.set("genero", state.genero);
-  if (state.artista) q.set("artista", state.artista);
-  if (state.local) q.set("local", state.local);
-  if (state.preco) q.set("preco", state.preco);
-  if (state.oferta) q.set("oferta", "1");
-  const s = q.toString();
-  return s ? `/agenda?${s}` : "/agenda";
-}
-
-export function hasAgendaFilters(state: AgendaState): boolean {
-  return Object.values(state).some(Boolean);
+export function hasExploreFilters(state: ExploreState): boolean {
+  return Boolean(state.data || state.cidade || state.genero);
 }

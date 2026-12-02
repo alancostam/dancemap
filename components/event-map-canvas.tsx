@@ -77,8 +77,11 @@ export default function EventMapCanvas({
   events,
   initialSlug,
   focusCity,
+  focusUf,
   onSelectSlug,
 }: {
+  /** Estado em foco: o mapa abre enquadrado nos eventos da UF. */
+  focusUf?: string;
   events: DanceEvent[];
   initialSlug?: string;
   /** Cidade em foco: o mapa abre enquadrado nos eventos dela. */
@@ -139,7 +142,11 @@ export default function EventMapCanvas({
   }, [eventsKey]);
 
   const initialEvent = byId.get(selection[0] ?? "");
-  const focusEvents = focusCity ? events.filter((e) => e.city.slug === focusCity) : [];
+  const focusEvents = focusCity
+    ? events.filter((e) => e.city.slug === focusCity)
+    : focusUf
+      ? events.filter((e) => e.city.uf === focusUf)
+      : [];
   const initialViewState = initialEvent
     ? {
         longitude: initialEvent.venue.lng,

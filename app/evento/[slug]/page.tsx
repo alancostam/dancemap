@@ -191,7 +191,7 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
                 <p className="mt-2 flex flex-wrap justify-between gap-2 text-xs text-black/60">
                   <span>{approximate ? copy.event.approximateLocation : null}</span>
                   <Link
-                    href={exploreHref({ view: "mapa", evento: e.slug })}
+                    href={exploreHref({ evento: e.slug })}
                     className="text-black underline underline-offset-4"
                   >
                     {copy.event.openInMap}

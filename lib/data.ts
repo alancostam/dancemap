@@ -210,3 +210,17 @@ export async function getOrganizerEvents(
     past: mine.filter((e) => e.ends_at <= nowIso).reverse(),
   };
 }
+
+/**
+ * Três destaques da página inicial: os marcados com `featured` (na ordem),
+ * completados pelos próximos eventos para o topo nunca ficar vazio.
+ */
+export async function getFeaturedEvents(now: Date = new Date(), count = 3): Promise<DanceEvent[]> {
+  const upcoming = await getEvents({}, now);
+  const chosen = upcoming
+    .filter((e) => e.featured)
+    .sort((a, b) => (a.featured ?? 9) - (b.featured ?? 9))
+    .slice(0, count);
+  const rest = upcoming.filter((e) => !chosen.includes(e)).slice(0, count - chosen.length);
+  return [...chosen, ...rest];
+}

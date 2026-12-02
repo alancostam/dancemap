@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore, type PointerEvent } from "react";
 import { BRAZIL_GRID } from "@/lib/brazil-grid";
 import { BRAND } from "@/lib/brand";
 import { copy } from "@/lib/copy";
+import { UF_NAMES } from "@/lib/ufs";
 
 export type CityPoint = {
   slug: string;
@@ -37,6 +38,53 @@ cells.forEach((line, y) =>
     if (n === 0) isolated.add(`${x}-${y}`);
   }),
 );
+
+const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZa";
+const ufAt = (x: number, y: number) => {
+  const ch = cells[y]?.[x];
+  return ch && ch !== "." ? ufs[ALPHA.indexOf(ch)] : null;
+};
+
+/** Divisas: segmentos nas bordas entre células de UFs diferentes. */
+const BORDERS = (() => {
+  let d = "";
+  for (let y = 0; y < rows; y++)
+    for (let x = 0; x < cols; x++) {
+      const u = ufAt(x, y);
+      if (!u) continue;
+      const r = ufAt(x + 1, y);
+      const b = ufAt(x, y + 1);
+      if (r && r !== u) d += `M${x + 1} ${y}V${y + 1}`;
+      if (b && b !== u) d += `M${x} ${y + 1}H${x + 1}`;
+    }
+  return d;
+})();
+
+/** Tons alternados (coloração de mapa) para estados vizinhos não terem o mesmo cinza. */
+const UF_TONE: Record<string, number> = (() => {
+  const adj = new Map<string, Set<string>>();
+  for (let y = 0; y < rows; y++)
+    for (let x = 0; x < cols; x++) {
+      const u = ufAt(x, y);
+      if (!u) continue;
+      for (const v of [ufAt(x + 1, y), ufAt(x, y + 1)])
+        if (v && v !== u) {
+          if (!adj.has(u)) adj.set(u, new Set());
+          if (!adj.has(v)) adj.set(v, new Set());
+          adj.get(u)!.add(v);
+          adj.get(v)!.add(u);
+        }
+    }
+  const tone: Record<string, number> = {};
+  for (const u of [...ufs].sort((a, b) => (adj.get(b)?.size ?? 0) - (adj.get(a)?.size ?? 0))) {
+    const used = new Set([...(adj.get(u) ?? [])].map((v) => tone[v]));
+    let t = 0;
+    while (used.has(t)) t++;
+    tone[u] = t;
+  }
+  return tone;
+})();
+const INACTIVE = ["rgba(0,0,0,0.07)", "rgba(0,0,0,0.12)", "rgba(0,0,0,0.045)", "rgba(0,0,0,0.16)"];
 
 /** A célula (x, y) da grade fica dentro do Brasil? */
 function onLand(x: number, y: number) {
@@ -93,9 +141,12 @@ function useSmallScreen() {
 export function PixelBrazil({
   points,
   onSelect,
+  onSelectState,
 }: {
   points: CityPoint[];
   onSelect: (citySlug: string) => void;
+  /** Tocar num estado da lista abre o mapa enquadrado nos eventos dele. */
+  onSelectState: (uf: string) => void;
 }) {
   const [hover, setHover] = useState<string | null>(null);
   // Destaque só com mouse: no toque ele ficaria "preso" no bloco.
@@ -105,7 +156,9 @@ export function PixelBrazil({
   const small = useSmallScreen();
   const BLOCK = small ? 3.6 : 2.4; // bloco da cidade, em células
   const blocks = layout(points, BLOCK);
-  const sorted = [...points].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "pt-BR"));
+  const states = [...points.reduce((m, p) => m.set(p.uf, (m.get(p.uf) ?? 0) + p.count), new Map<string, number>())]
+    .map(([uf, count]) => ({ uf, count, name: UF_NAMES[uf] ?? uf }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "pt-BR"));
 
   return (
     <div className="flex flex-col gap-4 px-4 py-4 md:h-full md:flex-row md:px-6">
@@ -120,7 +173,7 @@ export function PixelBrazil({
           {cells.map((line, y) =>
             [...line].map((ch, x) => {
               if (ch === "." || isolated.has(`${x}-${y}`)) return null;
-              const uf = ufs["ABCDEFGHIJKLMNOPQRSTUVWXYZa".indexOf(ch)];
+              const uf = ufs[ALPHA.indexOf(ch)];
               return (
                 <rect
                   key={`${x}-${y}`}
@@ -128,11 +181,13 @@ export function PixelBrazil({
                   y={y + 0.1}
                   width={0.8}
                   height={0.8}
-                  fill={activeUfs.has(uf) ? BRAND.sage : "rgba(0,0,0,0.08)"}
+                  fill={activeUfs.has(uf) ? BRAND.sage : INACTIVE[UF_TONE[uf] % INACTIVE.length]}
                 />
               );
             }),
           )}
+          <path d={BORDERS} fill="none" stroke={BRAND.white} strokeWidth={0.35} strokeLinecap="square" />
+          <path d={BORDERS} fill="none" stroke="rgba(0,0,0,0.55)" strokeWidth={0.12} strokeLinecap="square" />
           {blocks.map((b) => {
             const on = hover === b.slug;
             return (
@@ -175,29 +230,25 @@ export function PixelBrazil({
         </svg>
       </div>
 
-      <nav aria-label={copy.map.citiesWithEvents} className="flex flex-col md:w-72 md:shrink-0 md:justify-center">
-        <p className="mb-2 text-[11px] uppercase tracking-wider text-black/60">{copy.map.citiesWithEvents}</p>
+      <nav aria-label={copy.map.statesWithEvents} className="flex flex-col md:w-72 md:shrink-0 md:justify-center">
+        <p className="mb-2 text-[11px] uppercase tracking-wider text-black/60">{copy.map.statesWithEvents}</p>
         <ul className="border-t border-dotted border-black">
-          {sorted.map((p) => (
-            <li key={p.slug} className="border-b border-dotted border-black">
+          {states.map((st) => (
+            <li key={st.uf} className="border-b border-dotted border-black">
               <button
                 type="button"
-                onClick={() => onSelect(p.slug)}
-                onPointerEnter={hoverIn(p.slug)}
-                onPointerLeave={hoverOut}
-                className={`flex w-full items-baseline justify-between gap-3 py-3 text-left text-lg leading-tight ${hover === p.slug ? "underline" : ""}`}
+                onClick={() => onSelectState(st.uf)}
+                className="flex w-full items-baseline justify-between gap-3 py-3 text-left text-lg leading-tight hover:underline"
               >
-                <span className="font-bold uppercase">
-                  {p.name}, {p.uf}
-                </span>
+                <span className="font-bold uppercase">{st.name}</span>
                 <span className="shrink-0 text-[11px] uppercase tracking-wider text-black/60">
-                  {copy.explore.results(p.count)}
+                  {copy.explore.results(st.count)}
                 </span>
               </button>
             </li>
           ))}
         </ul>
-        {sorted.length === 0 && <p className="py-2 text-base">{copy.explore.empty}</p>}
+        {states.length === 0 && <p className="py-2 text-base">{copy.explore.empty}</p>}
       </nav>
     </div>
   );

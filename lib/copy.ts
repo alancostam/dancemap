@@ -11,12 +11,19 @@ export const copy = {
     cities: "Cidades",
     open: "Abrir menu",
     close: "Fechar menu",
-    explore: "Explorar",
-    agenda: "Agenda",
+    explore: "Mapa",
+    home: "Agenda",
+    agenda: "Eventos",
+  },
+  home: {
+    featured: "Em destaque",
+    allEvents: "Agenda",
+    seeEvent: "Ver evento",
+    buy: "Ingressos",
   },
   agenda: {
-    title: "Agenda",
-    heading: "Agenda",
+    title: "Eventos",
+    heading: "Todos os eventos",
     intro: "Eventos de música eletrônica pelo Brasil, em ordem de data.",
     description:
       "Agenda de festas, clubes e festivais de música eletrônica no Brasil, com filtros por data, cidade, gênero, artista e local.",
@@ -86,7 +93,7 @@ export const copy = {
     minAge: (n: number) => `Classificação: ${n} anos`,
     aiSummary:
       "Resumo gerado por IA a partir da divulgação e de informações públicas; pode conter imprecisões.",
-    back: "Explorar",
+    back: "Agenda",
     open: "Ver evento",
     about: "Sobre",
     location: "Local",
@@ -131,7 +138,7 @@ export const copy = {
       n === 0 ? "Nenhum evento futuro" : n === 1 ? "1 evento futuro" : `${n} eventos futuros`,
     empty: "Não há eventos futuros cadastrados por enquanto.",
     seeMap: "Ver no mapa",
-    seeAgenda: "Ver na agenda com mais filtros",
+    seeAgenda: "Ver na agenda",
     otherCities: "Outras cidades",
     otherGenres: "Outros gêneros",
   },
@@ -148,13 +155,14 @@ export const copy = {
   notFound: {
     title: "Página não encontrada",
     text: "O endereço pode ter mudado ou o evento não está mais publicado.",
-    back: "Voltar para Explorar",
+    back: "Voltar para o início",
   },
   map: {
     label: "Mapa de eventos",
     unavailable: "Não foi possível carregar o mapa.",
     pixelLabel: "Mapa do Brasil com as cidades que têm eventos",
     citiesWithEvents: "Cidades com eventos",
+    statesWithEvents: "Estados com eventos",
     backToBrazil: "Brasil",
   },
 } as const;

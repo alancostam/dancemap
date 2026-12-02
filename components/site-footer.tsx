@@ -15,8 +15,8 @@ export async function SiteFooter() {
           <p className="text-black/60">{copy.brand.tagline}</p>
         </div>
         <div className="flex flex-col">
-          <Link href="/" className="hover:underline">{copy.nav.explore}</Link>
-          <Link href="/agenda" className="hover:underline">{copy.nav.agenda}</Link>
+          <Link href="/" className="hover:underline">{copy.nav.home}</Link>
+          <Link href="/mapa" className="hover:underline">{copy.nav.explore}</Link>
         </div>
         <p className="text-black/60">{copy.footer.tickets}</p>
       </div>

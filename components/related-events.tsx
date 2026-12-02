@@ -11,7 +11,7 @@ export async function RelatedEvents({ event }: { event: DanceEvent }) {
   if (related.length === 0) return null;
   return (
     <section className="flex flex-col gap-4 pt-4">
-      <SectionHeading action={{ href: "/agenda", label: copy.event.seeAgenda }}>
+      <SectionHeading action={{ href: "/", label: copy.event.seeAgenda }}>
         {copy.event.related}
       </SectionHeading>
       <EventList events={related} headingLevel="h3" />

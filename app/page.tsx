@@ -1,16 +1,39 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
-import { Explorer, ExplorerFallback } from "@/components/explorer";
+import { PixelLoader } from "@/components/brand-graphics";
+import { EventsFeed } from "@/components/events-feed";
+import { FeaturedHero } from "@/components/featured-hero";
+import { SectionHeading } from "@/components/section-heading";
 import { copy } from "@/lib/copy";
+import { getFeaturedEvents } from "@/lib/data";
+import { hasExploreFilters, parseExploreParams } from "@/lib/filters";
 
-export default function ExplorePage(props: PageProps<"/">) {
+type Params = Promise<Record<string, string | string[] | undefined>>;
+
+/** Página inicial: 3 destaques no topo e a lista completa de eventos com filtros. */
+export default function HomePage(props: PageProps<"/">) {
   return (
-    <main className="flex flex-1 flex-col">
+    <main className="flex w-full flex-1 flex-col">
       <h1 className="sr-only">
-        {copy.explore.title}: {copy.brand.tagline}
+        {copy.brand.name}: {copy.brand.tagline}
       </h1>
-      <Suspense fallback={<ExplorerFallback />}>
-        <Explorer searchParams={props.searchParams} />
+      <Suspense fallback={<div className="h-[28rem] bg-green lg:h-[30rem]" />}>
+        <Featured searchParams={props.searchParams} />
       </Suspense>
+      <section aria-labelledby="todos" className="flex flex-col gap-6 px-4 pb-16 pt-6 md:px-6">
+        <SectionHeading id="todos">{copy.home.allEvents}</SectionHeading>
+        <Suspense fallback={<PixelLoader label={copy.explore.loading} className="py-16" />}>
+          <EventsFeed searchParams={props.searchParams} />
+        </Suspense>
+      </section>
     </main>
   );
+}
+
+/** Os destaques somem quando há filtros aplicados, para o foco ir aos resultados. */
+async function Featured({ searchParams }: { searchParams: Params }) {
+  const filtered = hasExploreFilters(parseExploreParams(await searchParams));
+  if (filtered) return null;
+  await connection();
+  return <FeaturedHero events={await getFeaturedEvents()} />;
 }

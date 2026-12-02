@@ -21,10 +21,12 @@ export function EventMap({
   events,
   initialSlug,
   focusCity,
+  focusUf,
 }: {
   events: DanceEvent[];
   initialSlug?: string;
   focusCity?: string;
+  focusUf?: string;
 }) {
   // Mantém o evento selecionado na URL (compartilhável) sem refazer a renderização no servidor.
   const onSelectSlug = useCallback((slug: string | undefined) => {
@@ -39,6 +41,7 @@ export function EventMap({
       events={events}
       initialSlug={initialSlug}
       focusCity={focusCity}
+      focusUf={focusUf}
       onSelectSlug={onSelectSlug}
     />
   );

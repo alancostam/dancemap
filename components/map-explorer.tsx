@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { copy } from "@/lib/copy";
+import { stateFocus, ufFromFocus } from "@/lib/ufs";
 import type { DanceEvent } from "@/lib/types";
 import { EventMap } from "./event-map";
 import { PixelBrazil, type CityPoint } from "./pixel-brazil";
@@ -65,6 +66,11 @@ export function MapExplorer({
           setFocus(slug);
           setParams({ foco: slug, evento: undefined });
         }}
+        onSelectState={(uf) => {
+          const f = stateFocus(uf);
+          setFocus(f);
+          setParams({ foco: f, evento: undefined });
+        }}
       />
       </div>
     );
@@ -88,7 +94,13 @@ export function MapExplorer({
       >
         ← {copy.map.backToBrazil}
       </button>
-      <EventMap key={focus || initialEvento} events={events} initialSlug={focus ? undefined : initialEvento} focusCity={focus || undefined} />
+      <EventMap
+        key={focus || initialEvento}
+        events={events}
+        initialSlug={focus ? undefined : initialEvento}
+        focusCity={focus && !ufFromFocus(focus) ? focus : undefined}
+        focusUf={ufFromFocus(focus) ?? undefined}
+      />
     </div>
   );
 }

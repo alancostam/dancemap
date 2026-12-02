@@ -4,10 +4,8 @@ import { copy } from "@/lib/copy";
 import { getCities, getEvents, getGenres } from "@/lib/data";
 import { exploreHref, parseExploreParams } from "@/lib/filters";
 import { PixelField, PixelLoader, Rule } from "./brand-graphics";
-import { EventList } from "./event-list";
 import { MapExplorer } from "./map-explorer";
 import { ExploreFilters } from "./explore-filters";
-import { ViewToggle } from "./view-toggle";
 
 // Mapa ocupa o resto da tela: no celular, abaixo da barra superior e dos filtros;
 // no desktop (barra lateral), abaixo só da faixa de filtros.
@@ -38,7 +36,6 @@ export async function Explorer({
             <p className="whitespace-nowrap text-[11px] uppercase tracking-wider text-black/60" aria-live="polite">
               {copy.explore.results(events.length)}
             </p>
-            <ViewToggle state={state} />
           </div>
         </div>
         <Rule />
@@ -52,7 +49,7 @@ export async function Explorer({
             <span className="text-muted">{copy.explore.emptyHint}</span>{" "}
             {hasFilters && (
               <Link
-                href={exploreHref({ view: state.view })}
+                href={exploreHref({})}
                 scroll={false}
                 className="underline underline-offset-4"
               >
@@ -63,28 +60,17 @@ export async function Explorer({
         </div>
       )}
 
-      {state.view === "mapa" ? (
-        <div>
-          <MapExplorer
-            mapHeight={MAP_HEIGHT}
-            // Recomeça quando filtros ou parâmetros vindos do servidor mudam.
-            key={`${state.cidade ?? ""}|${state.evento ?? ""}|${state.data ?? ""}|${state.genero ?? ""}`}
-            events={events}
-            initialFocus={state.cidade ?? state.foco}
-            initialEvento={state.evento}
-            clearCityHref={state.cidade ? exploreHref({ ...state, cidade: undefined, evento: undefined, foco: undefined }) : undefined}
-          />
-        </div>
-      ) : (
-        events.length > 0 && (
-          <div className="px-4 py-6 md:px-6">
-            <EventList
-              events={events}
-              mapHref={(e) => exploreHref({ ...state, view: "mapa", evento: e.slug })}
-            />
-          </div>
-        )
-      )}
+      <div>
+        <MapExplorer
+          mapHeight={MAP_HEIGHT}
+          // Recomeça quando filtros ou parâmetros vindos do servidor mudam.
+          key={`${state.cidade ?? ""}|${state.evento ?? ""}|${state.data ?? ""}|${state.genero ?? ""}`}
+          events={events}
+          initialFocus={state.cidade ?? state.foco}
+          initialEvento={state.evento}
+          clearCityHref={state.cidade ? exploreHref({ ...state, cidade: undefined, evento: undefined, foco: undefined }) : undefined}
+        />
+      </div>
     </>
   );
 }

@@ -3,14 +3,17 @@
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { copy } from "@/lib/copy";
-import { DATE_PRESETS, exploreHref, type ExploreState } from "@/lib/filters";
+import { DATE_PRESETS, filtersHref, type ExploreState } from "@/lib/filters";
 import type { City, DatePreset, Genre } from "@/lib/types";
 
 export function ExploreFilters({
+  base = "/mapa",
   state,
   cities,
   genres,
 }: {
+  /** Página onde os filtros se aplicam: Agenda ("/") ou Mapa ("/mapa"). */
+  base?: "/" | "/mapa";
   state: ExploreState;
   cities: City[];
   genres: Genre[];
@@ -19,7 +22,7 @@ export function ExploreFilters({
   const [pending, startTransition] = useTransition();
 
   const go = (patch: Partial<ExploreState>) => {
-    const href = exploreHref({ ...state, evento: undefined, foco: undefined, ...patch });
+    const href = filtersHref(base, { ...state, evento: undefined, foco: undefined, ...patch });
     startTransition(() => router.push(href, { scroll: false }));
   };
 

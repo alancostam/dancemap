@@ -22,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: absoluteUrl("/"), changeFrequency: "daily", priority: 1 },
-    { url: absoluteUrl("/agenda"), changeFrequency: "daily", priority: 0.9 },
+    { url: absoluteUrl("/mapa"), changeFrequency: "daily", priority: 0.9 },
     ...(await getIndexableEvents()).map((e) => ({
       url: absoluteUrl(eventPath(e.slug)),
       changeFrequency: "weekly" as const,
