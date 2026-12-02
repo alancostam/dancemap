@@ -5,7 +5,7 @@ import { formatEventPrice } from "@/lib/money";
 import { eventPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
 import { DemoBadge } from "./demo-badge";
-import { EventDateTile } from "./event-date-tile";
+import { EventArt } from "./event-art";
 import { OfferTag } from "./offer-tag";
 
 /** Prévia exibida sobre o mapa ao clicar num marcador. */
@@ -70,7 +70,7 @@ export function EventPreview({
       </div>
 
       <div className="flex gap-3 p-3">
-        <EventDateTile startsAt={e.starts_at} />
+        <EventArt event={e} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           {e.is_demo && <DemoBadge className="self-start" />}
           <h2 className="text-lg font-semibold leading-tight tracking-tight">

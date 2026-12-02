@@ -12,6 +12,17 @@ Plataforma de descoberta de eventos de música eletrônica no Brasil: mapa inter
 - Descrição de evento curta e objetiva: no máximo 800 caracteres (`DESCRIPTION_MAX_LENGTH` em `lib/data.ts`; o build falha se algum evento passar disso). Texto próprio, informativo, sem hipérbole e sem copiar legendas de divulgação.
 - Não gerar páginas de SEO vazias: página de cidade ou gênero só é indexável com pelo menos 3 eventos futuros; abaixo disso, `noindex`.
 
+## Cadastro de eventos a partir de print ou divulgação
+
+Quando o usuário enviar print, post ou arte de um evento, cadastrar o evento completo a partir do material, sem pedir os dados um a um:
+
+- Extrair tudo o que estiver visível: título, data e horários (fuso `America/Sao_Paulo`), cidade/UF, venue, endereço, line-up, gêneros (citados no texto ou na descrição dos artistas), organizador, redes oficiais (@ citados), preço e lotes, plataforma de venda.
+- Escrever a descrição com texto próprio, informativo, até 800 caracteres (não copiar a legenda).
+- Arte: recortar só a arte do post e salvar com `node scripts/add-event-image.mjs <imagem> <slug> [--crop x,y,w,h]`, que gera `public/eventos/<slug>.webp`; usar `image_url: "/eventos/<slug>.webp"`.
+- Coordenadas: geocodificar o endereço; se não der, usar o centro da cidade com `geo_precision: "approximate"`.
+- `is_demo: false` e `source` com a origem e a data da publicação.
+- Pendente por padrão: só o link oficial de ingresso (`ticket_url`), a pedir ao usuário. Nunca inventar o que não está no material: campo ausente fica `null` e a interface mostra "não informado".
+
 ## Stack
 
 - Next.js (App Router, TypeScript, Server Components por padrão)

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DemoBadge } from "@/components/demo-badge";
-import { EventDateTile } from "@/components/event-date-tile";
+import { EventArt } from "@/components/event-art";
 import { EventJsonLd } from "@/components/event-json-ld";
 import { EventStatus } from "@/components/event-status";
 import { MiniMap } from "@/components/mini-map";
@@ -63,12 +63,7 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
 
       <article className="mt-4 grid gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
         <div className="flex flex-col gap-4">
-          {e.image_url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={e.image_url} alt="" className="aspect-[4/5] w-full object-cover" />
-          ) : (
-            <EventDateTile startsAt={e.starts_at} size="lg" />
-          )}
+          <EventArt event={e} size="lg" priority />
 
           <section className="flex flex-col gap-2 border border-ink p-4" aria-label={copy.event.tickets}>
             <p className="text-xl font-semibold">{formatEventPrice(e)}</p>

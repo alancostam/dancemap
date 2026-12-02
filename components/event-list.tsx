@@ -6,7 +6,7 @@ import { formatEventPrice } from "@/lib/money";
 import { eventPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
 import { DemoBadge } from "./demo-badge";
-import { EventDateTile } from "./event-date-tile";
+import { EventArt } from "./event-art";
 import { OfferTag } from "./offer-tag";
 
 export function EventList({
@@ -21,7 +21,7 @@ export function EventList({
     <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
       {events.map((e) => (
         <li key={e.id} className="flex gap-3 border border-line bg-paper p-3 md:p-4">
-          <EventDateTile startsAt={e.starts_at} />
+          <EventArt event={e} />
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <div className="flex items-start justify-between gap-2">
               <h2 className="text-base font-semibold leading-tight tracking-tight">
