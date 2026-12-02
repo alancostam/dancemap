@@ -110,6 +110,7 @@ export const copy = {
     ended: "Evento encerrado",
     happeningNow: "Acontecendo agora",
     notFound: "Evento não encontrado.",
+    photoCredit: (c: string) => `Foto: ${c}`,
   },
   price: {
     free: "Gratuito",

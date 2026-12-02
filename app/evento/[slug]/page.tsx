@@ -113,6 +113,7 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
           <div className="flex flex-col gap-3">
             <EventArt event={e} size="lg" priority />
+            {e.image_credit && <p className="text-[11px] uppercase tracking-wider text-black/60">{copy.event.photoCredit(e.image_credit)}</p>}
           </div>
 
           <div className="flex min-w-0 flex-col gap-6">

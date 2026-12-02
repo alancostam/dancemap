@@ -66,6 +66,10 @@ export type DanceEvent = {
   /** Plataforma de venda informada pela organização, quando não há link cadastrado. */
   ticket_platform?: string;
   image_url: string | null;
+  /** "flyer" (padrão) ou "foto": sem flyer, foto do headliner ou do local em P&B claro. */
+  image_kind?: "flyer" | "foto";
+  /** Crédito da foto, quando a imagem não é o flyer oficial (ex.: "Divulgação / Cat Dealers"). */
+  image_credit?: string | null;
   offers: Offer[];
   /** De onde a informação foi verificada. */
   source?: string;

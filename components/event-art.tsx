@@ -22,7 +22,7 @@ export function EventArt({
     return (
       <Image
         src={event.image_url}
-        alt={`Arte de divulgação: ${event.title}`}
+        alt={event.image_kind === "foto" ? `Foto de divulgação: ${event.title}` : `Arte de divulgação: ${event.title}`}
         width={1200}
         height={1500}
         priority={priority}

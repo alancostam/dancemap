@@ -4,6 +4,7 @@ import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { BRAND } from "./brand";
 import { copy } from "./copy";
+import { formatShortDate } from "./dates";
 import { cityLine, formatWhenShort } from "./event-format";
 import { OgLogo, ogFonts } from "./og-brand";
 import { SITE_DOMAIN } from "./site";
@@ -90,6 +91,30 @@ async function flyerImage(e: DanceEvent, maxW: number, maxH: number) {
   }
 }
 
+/** Sem flyer nem foto: bloco com a data e módulos de pixel da marca. */
+function FallbackArt({ e, w, h, theme }: { e: DanceEvent; w: number; h: number; theme: StoryTheme }) {
+  const bg = theme === "verde" ? BRAND.sage : BRAND.green;
+  const fg = theme === "verde" ? BRAND.green : BRAND.sage;
+  const r = rng(e.slug.length * 7 + 3);
+  const cols = 12;
+  const cell = w / cols;
+  const rects: React.ReactElement[] = [];
+  for (let y = 0; y < 8; y++)
+    for (let x = 0; x < cols; x++) {
+      if (r() < 0.55 * (x / (cols - 1)) * (1 - y / 8)) rects.push(<rect key={`${x}-${y}`} x={x * cell} y={y * cell} width={cell} height={cell} fill={fg} />);
+    }
+  const [day, month] = formatShortDate(e.starts_at).split(" ");
+  return (
+    <div style={{ display: "flex", position: "relative", width: w, height: h, background: bg, color: fg, padding: 48, flexDirection: "column", justifyContent: "flex-end" }}>
+      <svg width={w} height={cell * 8} viewBox={`0 0 ${w} ${cell * 8}`} style={{ position: "absolute", top: 0, left: 0 }}>
+        {rects}
+      </svg>
+      <span style={{ fontSize: 260, fontWeight: 700, lineHeight: 0.85, letterSpacing: -8 }}>{day}</span>
+      <span style={{ fontSize: 48, letterSpacing: 4 }}>{month.toUpperCase()}</span>
+    </div>
+  );
+}
+
 export async function eventStoryImage(e: DanceEvent, theme: StoryTheme = "verde") {
   const t = STORY_THEMES[theme];
   const flyer = await flyerImage(e, 720, 900);
@@ -131,7 +156,7 @@ export async function eventStoryImage(e: DanceEvent, theme: StoryTheme = "verde"
             // eslint-disable-next-line @next/next/no-img-element
             <img src={flyer.src} width={FW} height={FH} alt="" />
           ) : (
-            <div style={{ display: "flex", width: FW, height: FH, background: BRAND.black, opacity: 0.25 }} />
+            <FallbackArt e={e} w={FW} h={FH} theme={theme} />
           )}
 
           <div style={{ display: "flex", flexDirection: "column", width: FW, marginTop: 30, gap: 12 }}>
