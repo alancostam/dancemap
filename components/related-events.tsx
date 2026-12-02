@@ -2,6 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { copy } from "@/lib/copy";
 import { getRelatedEvents } from "@/lib/data";
+import { placeLine } from "@/lib/event-format";
 import { eventPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
 import { DemoBadge } from "./demo-badge";
@@ -27,7 +28,7 @@ export async function RelatedEvents({ event }: { event: DanceEvent }) {
                   {e.title}
                 </span>
                 <span className="text-sm text-muted">
-                  {e.venue.name} · {e.city.name}, {e.city.uf}
+                  {placeLine(e)}
                 </span>
               </span>
             </Link>

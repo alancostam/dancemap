@@ -12,7 +12,8 @@ import { RelatedEvents } from "@/components/related-events";
 import { WhatsAppShare } from "@/components/whatsapp-share";
 import { copy } from "@/lib/copy";
 import { getEventBySlug, getEventSlugs } from "@/lib/data";
-import { formatLongDate, formatShortDate, formatTime } from "@/lib/dates";
+import { formatShortDate } from "@/lib/dates";
+import { formatWhenLong, genresLine, placeLine, venueName } from "@/lib/event-format";
 import { exploreHref } from "@/lib/filters";
 import { formatEventPrice } from "@/lib/money";
 import { eventPath } from "@/lib/site";
@@ -27,7 +28,7 @@ export async function generateMetadata(
   const { slug } = await props.params;
   const e = await getEventBySlug(slug);
   if (!e) return { title: copy.event.notFound };
-  const summary = `${formatShortDate(e.starts_at)} · ${e.venue.name}, ${e.city.name}/${e.city.uf}`;
+  const summary = `${formatShortDate(e.starts_at)} · ${placeLine(e)}`;
   const description = `${summary}. ${e.description}`.slice(0, 200);
   return {
     title: e.title,
@@ -67,6 +68,7 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
 
           <section className="flex flex-col gap-2 border border-ink p-4" aria-label={copy.event.tickets}>
             <p className="text-xl font-semibold">{formatEventPrice(e)}</p>
+            {e.price_note && <p className="text-sm">{e.price_note}</p>}
             {e.offers.map((o) => (
               <div key={o.id} className="flex flex-wrap items-baseline justify-between gap-2">
                 <OfferTag offer={o} />
@@ -105,42 +107,45 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
             <div className="flex flex-wrap gap-1.5">
               {e.is_demo && <DemoBadge />}
               <Suspense fallback={null}>
-                <EventStatus startsAt={e.starts_at} endsAt={e.ends_at} />
+                <EventStatus startsAt={e.starts_at} endsAt={e.ends_at} timeTbd={e.time_tbd} />
               </Suspense>
             </div>
-            <p className={label}>{e.genres.map((g) => g.name).join(" / ")}</p>
+            {genresLine(e) && <p className={label}>{genresLine(e)}</p>}
             <h1 className="text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
               {e.title}
             </h1>
-            <p className="text-base">
-              {formatLongDate(e.starts_at)} · {formatTime(e.starts_at)} às{" "}
-              {formatTime(e.ends_at)}
-            </p>
-            <p className="text-base text-muted">
-              {e.venue.name} · {e.city.name}, {e.city.uf}
-            </p>
+            <p className="text-base">{formatWhenLong(e)}</p>
+            <p className="text-base text-muted">{placeLine(e)}</p>
           </header>
 
           <section className="flex flex-col gap-2">
             <h2 className={label}>{copy.event.about}</h2>
             <p className="max-w-prose leading-relaxed">{e.description}</p>
+            {e.description_ai && (
+              <p className="text-xs text-muted">{copy.event.aiSummary}</p>
+            )}
           </section>
 
           <section className="flex flex-col gap-2">
             <h2 className={label}>{copy.event.lineup}</h2>
-            <ul className="text-lg font-medium leading-snug">
-              {e.lineup.map((a) => (
-                <li key={a}>{a}</li>
-              ))}
-            </ul>
+            {e.lineup.length ? (
+              <ul className="text-lg font-medium leading-snug">
+                {e.lineup.map((a) => (
+                  <li key={a}>{a}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-muted">{copy.event.lineupUnknown}</p>
+            )}
           </section>
 
           <section className="flex flex-col gap-2">
             <h2 className={label}>{copy.event.location}</h2>
             <p>
-              <span className="font-medium">{e.venue.name}</span>
+              <span className="font-medium">{venueName(e)}</span>
               <span className="block text-muted">
-                {e.venue.address} · {e.city.name}, {e.city.uf}
+                {e.venue.address ? `${e.venue.address} · ` : ""}
+                {e.city.name}, {e.city.uf}
               </span>
             </p>
             <div className="relative h-52 overflow-hidden border border-line">

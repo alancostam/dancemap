@@ -12,7 +12,8 @@ export function EventArt({
   size?: "md" | "lg";
   priority?: boolean;
 }) {
-  if (!event.image_url) return <EventDateTile startsAt={event.starts_at} size={size} />;
+  if (!event.image_url)
+    return <EventDateTile startsAt={event.starts_at} size={size} timeTbd={event.time_tbd} />;
   return size === "lg" ? (
     <Image
       src={event.image_url}

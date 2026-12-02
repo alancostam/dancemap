@@ -48,15 +48,15 @@ export async function getEvents(
     if (e.ends_at <= nowIso) return false;
     if (filters.cidade && e.city.slug !== filters.cidade) return false;
     if (filters.uf && e.city.uf !== filters.uf) return false;
-    if (filters.preco === "gratuito" && !e.is_free) return false;
+    if (filters.preco === "gratuito" && !e.is_free && e.price_min !== 0) return false;
     if (filters.preco === "pago" && e.is_free) return false;
     if (filters.oferta && !hasActiveOffer(e, nowIso)) return false;
     if (artista && !e.lineup.some((a) => normalizeText(a).includes(artista)))
       return false;
     if (
       local &&
-      ![e.venue.name, e.title, e.organizer.name].some((s) =>
-        normalizeText(s).includes(local),
+      ![e.venue.name, e.title, e.organizer.name].some(
+        (s) => s && normalizeText(s).includes(local),
       )
     )
       return false;
@@ -88,7 +88,11 @@ export async function getSearchSuggestions(): Promise<{
     [...new Set(xs)].sort((a, b) => a.localeCompare(b, "pt-BR"));
   return {
     artists: sort(allEvents.flatMap((e) => e.lineup)),
-    places: sort(allEvents.flatMap((e) => [e.venue.name, e.organizer.name])),
+    places: sort(
+      allEvents.flatMap((e) => [e.venue.name, e.organizer.name]).filter(
+        (s): s is string => Boolean(s),
+      ),
+    ),
   };
 }
 

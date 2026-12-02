@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { copy } from "@/lib/copy";
 import { getEventBySlug, getEventSlugs } from "@/lib/data";
-import { formatFullDate, formatTime } from "@/lib/dates";
+import { formatWhenShort, genresLine, placeLine } from "@/lib/event-format";
 
 export const alt = "Arte do evento no DanceMap";
 export const size = { width: 1200, height: 630 };
@@ -38,9 +38,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           )}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          {e && (
+          {e && genresLine(e) && (
             <span style={{ fontSize: 32, opacity: 0.75 }}>
-              {e.genres.map((g) => g.name).join(" / ").toUpperCase()}
+              {genresLine(e)?.toUpperCase()}
             </span>
           )}
           <span style={{ fontSize: title.length > 40 ? 64 : 84, fontWeight: 700, lineHeight: 1.05 }}>
@@ -49,12 +49,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         </div>
         {e && (
           <div style={{ display: "flex", flexDirection: "column", fontSize: 34, gap: 6 }}>
-            <span>
-              {formatFullDate(e.starts_at)} · {formatTime(e.starts_at)}
-            </span>
-            <span style={{ opacity: 0.75 }}>
-              {e.venue.name} · {e.city.name}, {e.city.uf}
-            </span>
+            <span>{formatWhenShort(e)}</span>
+            <span style={{ opacity: 0.75 }}>{placeLine(e)}</span>
           </div>
         )}
       </div>

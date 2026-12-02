@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { copy } from "@/lib/copy";
-import { formatFullDate, formatTime, formatWeekday } from "@/lib/dates";
+import { formatWhenShort, genresLine, placeLine } from "@/lib/event-format";
 import { exploreHref } from "@/lib/filters";
 import { formatEventPrice } from "@/lib/money";
 import { eventPath } from "@/lib/site";
@@ -31,16 +31,13 @@ export function EventList({
               </h2>
               {e.is_demo && <DemoBadge className="shrink-0" />}
             </div>
-            <p className="text-sm text-muted">
-              <span className="capitalize">{formatWeekday(e.starts_at)}</span>,{" "}
-              {formatFullDate(e.starts_at)} · {formatTime(e.starts_at)}
-            </p>
-            <p className="truncate text-sm">
-              {e.venue.name} · {e.city.name}, {e.city.uf}
-            </p>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
-              {e.genres.map((g) => g.name).join(" / ")}
-            </p>
+            <p className="text-sm text-muted">{formatWhenShort(e)}</p>
+            <p className="truncate text-sm">{placeLine(e)}</p>
+            {genresLine(e) && (
+              <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
+                {genresLine(e)}
+              </p>
+            )}
             <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-1">
               <div className="flex flex-col gap-0.5">
                 <p className="text-sm font-medium">{formatEventPrice(e)}</p>

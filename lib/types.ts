@@ -25,12 +25,20 @@ export type DanceEvent = {
   slug: string;
   title: string;
   description: string;
+  /** Descrição complementada por IA (material de divulgação insuficiente). */
+  description_ai?: boolean;
   starts_at: string;
   ends_at: string;
+  /**
+   * Horário não divulgado: starts_at é 00:00 do primeiro dia e ends_at 23:59
+   * do último (no fuso de São Paulo). Permite eventos de vários dias.
+   */
+  time_tbd?: boolean;
   city: City;
   venue: {
-    name: string;
-    address: string;
+    /** null quando o local ainda não foi divulgado. */
+    name: string | null;
+    address: string | null;
     lat: number;
     lng: number;
     /** "approximate" quando o ponto no mapa não corresponde ao endereço exato. */
@@ -40,7 +48,10 @@ export type DanceEvent = {
   lineup: string[];
   organizer: { name: string; links?: OfficialLink[] };
   is_free: boolean;
+  /** 0 quando há opção de ingresso gratuito, mesmo que também haja pagos. */
   price_min: number | null;
+  /** Condições de preço em uma frase (ex.: gratuito com entrada até 20h30). */
+  price_note?: string | null;
   currency: "BRL";
   ticket_url: string | null;
   /** Plataforma de venda informada pela organização, quando não há link cadastrado. */

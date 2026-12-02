@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { copy } from "@/lib/copy";
-import { formatFullDate, formatTime, formatWeekday } from "@/lib/dates";
+import { formatWhenLong, genresLine, venueName } from "@/lib/event-format";
 import { formatEventPrice } from "@/lib/money";
 import { eventPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
@@ -76,27 +76,30 @@ export function EventPreview({
           <h2 className="text-lg font-semibold leading-tight tracking-tight">
             {e.title}
           </h2>
-          <p className="text-sm text-muted">
-            <span className="capitalize">{formatWeekday(e.starts_at)}</span>,{" "}
-            {formatFullDate(e.starts_at)} · {formatTime(e.starts_at)} às{" "}
-            {formatTime(e.ends_at)}
-          </p>
-          <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
-            {e.genres.map((g) => g.name).join(" / ")}
-          </p>
+          <p className="text-sm text-muted">{formatWhenLong(e)}</p>
+          {genresLine(e) && (
+            <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
+              {genresLine(e)}
+            </p>
+          )}
         </div>
       </div>
 
-      <p className="border-t border-line px-3 py-3 text-sm leading-relaxed">
-        {e.description}
-      </p>
+      <div className="border-t border-line px-3 py-3">
+        <p className="text-sm leading-relaxed">{e.description}</p>
+        {e.description_ai && (
+          <p className="pt-1.5 text-xs text-muted">{copy.event.aiSummary}</p>
+        )}
+      </div>
 
       <dl className="grid gap-2 border-t border-line px-3 py-3 text-sm">
         <div>
           <dt className="sr-only">{copy.event.venue}</dt>
           <dd>
-            <span className="font-medium">{e.venue.name}</span>
-            <span className="block text-muted">{e.venue.address}</span>
+            <span className="font-medium">{venueName(e)}</span>
+            {e.venue.address && (
+              <span className="block text-muted">{e.venue.address}</span>
+            )}
             {e.venue.geo_precision === "approximate" && (
               <span className="block text-xs text-muted">
                 {copy.event.approximateLocation}
@@ -108,7 +111,7 @@ export function EventPreview({
           <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">
             {copy.event.lineup}
           </dt>
-          <dd>{e.lineup.join(", ")}</dd>
+          <dd>{e.lineup.length ? e.lineup.join(", ") : copy.event.lineupUnknown}</dd>
         </div>
         <div>
           <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">
@@ -128,6 +131,7 @@ export function EventPreview({
             {copy.event.open} →
           </Link>
         </div>
+        {e.price_note && <p className="text-sm">{e.price_note}</p>}
         {e.offers.map((o) => (
           <OfferTag key={o.id} offer={o} />
         ))}

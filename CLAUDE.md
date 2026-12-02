@@ -18,6 +18,7 @@ Quando o usuário enviar print, post ou arte de um evento, cadastrar o evento co
 
 - Extrair tudo o que estiver visível: título, data e horários (fuso `America/Sao_Paulo`), cidade/UF, venue, endereço, line-up, gêneros (citados no texto ou na descrição dos artistas), organizador, redes oficiais (@ citados), preço e lotes, plataforma de venda.
 - Escrever a descrição com texto próprio, informativo, até 800 caracteres (não copiar a legenda).
+- Se o material não bastar para uma descrição útil (ex.: só data e cidade), complementar com um resumo básico gerado por IA: contexto do festival, da festa ou do coletivo, dos artistas principais e do formato, só com informações públicas de que haja segurança. Marcar com `description_ai: true`; a interface mostra o aviso de resumo gerado por IA. Dados práticos (data, local, preço, horário) continuam vindo só do material.
 - Arte: recortar só a arte do post e salvar com `node scripts/add-event-image.mjs <imagem> <slug> [--crop x,y,w,h]`, que gera `public/eventos/<slug>.webp`; usar `image_url: "/eventos/<slug>.webp"`.
 - Coordenadas: geocodificar o endereço; se não der, usar o centro da cidade com `geo_precision: "approximate"`.
 - `is_demo: false` e `source` com a origem e a data da publicação.

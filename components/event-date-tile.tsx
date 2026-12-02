@@ -4,9 +4,11 @@ import { formatShortDate, formatTime, formatWeekday } from "@/lib/dates";
 export function EventDateTile({
   startsAt,
   size = "md",
+  timeTbd = false,
 }: {
   startsAt: string;
   size?: "md" | "lg";
+  timeTbd?: boolean;
 }) {
   const [day, month] = formatShortDate(startsAt).split(" ");
   const big = size === "lg";
@@ -18,7 +20,8 @@ export function EventDateTile({
       aria-hidden="true"
     >
       <span className="font-mono text-[11px] uppercase tracking-wider opacity-70">
-        {formatWeekday(startsAt)} · {formatTime(startsAt)}
+        {formatWeekday(startsAt)}
+        {!timeTbd && ` · ${formatTime(startsAt)}`}
       </span>
       <span className="leading-none">
         <span

@@ -19,5 +19,6 @@ export function formatBRL(value: number): string {
 export function formatEventPrice(event: DanceEvent): string {
   if (event.is_free) return copy.price.free;
   if (event.price_min === null) return copy.price.unknown;
+  if (event.price_min === 0) return copy.price.freeOption;
   return `${copy.price.from} ${formatBRL(event.price_min)}`;
 }

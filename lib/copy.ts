@@ -79,6 +79,11 @@ export const copy = {
     ticketPlatform: (p: string) => `Ingressos à venda via ${p}.`,
     approximateLocation: "Posição no mapa aproximada; confira o endereço.",
     source: "Fonte",
+    timeUnknown: "horário não divulgado",
+    aiSummary:
+      "Resumo gerado por IA a partir da divulgação e de informações públicas; pode conter imprecisões.",
+    venueUnknown: "Local não divulgado",
+    lineupUnknown: "Line-up não divulgado.",
     back: "Explorar",
     open: "Ver evento",
     about: "Sobre",
@@ -98,6 +103,7 @@ export const copy = {
     free: "Gratuito",
     from: "a partir de",
     unknown: "Preço não informado",
+    freeOption: "Há ingressos gratuitos",
   },
   demo: {
     badge: "Demonstração",

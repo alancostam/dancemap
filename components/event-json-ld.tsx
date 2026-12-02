@@ -1,3 +1,4 @@
+import { dayKey } from "@/lib/dates";
 import { absoluteUrl, eventPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
 
@@ -10,8 +11,9 @@ export function EventJsonLd({ event: e }: { event: DanceEvent }) {
     name: e.title,
     description: e.description,
     url,
-    startDate: e.starts_at,
-    endDate: e.ends_at,
+    // Sem horário divulgado, informa só a data (AAAA-MM-DD).
+    startDate: e.time_tbd ? dayKey(new Date(e.starts_at)) : e.starts_at,
+    endDate: e.time_tbd ? dayKey(new Date(e.ends_at)) : e.ends_at,
     eventStatus:
       e.status === "cancelled"
         ? "https://schema.org/EventCancelled"
@@ -20,10 +22,10 @@ export function EventJsonLd({ event: e }: { event: DanceEvent }) {
     image: [e.image_url ?? `${url}/opengraph-image`],
     location: {
       "@type": "Place",
-      name: e.venue.name,
+      name: e.venue.name ?? `${e.city.name}, ${e.city.uf}`,
       address: {
         "@type": "PostalAddress",
-        streetAddress: e.venue.address,
+        ...(e.venue.address && { streetAddress: e.venue.address }),
         addressLocality: e.city.name,
         addressRegion: e.city.uf,
         addressCountry: "BR",
@@ -32,7 +34,9 @@ export function EventJsonLd({ event: e }: { event: DanceEvent }) {
         geo: { "@type": "GeoCoordinates", latitude: e.venue.lat, longitude: e.venue.lng },
       }),
     },
-    performer: e.lineup.map((name) => ({ "@type": "PerformingGroup", name })),
+    ...(e.lineup.length > 0 && {
+      performer: e.lineup.map((name) => ({ "@type": "PerformingGroup", name })),
+    }),
     organizer: {
       "@type": "Organization",
       name: e.organizer.name,
