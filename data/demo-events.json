@@ -14,9 +14,9 @@
       },
       "venue": {
         "name": "Pista Clube",
-        "address": "R. José Francisco Correia, 900",
-        "lat": -26.9906,
-        "lng": -48.6348,
+        "address": "R. José Francisco Correia, 908 – Nova Esperança (Music Park BC)",
+        "lat": -27.0270935,
+        "lng": -48.6151515,
         "geo_precision": "approximate"
       },
       "genres": [
@@ -68,7 +68,7 @@
       "ticket_platform": "Shotgun",
       "image_url": "/eventos/zero-um-7-anos-vera-balneario-camboriu-2026-12-04.webp",
       "offers": [],
-      "source": "Post oficial de @pista.clube e @zeroum.xyz no Instagram (18/11/2026)",
+      "source": "Post oficial de @pista.clube e @zeroum.xyz no Instagram (18/11/2026); endereço do Music Park BC: Pensa no Evento e Blueticket",
       "status": "published",
       "is_demo": false
     },
