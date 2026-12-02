@@ -14,3 +14,4 @@ export function absoluteUrl(path: string): string {
 export const eventPath = (slug: string) => `/evento/${slug}`;
 export const cityPath = (slug: string) => `/cidade/${slug}`;
 export const genrePath = (slug: string) => `/genero/${slug}`;
+export const organizerPath = (slug: string) => `/organizador/${slug}`;

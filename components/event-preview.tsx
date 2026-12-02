@@ -2,11 +2,12 @@ import Link from "next/link";
 import { copy } from "@/lib/copy";
 import { formatWhenLong, genresLine } from "@/lib/event-format";
 import { formatEventPrice } from "@/lib/money";
-import { eventPath } from "@/lib/site";
+import { eventPath, organizerPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
 import { DemoBadge } from "./demo-badge";
 import { EventArt } from "./event-art";
 import { OfferTag } from "./offer-tag";
+import { RegionGlyph } from "./region-glyph";
 
 /** Prévia exibida sobre o mapa ao clicar num marcador. */
 export function EventPreview({
@@ -55,7 +56,8 @@ export function EventPreview({
             </button>
           </div>
         ) : (
-          <span className="text-xs uppercase tracking-wider text-muted">
+          <span className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted">
+            <RegionGlyph uf={e.city.uf} className="h-4 w-4 shrink-0 text-green" />
             {e.city.name} · {e.city.uf}
           </span>
         )}
@@ -119,7 +121,16 @@ export function EventPreview({
           <dt className="text-[11px] uppercase tracking-wider text-muted">
             {copy.event.organizer}
           </dt>
-          <dd>{e.organizer.name}</dd>
+          <dd>
+            {e.organizers.map((o, i) => (
+              <span key={o.slug}>
+                {i > 0 && " e "}
+                <Link href={organizerPath(o.slug)} className="underline underline-offset-4 hover:no-underline">
+                  {o.name}
+                </Link>
+              </span>
+            ))}
+          </dd>
         </div>
       </dl>
 

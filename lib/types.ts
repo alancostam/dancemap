@@ -17,6 +17,8 @@ export type Offer = {
 
 export type OfficialLink = { label: string; url: string };
 
+export type Organizer = { slug: string; name: string; links?: OfficialLink[] };
+
 export type City = { slug: string; name: string; uf: string };
 export type Genre = { slug: string; name: string };
 
@@ -52,7 +54,8 @@ export type DanceEvent = {
   };
   genres: Genre[];
   lineup: string[];
-  organizer: { name: string; links?: OfficialLink[] };
+  /** Produtores/organizadores (cada um tem página em /organizador/[slug]). */
+  organizers: Organizer[];
   is_free: boolean;
   /** 0 quando há opção de ingresso gratuito, mesmo que também haja pagos. */
   price_min: number | null;

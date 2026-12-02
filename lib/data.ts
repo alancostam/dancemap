@@ -4,7 +4,7 @@
  */
 import demo from "@/data/demo-events.json";
 import { dayKey, presetRange } from "./dates";
-import type { City, DanceEvent, EventFilters, Genre } from "./types";
+import type { City, DanceEvent, EventFilters, Genre, Organizer } from "./types";
 
 /** Regra editorial: descrição curta e objetiva. */
 export const DESCRIPTION_MAX_LENGTH = 800;
@@ -55,7 +55,7 @@ export async function getEvents(
       return false;
     if (
       local &&
-      ![e.venue.name, e.title, e.organizer.name].some(
+      ![e.venue.name, e.title, ...e.organizers.map((o) => o.name)].some(
         (s) => s && normalizeText(s).includes(local),
       )
     )
@@ -89,7 +89,7 @@ export async function getSearchSuggestions(): Promise<{
   return {
     artists: sort(allEvents.flatMap((e) => e.lineup)),
     places: sort(
-      allEvents.flatMap((e) => [e.venue.name, e.organizer.name]).filter(
+      allEvents.flatMap((e) => [e.venue.name, ...e.organizers.map((o) => o.name)]).filter(
         (s): s is string => Boolean(s),
       ),
     ),
@@ -186,4 +186,27 @@ export async function getGenreBySlug(slug: string): Promise<Genre | null> {
 /** Eventos publicados e reais (não demo), para o sitemap. */
 export async function getIndexableEvents(): Promise<DanceEvent[]> {
   return allEvents.filter((e) => !e.is_demo);
+}
+
+/** Todos os produtores com pelo menos um evento publicado. */
+export async function getOrganizers(): Promise<Organizer[]> {
+  const map = new Map(allEvents.flatMap((e) => e.organizers).map((o) => [o.slug, o]));
+  return [...map.values()].sort(byName);
+}
+
+export async function getOrganizerBySlug(slug: string): Promise<Organizer | null> {
+  return (await getOrganizers()).find((o) => o.slug === slug) ?? null;
+}
+
+/** Eventos de um produtor: futuros (em ordem) e passados (do mais recente). */
+export async function getOrganizerEvents(
+  slug: string,
+  now: Date = new Date(),
+): Promise<{ upcoming: DanceEvent[]; past: DanceEvent[] }> {
+  const nowIso = now.toISOString();
+  const mine = allEvents.filter((e) => e.organizers.some((o) => o.slug === slug));
+  return {
+    upcoming: mine.filter((e) => e.ends_at > nowIso),
+    past: mine.filter((e) => e.ends_at <= nowIso).reverse(),
+  };
 }

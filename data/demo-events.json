@@ -39,19 +39,28 @@
         "Tati Pimont",
         "Holz b2b Vinicius"
       ],
-      "organizer": {
-        "name": "Pista Clube e Zero Um",
-        "links": [
-          {
-            "label": "Instagram do Pista Clube",
-            "url": "https://www.instagram.com/pista.clube/"
-          },
-          {
-            "label": "Instagram do Zero Um",
-            "url": "https://www.instagram.com/zeroum.xyz/"
-          }
-        ]
-      },
+      "organizers": [
+        {
+          "slug": "pista-clube",
+          "name": "Pista Clube",
+          "links": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/pista.clube/"
+            }
+          ]
+        },
+        {
+          "slug": "zero-um",
+          "name": "Zero Um",
+          "links": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/zeroum.xyz/"
+            }
+          ]
+        }
+      ],
       "is_free": false,
       "price_min": null,
       "currency": "BRL",
@@ -93,19 +102,28 @@
         "Boris Brejcha",
         "Argy"
       ],
-      "organizer": {
-        "name": "Só Track Boa e Entourage",
-        "links": [
-          {
-            "label": "Instagram do Só Track Boa",
-            "url": "https://www.instagram.com/sotrackboa/"
-          },
-          {
-            "label": "Instagram da Entourage",
-            "url": "https://www.instagram.com/entourage.br/"
-          }
-        ]
-      },
+      "organizers": [
+        {
+          "slug": "so-track-boa",
+          "name": "Só Track Boa",
+          "links": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/sotrackboa/"
+            }
+          ]
+        },
+        {
+          "slug": "entourage",
+          "name": "Entourage",
+          "links": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/entourage.br/"
+            }
+          ]
+        }
+      ],
       "is_free": false,
       "price_min": null,
       "price_note": null,
@@ -187,15 +205,18 @@
         "Marilin",
         "Bárbara Malagoli"
       ],
-      "organizer": {
-        "name": "Gop Tun",
-        "links": [
-          {
-            "label": "Instagram do Gop Tun",
-            "url": "https://www.instagram.com/goptun/"
-          }
-        ]
-      },
+      "organizers": [
+        {
+          "slug": "gop-tun",
+          "name": "Gop Tun",
+          "links": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/goptun/"
+            }
+          ]
+        }
+      ],
       "is_free": false,
       "price_min": null,
       "price_note": null,
@@ -231,15 +252,18 @@
       },
       "genres": [],
       "lineup": [],
-      "organizer": {
-        "name": "Masterplano",
-        "links": [
-          {
-            "label": "Instagram da Masterplano",
-            "url": "https://www.instagram.com/masterplanobh/"
-          }
-        ]
-      },
+      "organizers": [
+        {
+          "slug": "masterplano",
+          "name": "Masterplano",
+          "links": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/masterplanobh/"
+            }
+          ]
+        }
+      ],
       "is_free": false,
       "price_min": 0,
       "price_note": "Gratuito com entrada até 20h30 (sujeito à lotação) ou R$ 70 sem restrição de horário.",
@@ -278,15 +302,18 @@
         "Maya Fourteen",
         "Ricardo Lin"
       ],
-      "organizer": {
-        "name": "Terraza Music Park",
-        "links": [
-          {
-            "label": "Instagram do Terraza Music Park",
-            "url": "https://www.instagram.com/terrazamusicpark/"
-          }
-        ]
-      },
+      "organizers": [
+        {
+          "slug": "terraza-music-park",
+          "name": "Terraza Music Park",
+          "links": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/terrazamusicpark/"
+            }
+          ]
+        }
+      ],
       "is_free": false,
       "price_min": null,
       "price_note": null,
@@ -333,15 +360,18 @@
         "Kaká Franco",
         "Caio Castilho b2b Joaum"
       ],
-      "organizer": {
-        "name": "Terraza Music Park",
-        "links": [
-          {
-            "label": "Instagram do Terraza Music Park",
-            "url": "https://www.instagram.com/terrazamusicpark/"
-          }
-        ]
-      },
+      "organizers": [
+        {
+          "slug": "terraza-music-park",
+          "name": "Terraza Music Park",
+          "links": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/terrazamusicpark/"
+            }
+          ]
+        }
+      ],
       "is_free": false,
       "price_min": null,
       "price_note": null,

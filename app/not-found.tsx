@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { copy } from "@/lib/copy";
+import { RegionTile } from "@/components/region-glyph";
 
 export default function NotFound() {
   return (
@@ -10,6 +11,7 @@ export default function NotFound() {
       <Link href="/" className="mt-2 self-start underline underline-offset-4">
         {copy.notFound.back}
       </Link>
+      <RegionTile uf="BR" label="BRASIL" className="mt-6 w-48" />
     </main>
   );
 }

@@ -10,6 +10,7 @@ import { MiniMap } from "@/components/mini-map";
 import { OfferTag } from "@/components/offer-tag";
 import { RelatedEvents } from "@/components/related-events";
 import { Meta } from "@/components/section-heading";
+import { RegionTile } from "@/components/region-glyph";
 import { WhatsAppShare } from "@/components/whatsapp-share";
 import { copy } from "@/lib/copy";
 import { getEventBySlug, getEventSlugs } from "@/lib/data";
@@ -17,7 +18,7 @@ import { formatShortDate } from "@/lib/dates";
 import { formatWhenLong, placeLine } from "@/lib/event-format";
 import { exploreHref } from "@/lib/filters";
 import { formatEventPrice } from "@/lib/money";
-import { cityPath, eventPath, genrePath } from "@/lib/site";
+import { cityPath, eventPath, genrePath, organizerPath } from "@/lib/site";
 
 export async function generateStaticParams() {
   return (await getEventSlugs()).map((slug) => ({ slug }));
@@ -97,7 +98,8 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
               {e.title}
             </h1>
           </div>
-          <div className="text-xl leading-snug lg:pt-8">
+          <div className="flex flex-col gap-4 text-xl leading-snug lg:pt-8">
+            <div>
             <p>{formatWhenLong(e)}</p>
             <p>
               {e.venue.name && `${e.venue.name}, `}
@@ -105,6 +107,10 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
                 {e.city.name}, {e.city.uf}
               </Link>
             </p>
+            </div>
+            <Link href={cityPath(e.city.slug)} className="block w-32 hover:opacity-90 lg:w-40" aria-label={`${copy.event.moreIn} ${e.city.name}`}>
+              <RegionTile uf={e.city.uf} label={`${e.city.name.toUpperCase()} · ${e.city.uf}`} />
+            </Link>
           </div>
         </header>
 
@@ -191,18 +197,20 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
                 </p>
               </Row>
               <Row label={copy.event.organizer}>
-                <p className="text-lg">{e.organizer.name}</p>
-                {e.organizer.links && e.organizer.links.length > 0 && (
-                  <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-base" aria-label={copy.event.officialLinks}>
-                    {e.organizer.links.map((l) => (
-                      <li key={l.url}>
-                        <a href={l.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                <ul className="flex flex-col gap-2">
+                  {e.organizers.map((o) => (
+                    <li key={o.slug} className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                      <Link href={organizerPath(o.slug)} className="text-lg underline underline-offset-4 hover:no-underline">
+                        {o.name}
+                      </Link>
+                      {o.links?.map((l) => (
+                        <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="text-sm text-black/60 hover:text-black hover:underline">
                           {l.label} ↗
                         </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                      ))}
+                    </li>
+                  ))}
+                </ul>
               </Row>
             </dl>
 

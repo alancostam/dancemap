@@ -8,6 +8,7 @@ import type { DanceEvent } from "@/lib/types";
 import { DemoBadge } from "./demo-badge";
 import { EventArt } from "./event-art";
 import { OfferTag } from "./offer-tag";
+import { RegionGlyph } from "./region-glyph";
 
 /** Grade editorial de eventos: arte em destaque, metadados em caixa alta e título grande. */
 export function EventList({
@@ -39,7 +40,10 @@ export function EventList({
               {e.title}
             </Link>
           </Title>
-          <p className="text-base">{placeLine(e)}</p>
+          <p className="flex items-center gap-2 text-base">
+            <RegionGlyph uf={e.city.uf} className="h-4 w-4 shrink-0 text-green" />
+            <span>{placeLine(e)}</span>
+          </p>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-dotted border-black pt-2 text-sm">
             <div className="flex flex-col gap-1">
               {formatEventPrice(e) && <span>{formatEventPrice(e)}</span>}

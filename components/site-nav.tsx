@@ -4,13 +4,14 @@ import { copy } from "@/lib/copy";
 import { getCities } from "@/lib/data";
 import { cityPath } from "@/lib/site";
 import { NavLink } from "./nav-link";
+import { RegionGlyph } from "./region-glyph";
 
 const MAIN = [
   ["/", copy.nav.explore],
   ["/agenda", copy.nav.agenda],
 ] as const;
 
-function Item({ href, label, size }: { href: string; label: string; size: "lg" | "md" }) {
+function Item({ href, label, size }: { href: string; label: React.ReactNode; size: "lg" | "md" }) {
   return (
     <Suspense
       fallback={
@@ -39,7 +40,17 @@ export async function SiteNav() {
       <nav aria-label={copy.nav.cities} className="flex flex-col gap-0.5 border-b border-dotted border-black py-3">
         <p className="mb-1 text-[11px] uppercase tracking-wider text-black/60">{copy.nav.cities}</p>
         {cities.map((c) => (
-          <Item key={c.slug} href={cityPath(c.slug)} label={`${c.name}, ${c.uf}`} size="md" />
+          <Item
+            key={c.slug}
+            href={cityPath(c.slug)}
+            size="md"
+            label={
+              <span className="flex items-center gap-2">
+                <RegionGlyph uf={c.uf} className="h-4 w-4 shrink-0 text-green" />
+                {c.name}, {c.uf}
+              </span>
+            }
+          />
         ))}
       </nav>
     </div>

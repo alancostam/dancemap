@@ -1,5 +1,5 @@
 import { dayKey } from "@/lib/dates";
-import { absoluteUrl, eventPath } from "@/lib/site";
+import { absoluteUrl, eventPath, organizerPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
 
 /** JSON-LD schema.org/MusicEvent. */
@@ -37,11 +37,11 @@ export function EventJsonLd({ event: e }: { event: DanceEvent }) {
     ...(e.lineup.length > 0 && {
       performer: e.lineup.map((name) => ({ "@type": "PerformingGroup", name })),
     }),
-    organizer: {
+    organizer: e.organizers.map((o) => ({
       "@type": "Organization",
-      name: e.organizer.name,
-      ...(e.organizer.links?.[0] && { url: e.organizer.links[0].url }),
-    },
+      name: o.name,
+      url: absoluteUrl(organizerPath(o.slug)),
+    })),
     ...(e.ticket_url &&
       (e.price_min !== null || e.is_free) && {
         offers: {

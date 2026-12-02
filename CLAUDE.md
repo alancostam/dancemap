@@ -42,6 +42,7 @@ Enquanto o Supabase não estiver configurado, a camada de dados lê `data/demo-e
 - `/oportunidades` ofertas ativas (desconto, lote especial, código, tempo limitado, cortesia autorizada, campanha de parceiro).
 - `/evento/[slug]` página do evento: arte, data e horário, cidade, venue e endereço, mini mapa, descrição, line-up, gêneros, organizador, redes oficiais, link oficial de ingresso, ofertas com validade, eventos relacionados e próximos.
 - `/cidade/[slug]`, `/genero/[slug]` landing pages dinâmicas (regra de indexação acima).
+- `/organizador/[slug]` página do produtor: todos os eventos dele (próximos e anteriores) e redes oficiais. Cada evento tem `organizers` (lista com `slug`, `name`, `links`); eventos em parceria aparecem na página de cada produtor. Mesma regra de indexação (3+ eventos futuros).
 - `/organizadores` apresentação + formulário simples de envio de evento (vai para a fila de validação).
 - `/admin` área restrita (papel `admin`): eventos ativos, pendentes, atualizados e cancelados; criação e edição; fila de validação; distribuição geográfica.
 

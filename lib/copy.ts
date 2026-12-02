@@ -98,6 +98,7 @@ export const copy = {
     officialLinks: "Redes oficiais",
     related: "Próximos eventos relacionados",
     seeAgenda: "Ver agenda completa",
+    moreIn: "Mais eventos em",
     when: "Data",
     ended: "Evento encerrado",
     happeningNow: "Acontecendo agora",
@@ -110,6 +111,7 @@ export const copy = {
   },
   footer: {
     tickets: "Ingressos sempre pelos canais oficiais de cada evento.",
+    citiesTitle: "DanceMap pelo Brasil",
   },
   demo: {
     badge: "Demonstração",
@@ -132,6 +134,16 @@ export const copy = {
     seeAgenda: "Ver na agenda com mais filtros",
     otherCities: "Outras cidades",
     otherGenres: "Outros gêneros",
+  },
+  organizer: {
+    title: (name: string) => `${name}: eventos`,
+    description: (name: string) =>
+      `Todos os eventos de música eletrônica produzidos por ${name}, com datas, locais e ingressos pelos canais oficiais.`,
+    kicker: "Produtor",
+    upcoming: "Próximos eventos",
+    past: "Eventos anteriores",
+    links: "Redes oficiais",
+    empty: "Nenhum evento futuro cadastrado por enquanto.",
   },
   notFound: {
     title: "Página não encontrada",
