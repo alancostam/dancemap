@@ -26,6 +26,10 @@ Quando o usuário enviar print, post ou arte de um evento, cadastrar o evento co
 - Completar o que o material não traz pesquisando na web (site oficial, página de venda, Resident Advisor, imprensa): horários, local e endereço, preço, line-up, gêneros, classificação etária e link oficial de ingresso. Usar só informação de fonte confiável e consistente; dados conflitantes entre fontes (ex.: preços de lotes diferentes) ficam de fora. Registrar as fontes em `source`.
 - O que não for encontrado fica `null`/vazio e simplesmente não aparece na interface: nunca escrever "não informado", "não divulgado" ou "a confirmar".
 
+### Quadro no Monday
+
+Eventos também chegam pelo quadro "Dance Map · Eventos" (Monday, workspace BnL, board `18442445613`): colunas Print (arquivo), Link de ingresso, Observações (informação do usuário, vale mais que a pesquisa), Status (Novo / Publicado / Precisa de revisão), Página no site e Story. Uma tarefa agendada lê o quadro às 9h52 e 16h52 (Brasília), cadastra os itens novos com o fluxo acima, atualiza links de ingresso trocados e preenche Status, Página no site, Story e um comentário no item.
+
 ## Stack
 
 - Next.js (App Router, TypeScript, Server Components por padrão)
