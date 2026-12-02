@@ -41,7 +41,8 @@ export function EventList({
             </Link>
           </Title>
           <EventPlace event={e} />
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-dotted border-black pt-2 text-sm">
+          {/* mt-auto: a régua de baixo fica na mesma linha em todos os cards da fileira (o mais alto define). */}
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-dotted border-black pt-2 text-sm">
             <div className="flex flex-col gap-1">
               {formatEventPrice(e) && <span>{formatEventPrice(e)}</span>}
               {e.offers.map((o) => (
