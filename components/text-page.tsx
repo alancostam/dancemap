@@ -25,7 +25,7 @@ export function TextPage({
       <div className="flex max-w-4xl flex-col">
         {sections.map((s) => (
           <section key={s.title} className="grid gap-2 border-b border-dotted border-black py-5 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
-            <h2 className="text-base font-bold uppercase leading-tight tracking-tight">{s.title}</h2>
+            <h2 className="text-base font-bold uppercase leading-tight tracking-tight">{keepCase(s.title)}</h2>
             <div className="flex flex-col gap-3 text-lg leading-snug">
               {s.body.map((p) => (
                 <p key={p}>{p}</p>
@@ -36,5 +36,19 @@ export function TextPage({
         {children}
       </div>
     </main>
+  );
+}
+
+/** Nomes que mantêm a grafia própria mesmo em títulos em caixa alta (ex.: BnL). */
+const KEEP_CASE = /(BnL)/;
+function keepCase(text: string) {
+  return text.split(KEEP_CASE).map((part, i) =>
+    KEEP_CASE.test(part) ? (
+      <span key={i} className="normal-case">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
   );
 }
