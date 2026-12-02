@@ -10,6 +10,7 @@ import { EventStatus } from "@/components/event-status";
 import { MiniMap } from "@/components/mini-map";
 import { OfferTag } from "@/components/offer-tag";
 import { RelatedEvents } from "@/components/related-events";
+import { SignupCta } from "@/components/signup-cta";
 import { Meta } from "@/components/section-heading";
 import { RegionGlyph } from "@/components/region-glyph";
 import { WhatsAppShare } from "@/components/whatsapp-share";
@@ -223,6 +224,8 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
             )}
           </div>
         </div>
+
+        <SignupCta />
 
         <Suspense fallback={null}>
           <RelatedEvents event={e} />

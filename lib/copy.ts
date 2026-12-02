@@ -120,6 +120,117 @@ export const copy = {
     tickets: "Ingressos com desconto e cortesias para as melhores pistas do país",
     location: "Florianópolis. SC. Brasil.",
     citiesTitle: "Dance Map pelo Brasil",
+    links: "Institucional",
+    about: "Sobre",
+    signup: "Participe",
+    privacy: "Privacidade",
+  },
+  about: {
+    title: "Sobre",
+    description:
+      "O que é o Dance Map, como os eventos são escolhidos e como funcionam os ingressos, descontos e cortesias.",
+    lead: "O Dance Map reúne a música eletrônica do Brasil em um só lugar: festas, clubes e festivais, na agenda e no mapa. Nosso destino é a pista.",
+    sections: [
+      {
+        title: "Como os eventos entram no Dance Map",
+        body: [
+          "Cada evento é cadastrado a partir da divulgação oficial de quem produz, como posts, sites e páginas de venda, e conferido em fontes públicas antes de ir ao ar.",
+          "Datas, locais e links de ingresso vêm dos canais oficiais. Quando uma informação não está confirmada, ela não aparece.",
+        ],
+      },
+      {
+        title: "Ingressos, descontos e cortesias",
+        body: [
+          "A compra acontece sempre no site oficial de venda de cada evento. O Dance Map não vende ingressos e não processa pagamentos.",
+          "Descontos e cortesias vêm de acordos com produtores e parceiros e aparecem sempre com as condições e a validade.",
+        ],
+      },
+      {
+        title: "Para produtores",
+        body: [
+          "Produz eventos de música eletrônica? Em breve, um espaço para enviar a sua festa ou festival para avaliação.",
+        ],
+      },
+    ],
+    where: "Onde estamos",
+    contact: "Contato",
+  },
+  privacy: {
+    title: "Privacidade",
+    description: "Como o Dance Map trata dados pessoais, de acordo com a Lei Geral de Proteção de Dados (LGPD).",
+    updated: "Atualizada em 02/12/2026.",
+    sections: [
+      {
+        title: "Navegação",
+        body: [
+          "Para o site funcionar, a hospedagem registra dados técnicos de acesso, como endereço IP, navegador e páginas visitadas, por tempo limitado e para segurança e estatísticas.",
+          "Os cliques nos links de ingresso são contados para sabermos quais eventos interessam mais, sem identificar quem clicou.",
+        ],
+      },
+      {
+        title: "Localização",
+        body: [
+          "Usamos o endereço IP para estimar o seu estado e mostrar primeiro os eventos perto de você. Essa estimativa não é guardada.",
+          "Se você escolher outro estado, a escolha fica salva apenas no seu navegador, para as próximas visitas.",
+          "A localização precisa do aparelho só é usada se você tocar em “Perto de mim” e autorizar. Ela serve para calcular distâncias no seu navegador e não é enviada nem guardada.",
+        ],
+      },
+      {
+        title: "Newsletter e WhatsApp",
+        body: [
+          "Ao se inscrever, você informa e-mail e estado de interesse e autoriza o envio de novidades, ingressos com desconto e cortesias. A inscrição só é confirmada pelo link enviado ao seu e-mail.",
+          "Os dados ficam em uma ferramenta especializada de envio de e-mails, usada só para esse fim. Todo e-mail tem um link para cancelar a inscrição.",
+          "No Canal do WhatsApp, quem segue não tem o número exposto a outras pessoas.",
+        ],
+      },
+      {
+        title: "Seus direitos",
+        body: [
+          "Você pode pedir acesso, correção ou exclusão dos seus dados e revogar o consentimento a qualquer momento, nos termos da LGPD.",
+        ],
+      },
+    ],
+  },
+  signup: {
+    title: "Participe",
+    description:
+      "Receba ingressos com desconto, cortesias e a agenda de música eletrônica do seu estado.",
+    heading: "Ingressos com desconto e cortesias para as melhores pistas do país",
+    lead: "Entre para a lista do Dance Map e receba primeiro:",
+    benefits: [
+      "Descontos e lotes especiais negociados com produtores",
+      "Sorteios e cortesias para festas e festivais",
+      "A agenda da semana do seu estado",
+    ],
+    email: "E-mail",
+    emailPlaceholder: "seu@email.com",
+    state: "Estado de interesse",
+    statePlaceholder: "Escolha o estado",
+    consent:
+      "Quero receber e-mails do Dance Map com novidades, descontos e cortesias. Posso cancelar quando quiser.",
+    submit: "Quero participar",
+    sending: "Enviando…",
+    success: "Quase lá: confirme a inscrição no link que enviamos para o seu e-mail.",
+    error: "Não foi possível concluir a inscrição agora. Tente de novo em instantes.",
+    closed: "As inscrições abrem em breve.",
+    privacyNote: "Seus dados seguem a nossa",
+    privacyLink: "política de privacidade",
+    whatsapp: "Seguir o Canal no WhatsApp",
+    whatsappLead: "Prefere o WhatsApp? Siga o nosso Canal: as novidades chegam lá, sem expor o seu número.",
+    cta: "Ingressos com desconto e cortesias? Entre para a lista.",
+    ctaButton: "Participe",
+  },
+  nearby: {
+    title: (state: string) => `Perto de você · ${state}`,
+    change: "trocar",
+    chooseState: "Escolha seu estado",
+    titleUnknown: "Perto de você",
+    nearMe: "Perto de mim",
+    locating: "Localizando…",
+    denied: "Não foi possível usar a sua localização.",
+    distance: (km: number) => (km < 1 ? "a menos de 1 km" : `a ${Math.round(km)} km`),
+    seeMap: "Ver no mapa",
+    empty: (state: string) => `Ainda não há eventos em ${state}.`,
   },
   demo: {
     badge: "Demonstração",

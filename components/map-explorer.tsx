@@ -43,7 +43,10 @@ export function MapExplorer({
   initialEvento,
   clearCityHref,
   mapHeight,
+  userUf,
 }: {
+  /** Estado do visitante (IP ou escolha), para o atalho "Perto de você". */
+  userUf?: string | null;
   /** Classes de altura do mapa real (o Brasil em pixel só usa altura fixa a partir do tablet). */
   mapHeight: string;
   events: DanceEvent[];
@@ -71,6 +74,7 @@ export function MapExplorer({
           setFocus(f);
           setParams({ foco: f, evento: undefined });
         }}
+        userUf={userUf && points.some((p) => p.uf === userUf) ? userUf : null}
       />
       </div>
     );

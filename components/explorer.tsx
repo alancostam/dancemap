@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { copy } from "@/lib/copy";
 import { FEATURES } from "@/lib/features";
 import { getCities, getEvents, getGenres } from "@/lib/data";
+import { getVisitorUf } from "@/lib/geo";
 import { exploreHref, parseExploreParams } from "@/lib/filters";
 import { PixelField, PixelLoader, Rule } from "./brand-graphics";
 import { MapExplorer } from "./map-explorer";
@@ -21,7 +22,8 @@ export async function Explorer({
   const state = parseExploreParams(await searchParams);
   // Os filtros de data dependem do relógio: renderizar sempre na requisição.
   await connection();
-  const [events, cities, genres] = await Promise.all([
+  const [userUf, events, cities, genres] = await Promise.all([
+    getVisitorUf(),
     getEvents(state),
     getCities(),
     getGenres(),
@@ -69,6 +71,7 @@ export async function Explorer({
           events={events}
           initialFocus={state.cidade ?? state.foco}
           initialEvento={state.evento}
+          userUf={userUf}
           clearCityHref={state.cidade ? exploreHref({ ...state, cidade: undefined, evento: undefined, foco: undefined }) : undefined}
         />
       </div>

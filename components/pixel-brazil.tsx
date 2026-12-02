@@ -142,7 +142,10 @@ export function PixelBrazil({
   points,
   onSelect,
   onSelectState,
+  userUf,
 }: {
+  /** Estado do visitante com eventos: vira atalho no topo da lista. */
+  userUf?: string | null;
   points: CityPoint[];
   onSelect: (citySlug: string) => void;
   /** Tocar num estado da lista abre o mapa enquadrado nos eventos dele. */
@@ -231,6 +234,15 @@ export function PixelBrazil({
       </div>
 
       <nav aria-label={copy.map.statesWithEvents} className="flex flex-col md:w-72 md:shrink-0 md:justify-center">
+        {userUf && (
+          <button
+            type="button"
+            onClick={() => onSelectState(userUf)}
+            className="mb-4 self-start bg-black px-4 py-2 text-sm text-white hover:bg-green"
+          >
+            {copy.nearby.title(UF_NAMES[userUf] ?? userUf)} →
+          </button>
+        )}
         <p className="mb-2 text-[11px] uppercase tracking-wider text-black/60">{copy.map.statesWithEvents}</p>
         <ul className="border-t border-dotted border-black">
           {states.map((st) => (
