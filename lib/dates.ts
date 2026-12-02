@@ -69,6 +69,12 @@ export function formatWeekday(iso: string): string {
   return parts(new Date(iso), { weekday: "short" });
 }
 
+/** "Sexta-feira, 08/12/2026" */
+export function formatLongDate(iso: string): string {
+  const wd = parts(new Date(iso), { weekday: "long" });
+  return `${wd.charAt(0).toUpperCase()}${wd.slice(1)}, ${formatFullDate(iso)}`;
+}
+
 /** "08/12/2026" */
 export function formatFullDate(iso: string): string {
   return new Intl.DateTimeFormat("pt-BR", {
@@ -90,4 +96,15 @@ export function formatTime(iso: string): string {
     .format(new Date(iso))
     .split(":");
   return m === "00" ? `${h}h` : `${h}h${m}`;
+}
+
+/** Fase do evento em relação ao momento atual. Chamar só após `connection()`. */
+export function eventPhase(
+  startsAt: string,
+  endsAt: string,
+  now: number = Date.now(),
+): "upcoming" | "live" | "ended" {
+  if (new Date(endsAt).getTime() <= now) return "ended";
+  if (new Date(startsAt).getTime() <= now) return "live";
+  return "upcoming";
 }

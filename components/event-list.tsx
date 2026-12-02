@@ -3,6 +3,7 @@ import { copy } from "@/lib/copy";
 import { formatFullDate, formatTime, formatWeekday } from "@/lib/dates";
 import { exploreHref, type ExploreState } from "@/lib/filters";
 import { formatEventPrice } from "@/lib/money";
+import { eventPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
 import { DemoBadge } from "./demo-badge";
 import { EventDateTile } from "./event-date-tile";
@@ -23,7 +24,9 @@ export function EventList({
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <div className="flex items-start justify-between gap-2">
               <h2 className="text-base font-semibold leading-tight tracking-tight">
-                {e.title}
+                <Link href={eventPath(e.slug)} className="hover:underline">
+                  {e.title}
+                </Link>
               </h2>
               {e.is_demo && <DemoBadge className="shrink-0" />}
             </div>

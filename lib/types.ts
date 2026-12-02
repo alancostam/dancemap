@@ -10,8 +10,12 @@ export type Offer = {
   label: string;
   price: number | null;
   valid_until: string;
+  /** Link oficial da oferta; o clique passa por /r/[offerId]. */
+  url?: string | null;
   is_demo: boolean;
 };
+
+export type OfficialLink = { label: string; url: string };
 
 export type City = { slug: string; name: string; uf: string };
 export type Genre = { slug: string; name: string };
@@ -34,7 +38,7 @@ export type DanceEvent = {
   };
   genres: Genre[];
   lineup: string[];
-  organizer: { name: string };
+  organizer: { name: string; links?: OfficialLink[] };
   is_free: boolean;
   price_min: number | null;
   currency: "BRL";

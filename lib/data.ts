@@ -62,3 +62,67 @@ export async function getGenres(): Promise<Genre[]> {
 export async function hasDemoData(): Promise<boolean> {
   return allEvents.some((e) => e.is_demo);
 }
+
+/** Evento por slug, inclusive os já encerrados (a página informa o status). */
+export async function getEventBySlug(slug: string): Promise<DanceEvent | null> {
+  return allEvents.find((e) => e.slug === slug) ?? null;
+}
+
+export async function getEventById(id: string): Promise<DanceEvent | null> {
+  return allEvents.find((e) => e.id === id) ?? null;
+}
+
+export async function getOfferById(
+  offerId: string,
+): Promise<{ event: DanceEvent; offer: DanceEvent["offers"][number] } | null> {
+  for (const event of allEvents) {
+    const offer = event.offers.find((o) => o.id === offerId);
+    if (offer) return { event, offer };
+  }
+  return null;
+}
+
+/** Slugs para pré-renderização das páginas de evento. */
+export async function getEventSlugs(): Promise<string[]> {
+  return allEvents.map((e) => e.slug);
+}
+
+/** Próximos eventos na mesma cidade ou com algum gênero em comum. */
+export async function getRelatedEvents(
+  event: DanceEvent,
+  now: Date = new Date(),
+  limit = 4,
+): Promise<DanceEvent[]> {
+  const upcoming = await getEvents({}, now);
+  const genres = new Set(event.genres.map((g) => g.slug));
+  return upcoming
+    .filter((e) => e.id !== event.id)
+    .map((e) => ({
+      e,
+      score:
+        (e.city.slug === event.city.slug ? 2 : 0) +
+        (e.genres.some((g) => genres.has(g.slug)) ? 1 : 0),
+    }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score || a.e.starts_at.localeCompare(b.e.starts_at))
+    .slice(0, limit)
+    .map((x) => x.e);
+}
+
+export type TicketClick = {
+  kind: "event" | "offer";
+  eventId: string;
+  offerId?: string;
+  referer: string | null;
+  userAgent: string | null;
+};
+
+/**
+ * Registra o clique de saída para o link oficial de ingresso.
+ * Sem Supabase, vai para o log do servidor (visível nos logs da Vercel).
+ */
+export async function recordTicketClick(click: TicketClick): Promise<void> {
+  console.log(
+    JSON.stringify({ type: "ticket_click", at: new Date().toISOString(), ...click }),
+  );
+}

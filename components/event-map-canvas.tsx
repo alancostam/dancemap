@@ -2,7 +2,8 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { FeatureCollection, Point } from "geojson";
-import { getVersion, setWorkerUrl, type GeoJSONSource } from "maplibre-gl";
+import "@/lib/maplibre-client";
+import type { GeoJSONSource } from "maplibre-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Map, {
   Layer,
@@ -21,11 +22,6 @@ const INK = "#141414";
 const PAPER = "#f3f0e8";
 const OFFER = "#d9481c";
 const CLUSTER_MAX_ZOOM = 14;
-
-// Worker servido de public/ (ver scripts/copy-maplibre-worker.mjs).
-setWorkerUrl(
-  new URL(`/maplibre/maplibre-gl-worker.mjs?v=${getVersion()}`, window.location.href).href,
-);
 
 type Bounds = [[number, number], [number, number]];
 

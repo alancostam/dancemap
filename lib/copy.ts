@@ -53,6 +53,20 @@ export const copy = {
     ticketPlatform: (p: string) => `Ingressos à venda via ${p}.`,
     approximateLocation: "Posição no mapa aproximada; confira o endereço.",
     source: "Fonte",
+    back: "Explorar",
+    open: "Ver evento",
+    about: "Sobre",
+    location: "Local",
+    tickets: "Ingressos",
+    buy: "Comprar no site oficial",
+    buyOffer: "Usar oferta no site oficial",
+    share: "Compartilhar no WhatsApp",
+    openInMap: "Ver no mapa do DanceMap",
+    officialLinks: "Redes oficiais",
+    related: "Próximos eventos relacionados",
+    ended: "Evento encerrado",
+    happeningNow: "Acontecendo agora",
+    notFound: "Evento não encontrado.",
   },
   price: {
     free: "Gratuito",
@@ -63,6 +77,11 @@ export const copy = {
     badge: "Demonstração",
     footer:
       "Os eventos exibidos são fictícios, criados para demonstração. Datas, preços, ofertas e disponibilidade não são informações verificadas.",
+  },
+  notFound: {
+    title: "Página não encontrada",
+    text: "O endereço pode ter mudado ou o evento não está mais publicado.",
+    back: "Voltar para Explorar",
   },
   map: {
     label: "Mapa de eventos",

@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { copy } from "@/lib/copy";
 import { formatFullDate, formatTime, formatWeekday } from "@/lib/dates";
 import { formatEventPrice } from "@/lib/money";
+import { eventPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
 import { DemoBadge } from "./demo-badge";
 import { EventDateTile } from "./event-date-tile";
@@ -117,7 +119,15 @@ export function EventPreview({
       </dl>
 
       <div className="flex flex-col gap-1 border-t border-line px-3 py-3">
-        <p className="text-base font-semibold">{formatEventPrice(e)}</p>
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="text-base font-semibold">{formatEventPrice(e)}</p>
+          <Link
+            href={eventPath(e.slug)}
+            className="shrink-0 rounded-full bg-ink px-3 py-1.5 text-sm font-medium text-paper hover:opacity-90"
+          >
+            {copy.event.open} →
+          </Link>
+        </div>
         {e.offers.map((o) => (
           <OfferTag key={o.id} offer={o} />
         ))}

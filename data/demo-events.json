@@ -7,7 +7,11 @@
       "description": "A DJ e produtora alemã Vera, radicada em Berlim e residente do clube Robert Johnson desde 2004, comanda o aniversário de 7 anos do coletivo catarinense Zero Um no Pista Clube. Seus sets transitam entre house, minimal, microhouse e techno, com referências do house de Chicago e do techno de Detroit. Completam o line-up Meliq, Tati Pimont e Holz b2b Vinicius.",
       "starts_at": "2026-12-05T01:00:00Z",
       "ends_at": "2026-12-05T09:00:00Z",
-      "city": { "slug": "balneario-camboriu", "name": "Balneário Camboriú", "uf": "SC" },
+      "city": {
+        "slug": "balneario-camboriu",
+        "name": "Balneário Camboriú",
+        "uf": "SC"
+      },
       "venue": {
         "name": "Pista Clube",
         "address": "R. José Francisco Correia, 900",
@@ -16,12 +20,38 @@
         "geo_precision": "approximate"
       },
       "genres": [
-        { "slug": "house", "name": "House" },
-        { "slug": "minimal", "name": "Minimal" },
-        { "slug": "techno", "name": "Techno" }
+        {
+          "slug": "house",
+          "name": "House"
+        },
+        {
+          "slug": "minimal",
+          "name": "Minimal"
+        },
+        {
+          "slug": "techno",
+          "name": "Techno"
+        }
       ],
-      "lineup": ["Vera", "Meliq", "Tati Pimont", "Holz b2b Vinicius"],
-      "organizer": { "name": "Pista Clube e Zero Um" },
+      "lineup": [
+        "Vera",
+        "Meliq",
+        "Tati Pimont",
+        "Holz b2b Vinicius"
+      ],
+      "organizer": {
+        "name": "Pista Clube e Zero Um",
+        "links": [
+          {
+            "label": "Instagram do Pista Clube",
+            "url": "https://www.instagram.com/pista.clube/"
+          },
+          {
+            "label": "Instagram do Zero Um",
+            "url": "https://www.instagram.com/zeroum.xyz/"
+          }
+        ]
+      },
       "is_free": false,
       "price_min": null,
       "currency": "BRL",
