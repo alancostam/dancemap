@@ -9,7 +9,10 @@ export async function SiteFooter() {
       <PixelField cols={64} rows={6} density={0.42} fade="up" seed={11} className="h-auto w-full" />
       <Rule />
       <div className="pt-4">
-        <p className="font-bold uppercase">{copy.brand.name}</p>
+        <p>
+          <span className="font-bold uppercase">{copy.brand.name}</span>
+          <span className="ml-3 text-black/60">{copy.footer.location}</span>
+        </p>
         <p className="text-black/60">
           {/* No desktop o slogan já está no pé da barra lateral: aqui só no celular. */}
           <span className="lg:hidden">

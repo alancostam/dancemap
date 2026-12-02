@@ -118,6 +118,7 @@ export const copy = {
   },
   footer: {
     tickets: "Ingressos com desconto e cortesias para as melhores pistas do país",
+    location: "Florianópolis. SC. Brasil.",
     citiesTitle: "Dance Map pelo Brasil",
   },
   demo: {
