@@ -9,52 +9,47 @@ import { DemoBadge } from "./demo-badge";
 import { EventArt } from "./event-art";
 import { OfferTag } from "./offer-tag";
 
+/** Grade editorial de eventos: arte em destaque, metadados em caixa alta e título grande. */
 export function EventList({
   events,
   mapHref = (e) => exploreHref({ view: "mapa", evento: e.slug }),
+  headingLevel = "h2",
 }: {
   events: DanceEvent[];
   /** Destino do link "Ver no mapa" de cada evento. */
   mapHref?: (e: DanceEvent) => string;
+  /** Nível do título de cada card (h3 quando a lista está sob um título de seção). */
+  headingLevel?: "h2" | "h3";
 }) {
+  const Title = headingLevel;
   return (
-    <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
       {events.map((e) => (
-        <li key={e.id} className="flex gap-3 border border-line bg-paper p-3 md:p-4">
-          <EventArt event={e} />
-          <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <div className="flex items-start justify-between gap-2">
-              <h2 className="text-base font-semibold leading-tight tracking-tight">
-                <Link href={eventPath(e.slug)} className="hover:underline">
-                  {e.title}
-                </Link>
-              </h2>
-              {e.is_demo && <DemoBadge className="shrink-0" />}
+        <li key={e.id} className="flex flex-col gap-2">
+          <Link href={eventPath(e.slug)} className="group flex flex-col gap-2" tabIndex={-1} aria-hidden="true">
+            <EventArt event={e} size="card" />
+          </Link>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-wider text-black/60">
+            <span>{formatWhenShort(e)}</span>
+            {genresLine(e) && <span>{genresLine(e)}</span>}
+            {e.is_demo && <DemoBadge />}
+          </div>
+          <Title className="text-2xl font-bold uppercase leading-[0.95] tracking-tight">
+            <Link href={eventPath(e.slug)} className="hover:underline">
+              {e.title}
+            </Link>
+          </Title>
+          <p className="text-base">{placeLine(e)}</p>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-dotted border-black pt-2 text-sm">
+            <div className="flex flex-col gap-1">
+              {formatEventPrice(e) && <span>{formatEventPrice(e)}</span>}
+              {e.offers.map((o) => (
+                <OfferTag key={o.id} offer={o} />
+              ))}
             </div>
-            <p className="text-sm text-muted">{formatWhenShort(e)}</p>
-            <p className="truncate text-sm">{placeLine(e)}</p>
-            {genresLine(e) && (
-              <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
-                {genresLine(e)}
-              </p>
-            )}
-            <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-1">
-              <div className="flex flex-col gap-0.5">
-                {formatEventPrice(e) && (
-                  <p className="text-sm font-medium">{formatEventPrice(e)}</p>
-                )}
-                {e.offers.map((o) => (
-                  <OfferTag key={o.id} offer={o} />
-                ))}
-              </div>
-              <Link
-                href={mapHref(e)}
-                scroll={false}
-                className="text-sm underline underline-offset-4 hover:no-underline"
-              >
-                {copy.explore.showOnMap}
-              </Link>
-            </div>
+            <Link href={mapHref(e)} scroll={false} className="underline underline-offset-4 hover:no-underline">
+              {copy.explore.showOnMap}
+            </Link>
           </div>
         </li>
       ))}

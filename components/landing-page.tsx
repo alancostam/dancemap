@@ -5,6 +5,7 @@ import { getEvents } from "@/lib/data";
 import { agendaHref, exploreHref } from "@/lib/filters";
 import type { EventFilters } from "@/lib/types";
 import { EventDayList } from "./event-day-list";
+import { PillLink } from "./section-heading";
 
 /** Corpo comum das landing pages de cidade e gênero (renderizado na requisição). */
 export async function LandingEvents({
@@ -21,34 +22,25 @@ export async function LandingEvents({
   const events = await getEvents(filters, now);
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-y border-line py-3">
-        <p className="font-mono text-xs text-muted">{copy.landing.upcoming(events.length)}</p>
-        <div className="flex gap-4 text-sm">
-          <Link href={exploreHref({ ...filters, view: "mapa" })} className="underline underline-offset-4">
-            {copy.landing.seeMap}
-          </Link>
-          <Link href={agendaHref(filters)} className="underline underline-offset-4">
-            {copy.landing.seeAgenda}
-          </Link>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dotted border-black pb-3">
+        <p className="text-[11px] uppercase tracking-wider text-black/60">{copy.landing.upcoming(events.length)}</p>
+        <div className="flex flex-wrap gap-2">
+          <PillLink href={exploreHref({ ...filters, view: "mapa" })}>{copy.landing.seeMap}</PillLink>
+          <PillLink href={agendaHref(filters)}>{copy.landing.seeAgenda}</PillLink>
         </div>
       </div>
       {events.length ? (
         <EventDayList events={events} now={now} />
       ) : (
-        <p className="text-sm text-muted">{copy.landing.empty}</p>
+        <p className="text-xl">{copy.landing.empty}</p>
       )}
       {related.length > 0 && (
-        <nav aria-label={relatedTitle} className="border-t border-line pt-6">
-          <h2 className="mb-2 font-mono text-xs uppercase tracking-wider text-muted">
-            {relatedTitle}
-          </h2>
-          <ul className="flex flex-wrap gap-1.5">
+        <nav aria-label={relatedTitle} className="border-t border-dotted border-black pt-4">
+          <p className="mb-2 text-[11px] uppercase tracking-wider text-black/60">{relatedTitle}</p>
+          <ul className="flex flex-col">
             {related.map((r) => (
               <li key={r.href}>
-                <Link
-                  href={r.href}
-                  className="block rounded-full border border-line bg-surface px-3 py-1.5 text-sm hover:border-ink"
-                >
+                <Link href={r.href} className="text-xl leading-tight hover:underline">
                   {r.label}
                 </Link>
               </li>

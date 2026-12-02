@@ -24,24 +24,22 @@ export function ExploreFilters({
   };
 
   const chip = (active: boolean) =>
-    `shrink-0 rounded-full border px-3 py-1.5 text-sm transition-colors ${
-      active
-        ? "border-ink bg-ink text-paper"
-        : "border-line bg-surface text-ink hover:border-ink"
+    `shrink-0 border px-3 py-1.5 text-sm transition-colors ${
+      active ? "border-black bg-black text-white" : "border-transparent bg-black/[0.06] text-black hover:border-black"
     }`;
 
   const select =
-    "w-full appearance-none rounded-full border border-line bg-surface py-1.5 pl-3 pr-8 text-sm text-ink hover:border-ink focus:border-ink focus:outline-none";
+    "w-full appearance-none border border-transparent bg-black/[0.06] py-1.5 pl-3 pr-8 text-sm text-black hover:border-black focus:border-black focus:outline-none";
 
   return (
     <div
       role="group"
       aria-label={copy.filters.label}
       aria-busy={pending}
-      className={`flex flex-col gap-2 md:flex-row md:items-center ${pending ? "opacity-70" : ""}`}
+      className={`flex min-w-0 flex-col gap-2 md:flex-row md:items-center ${pending ? "opacity-70" : ""}`}
     >
       <div
-        className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 md:mx-0 md:px-0"
+        className="no-scrollbar -mx-4 flex min-w-0 gap-1.5 overflow-x-auto px-4 md:mx-0 md:flex-1 md:px-0"
         role="radiogroup"
         aria-label={copy.filters.date}
       >

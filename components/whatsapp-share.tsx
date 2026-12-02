@@ -14,7 +14,7 @@ export function WhatsAppShare({ event }: { event: DanceEvent }) {
       href={whatsappHref(event)}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center justify-center rounded-full border border-ink px-4 py-2.5 text-sm font-medium hover:bg-ink hover:text-paper"
+      className="flex items-center justify-center bg-black/10 px-5 py-2.5 text-base hover:bg-black hover:text-white"
     >
       {copy.event.share}
     </a>

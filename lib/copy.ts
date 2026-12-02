@@ -8,6 +8,9 @@ export const copy = {
   },
   nav: {
     label: "Principal",
+    cities: "Cidades",
+    open: "Abrir menu",
+    close: "Fechar menu",
     explore: "Explorar",
     agenda: "Agenda",
   },
@@ -94,6 +97,8 @@ export const copy = {
     openInMap: "Ver no mapa do DanceMap",
     officialLinks: "Redes oficiais",
     related: "Próximos eventos relacionados",
+    seeAgenda: "Ver agenda completa",
+    when: "Data",
     ended: "Evento encerrado",
     happeningNow: "Acontecendo agora",
     notFound: "Evento não encontrado.",
@@ -102,6 +107,9 @@ export const copy = {
     free: "Gratuito",
     from: "a partir de",
     freeOption: "Há ingressos gratuitos",
+  },
+  footer: {
+    tickets: "Ingressos sempre pelos canais oficiais de cada evento.",
   },
   demo: {
     badge: "Demonstração",

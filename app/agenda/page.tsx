@@ -22,12 +22,12 @@ export const metadata: Metadata = {
 
 export default function AgendaPage(props: PageProps<"/agenda">) {
   return (
-    <main className="mx-auto w-full max-w-screen-2xl px-4 pb-12 pt-6 md:px-6">
-      <header className="mb-4 flex flex-col gap-1">
-        <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
+    <main className="w-full px-4 pb-16 pt-4 md:px-6">
+      <header className="mb-6 grid gap-3 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-8">
+        <h1 className="text-[clamp(2rem,9vw,4.5rem)] font-bold uppercase leading-[0.9] tracking-tight">
           {copy.agenda.heading}
         </h1>
-        <p className="text-muted">{copy.agenda.intro}</p>
+        <p className="text-xl leading-snug lg:pt-2">{copy.agenda.intro}</p>
       </header>
       <Suspense fallback={<p className="text-sm text-muted">{copy.explore.loading}</p>}>
         <Agenda searchParams={props.searchParams} />
@@ -55,7 +55,7 @@ async function Agenda({
 
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <AgendaFilters
         // Remonta o formulário quando a URL muda (ex.: "Limpar filtros").
         key={JSON.stringify(state)}
@@ -67,7 +67,7 @@ async function Agenda({
         places={suggestions.places}
       />
 
-      <p className="font-mono text-xs text-muted" aria-live="polite">
+      <p className="text-[11px] uppercase tracking-wider text-black/60" aria-live="polite">
         {copy.explore.results(events.length)}
       </p>
 

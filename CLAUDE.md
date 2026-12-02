@@ -63,7 +63,9 @@ Evitar: neon em excesso, clichês de balada futurista, cara de template de marke
 - **Logo:** `components/logo.tsx` (vetor, herda a cor do texto) e arquivos em `public/brand/`. Sobre o verde, a logo é sálvia. Não redesenhar nem trocar a logo.
 - **Paleta:** verde `#3D493E`, sálvia `#B8C6A1`, preto `#000000` e branco `#FFFFFF`. Nenhuma outra cor; cinzas e linhas só como preto com transparência. Tokens em `app/globals.css` e `lib/brand.ts`.
 - **Uso:** verde nas superfícies de marca (cabeçalho, rodapé, marcadores do mapa, blocos de data); sálvia para a logo sobre o verde e, no conteúdo, só para destacar ofertas (a cor de acento de ofertas).
-- **Tipografia:** Nimbus Sans (`app/fonts/`) é a família única de todo o texto.
+- **Tipografia:** Nimbus Sans (`app/fonts/`) é a família única de todo o texto. Todo título (h1, h2, h3 e títulos de card) em caixa alta, negrito, entrelinha justa.
+- **Layout (referência: thepowerplant.org):** fundo branco, barra lateral fixa no desktop com navegação e a logo no pé, réguas pontilhadas separando seções, metadados em caixa alta pequena, títulos grandes, cards sem caixa (arte em destaque, metadados, título), botões em pílula preta para a ação principal e pílula cinza para ações secundárias.
+- **Grafismos regionais:** contornos em pixel das UFs (`components/region-glyph.tsx`, dados em `lib/region-glyphs.ts`), no estilo do símbolo da logo, com o rótulo "DANCE MAP / LUGAR". Para o Brasil, usar o próprio símbolo da logo.
 
 O mapa é parte central da identidade: estilo de mapa customizado, discreto, nas cores da marca, que deixe os marcadores e a arte dos eventos em primeiro plano.
 

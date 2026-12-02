@@ -1,0 +1,42 @@
+import Link from "next/link";
+
+/** Título de seção: caixa alta, negrito, com régua pontilhada (estilo editorial). */
+export function SectionHeading({
+  children,
+  id,
+  action,
+  as: Tag = "h2",
+}: {
+  children: React.ReactNode;
+  id?: string;
+  action?: { href: string; label: string };
+  as?: "h1" | "h2" | "h3";
+}) {
+  return (
+    <div className="flex items-end justify-between gap-3 border-b border-dotted border-black pb-2">
+      <Tag id={id} className="text-xl font-bold uppercase leading-none tracking-tight md:text-2xl">
+        {children}
+      </Tag>
+      {action && <PillLink href={action.href}>{action.label}</PillLink>}
+    </div>
+  );
+}
+
+/** Link secundário em pílula pequena (cinza). */
+export function PillLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="shrink-0 bg-black/10 px-3 py-1 text-xs hover:bg-black hover:text-white"
+    >
+      {children}
+    </Link>
+  );
+}
+
+/** Rótulo pequeno em caixa alta (metadados). */
+export function Meta({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <p className={`text-[11px] uppercase tracking-wider text-black/60 ${className}`}>{children}</p>
+  );
+}

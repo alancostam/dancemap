@@ -8,8 +8,10 @@ import { EventMap } from "./event-map";
 import { ExploreFilters } from "./explore-filters";
 import { ViewToggle } from "./view-toggle";
 
+// Mapa ocupa o resto da tela: no celular, abaixo da barra superior e dos filtros;
+// no desktop (barra lateral), abaixo só da faixa de filtros.
 const MAP_HEIGHT =
-  "h-[calc(100dvh-12.5rem)] min-h-[420px] md:h-[calc(100dvh-8.5rem)]";
+  "h-[calc(100dvh-11.5rem)] min-h-[420px] md:h-[calc(100dvh-7.5rem)] lg:h-[calc(100dvh-4rem)]";
 
 export async function Explorer({
   searchParams,
@@ -28,11 +30,11 @@ export async function Explorer({
 
   return (
     <>
-      <div className="border-b border-line">
-        <div className="mx-auto flex max-w-screen-2xl flex-col gap-2 px-4 py-3 md:flex-row md:items-center md:justify-between md:gap-4 md:px-6">
+      <div className="mx-4 border-b border-dotted border-black md:mx-6">
+        <div className="flex flex-col gap-2 py-3 md:flex-row md:items-center md:justify-between md:gap-4">
           <ExploreFilters state={state} cities={cities} genres={genres} />
-          <div className="flex items-center justify-between gap-3 md:justify-end">
-            <p className="font-mono text-xs text-muted" aria-live="polite">
+          <div className="flex shrink-0 items-center justify-between gap-3 md:justify-end">
+            <p className="whitespace-nowrap text-[11px] uppercase tracking-wider text-black/60" aria-live="polite">
               {copy.explore.results(events.length)}
             </p>
             <ViewToggle state={state} />
@@ -41,7 +43,7 @@ export async function Explorer({
       </div>
 
       {events.length === 0 && (
-        <div className="mx-auto w-full max-w-screen-2xl px-4 py-3 md:px-6">
+        <div className="px-4 py-3 md:px-6">
           <p className="text-sm">
             {copy.explore.empty}{" "}
             <span className="text-muted">{copy.explore.emptyHint}</span>{" "}
@@ -69,7 +71,7 @@ export async function Explorer({
         </div>
       ) : (
         events.length > 0 && (
-          <div className="mx-auto w-full max-w-screen-2xl px-4 py-4 md:px-6 md:py-6">
+          <div className="px-4 py-6 md:px-6">
             <EventList
               events={events}
               mapHref={(e) => exploreHref({ ...state, view: "mapa", evento: e.slug })}

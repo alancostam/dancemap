@@ -12,8 +12,8 @@ import {
 import type { City, Genre } from "@/lib/types";
 
 const field =
-  "w-full rounded-full border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted hover:border-ink focus:border-ink focus:outline-none";
-const legend = "mb-1.5 font-mono text-[11px] uppercase tracking-wider text-muted";
+  "w-full border border-transparent bg-black/[0.06] px-3 py-2 text-sm text-black placeholder:text-black/50 hover:border-black focus:border-black focus:outline-none";
+const legend = "mb-1.5 text-[11px] uppercase tracking-wider text-black/60";
 
 /**
  * Formulário GET: funciona sem JavaScript; com JavaScript, aplica os
@@ -78,7 +78,7 @@ export function AgendaFilters({
                 defaultChecked={state.data === p}
                 className="peer sr-only"
               />
-              <span className="block cursor-pointer rounded-full border border-line bg-surface px-3 py-1.5 text-sm hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-ink/40">
+              <span className="block cursor-pointer border border-transparent bg-black/[0.06] px-3 py-1.5 text-sm hover:border-black peer-checked:border-black peer-checked:bg-black peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-ink/40">
                 {p ? copy.filters.presets[p] : copy.filters.anyDate}
               </span>
             </label>
@@ -86,12 +86,12 @@ export function AgendaFilters({
         </div>
       </fieldset>
 
-      <details open={advanced > 0} className="group border-y border-line py-2">
+      <details open={advanced > 0} className="group border-y border-dotted border-black py-2">
         <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium [&::-webkit-details-marker]:hidden">
           <span>
             {copy.agenda.moreFilters}
             {advanced > 0 && (
-              <span className="ml-2 font-mono text-xs text-muted">
+              <span className="ml-2 text-xs text-black/60">
                 {copy.agenda.activeCount(advanced)}
               </span>
             )}
@@ -153,7 +153,7 @@ export function AgendaFilters({
                     defaultChecked={(state.preco ?? "") === v}
                     className="peer sr-only"
                   />
-                  <span className="block cursor-pointer rounded-full border border-line bg-surface px-3 py-2 text-sm hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-ink/40">
+                  <span className="block cursor-pointer border border-transparent bg-black/[0.06] px-3 py-2 text-sm hover:border-black peer-checked:border-black peer-checked:bg-black peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-ink/40">
                     {l}
                   </span>
                 </label>
@@ -207,7 +207,7 @@ export function AgendaFilters({
         <div className="flex items-center gap-4 pt-3">
           <button
             type="submit"
-            className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper hover:opacity-90"
+            className="bg-black px-5 py-2 text-sm text-white hover:bg-green"
           >
             {copy.agenda.submit}
           </button>

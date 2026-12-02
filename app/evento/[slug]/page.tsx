@@ -9,6 +9,7 @@ import { EventStatus } from "@/components/event-status";
 import { MiniMap } from "@/components/mini-map";
 import { OfferTag } from "@/components/offer-tag";
 import { RelatedEvents } from "@/components/related-events";
+import { Meta } from "@/components/section-heading";
 import { WhatsAppShare } from "@/components/whatsapp-share";
 import { copy } from "@/lib/copy";
 import { getEventBySlug, getEventSlugs } from "@/lib/data";
@@ -46,7 +47,15 @@ export async function generateMetadata(
   };
 }
 
-const label = "font-mono text-xs uppercase tracking-wider text-muted";
+/** Linha de informação: rótulo em caixa alta à esquerda, conteúdo à direita. */
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="grid gap-1 border-t border-dotted border-black py-3 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
+      <dt className="text-[11px] uppercase tracking-wider text-black/60 sm:pt-1">{label}</dt>
+      <dd className="min-w-0">{children}</dd>
+    </div>
+  );
+}
 
 export default async function EventPage(props: PageProps<"/evento/[slug]">) {
   const { slug } = await props.params;
@@ -54,161 +63,160 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
   if (!e) notFound();
 
   const approximate = e.venue.geo_precision === "approximate";
+  const price = formatEventPrice(e);
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 pb-12 pt-4 md:px-6 md:pt-6">
+    <main className="w-full px-4 pb-16 pt-4 md:px-6">
       <EventJsonLd event={e} />
-      <Link href="/" className="text-sm underline underline-offset-4 hover:no-underline">
+      <Link href="/" className="text-sm hover:underline">
         ← {copy.event.back}
       </Link>
 
-      <article className="mt-4 grid gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
-        <div className="flex flex-col gap-4">
-          <EventArt event={e} size="lg" priority />
-
-          <section className="flex flex-col gap-2 border border-ink p-4" aria-label={copy.event.tickets}>
-            {formatEventPrice(e) && <p className="text-xl font-semibold">{formatEventPrice(e)}</p>}
-            {e.price_note && <p className="text-sm">{e.price_note}</p>}
-            {e.min_age && <p className="text-sm text-muted">{copy.event.minAge(e.min_age)}</p>}
-            {e.offers.map((o) => (
-              <div key={o.id} className="flex flex-wrap items-baseline justify-between gap-2">
-                <OfferTag offer={o} />
-                {(o.url || e.ticket_url) && (
-                  <a
-                    href={`/r/${o.id}`}
-                    rel="nofollow"
-                    className="text-xs font-medium underline decoration-offer decoration-2 underline-offset-4"
-                  >
-                    {copy.event.buyOffer}
-                  </a>
-                )}
-              </div>
-            ))}
-            {e.ticket_url ? (
-              <a
-                href={`/r/evento/${e.id}`}
-                rel="nofollow"
-                className="mt-1 inline-flex items-center justify-center rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-paper hover:opacity-90"
-              >
-                {copy.event.buy} ↗
-              </a>
-            ) : e.is_demo ? (
-              <p className="text-sm text-muted">{copy.event.noTickets}</p>
-            ) : (
-              e.ticket_platform && (
-                <p className="text-sm">{copy.event.ticketPlatform(e.ticket_platform)}</p>
-              )
-            )}
-            <WhatsAppShare event={e} />
-          </section>
-        </div>
-
-        <div className="flex min-w-0 flex-col gap-6">
-          <header className="flex flex-col gap-2">
-            <div className="flex flex-wrap gap-1.5">
+      <article className="mt-4 flex flex-col gap-8">
+        <header className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-8">
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              {e.genres.length > 0 && (
+                <Meta>
+                  {e.genres.map((g, i) => (
+                    <span key={g.slug}>
+                      {i > 0 && " / "}
+                      <Link href={genrePath(g.slug)} className="hover:text-black hover:underline">
+                        {g.name}
+                      </Link>
+                    </span>
+                  ))}
+                </Meta>
+              )}
               {e.is_demo && <DemoBadge />}
               <Suspense fallback={null}>
                 <EventStatus startsAt={e.starts_at} endsAt={e.ends_at} timeTbd={e.time_tbd} />
               </Suspense>
             </div>
-            {e.genres.length > 0 && (
-              <p className={label}>
-                {e.genres.map((g, i) => (
-                  <span key={g.slug}>
-                    {i > 0 && " / "}
-                    <Link href={genrePath(g.slug)} className="hover:text-ink hover:underline">
-                      {g.name}
-                    </Link>
-                  </span>
-                ))}
-              </p>
-            )}
-            <h1 className="text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
+            <h1 className="text-[clamp(2rem,9vw,4.5rem)] font-bold uppercase leading-[0.9] tracking-tight">
               {e.title}
             </h1>
-            <p className="text-base">{formatWhenLong(e)}</p>
-            {e.schedule_note && <p className="text-sm text-muted">{e.schedule_note}</p>}
-            <p className="text-base text-muted">
-              {e.venue.name && `${e.venue.name} · `}
-              <Link href={cityPath(e.city.slug)} className="underline-offset-4 hover:text-ink hover:underline">
-                {e.city.name}, {e.city.uf}
-              </Link>
-            </p>
-          </header>
-
-          <section className="flex flex-col gap-2">
-            <h2 className={label}>{copy.event.about}</h2>
-            <p className="max-w-prose leading-relaxed">{e.description}</p>
-            {e.description_ai && (
-              <p className="text-xs text-muted">{copy.event.aiSummary}</p>
-            )}
-          </section>
-
-          {e.lineup.length > 0 && (
-            <section className="flex flex-col gap-2">
-              <h2 className={label}>{copy.event.lineup}</h2>
-              <ul className="text-lg font-medium leading-snug">
-                {e.lineup.map((a) => (
-                  <li key={a}>{a}</li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          <section className="flex flex-col gap-2">
-            <h2 className={label}>{copy.event.location}</h2>
+          </div>
+          <div className="text-xl leading-snug lg:pt-8">
+            <p>{formatWhenLong(e)}</p>
             <p>
-              {e.venue.name && <span className="block font-medium">{e.venue.name}</span>}
-              <span className="block text-muted">
-                {e.venue.address ? `${e.venue.address} · ` : ""}
+              {e.venue.name && `${e.venue.name}, `}
+              <Link href={cityPath(e.city.slug)} className="underline-offset-4 hover:underline">
                 {e.city.name}, {e.city.uf}
-              </span>
-            </p>
-            <div className="relative h-52 overflow-hidden border border-line">
-              <MiniMap lat={e.venue.lat} lng={e.venue.lng} approximate={approximate} />
-            </div>
-            <p className="flex flex-wrap justify-between gap-2 text-xs text-muted">
-              <span>{approximate ? copy.event.approximateLocation : null}</span>
-              <Link
-                href={exploreHref({ view: "mapa", evento: e.slug })}
-                className="text-ink underline underline-offset-4"
-              >
-                {copy.event.openInMap}
               </Link>
             </p>
-          </section>
+          </div>
+        </header>
 
-          <section className="flex flex-col gap-2">
-            <h2 className={label}>{copy.event.organizer}</h2>
-            <p>{e.organizer.name}</p>
-            {e.organizer.links && e.organizer.links.length > 0 && (
-              <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-label={copy.event.officialLinks}>
-                {e.organizer.links.map((l) => (
-                  <li key={l.url}>
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
+          <div className="flex flex-col gap-3">
+            <EventArt event={e} size="lg" priority />
+          </div>
+
+          <div className="flex min-w-0 flex-col gap-6">
+            <section aria-label={copy.event.tickets} className="flex flex-col gap-2">
+              {price && <p className="text-3xl font-bold uppercase leading-none">{price}</p>}
+              {e.price_note && <p className="text-base">{e.price_note}</p>}
+              {e.offers.map((o) => (
+                <div key={o.id} className="flex flex-wrap items-center justify-between gap-2">
+                  <OfferTag offer={o} />
+                  {(o.url || e.ticket_url) && (
                     <a
-                      href={l.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline underline-offset-4"
+                      href={`/r/${o.id}`}
+                      rel="nofollow"
+                      className="text-sm underline decoration-offer decoration-2 underline-offset-4"
                     >
-                      {l.label} ↗
+                      {copy.event.buyOffer}
                     </a>
-                  </li>
-                ))}
-              </ul>
+                  )}
+                </div>
+              ))}
+              {e.ticket_url ? (
+                <a
+                  href={`/r/evento/${e.id}`}
+                  rel="nofollow"
+                  className="mt-1 flex items-center justify-center bg-black px-5 py-3 text-xl text-white hover:bg-green"
+                >
+                  {copy.event.buy} ↗
+                </a>
+              ) : e.is_demo ? (
+                <p className="text-sm text-black/60">{copy.event.noTickets}</p>
+              ) : (
+                e.ticket_platform && <p className="text-base">{copy.event.ticketPlatform(e.ticket_platform)}</p>
+              )}
+              {e.min_age && <p className="text-sm text-black/60">{copy.event.minAge(e.min_age)}</p>}
+              <WhatsAppShare event={e} />
+            </section>
+
+            <section className="flex flex-col gap-2">
+              <p className="text-xl leading-snug">{e.description}</p>
+              {e.description_ai && <p className="text-xs text-black/60">{copy.event.aiSummary}</p>}
+            </section>
+
+            <dl className="border-b border-dotted border-black">
+              <Row label={copy.event.when}>
+                <p className="text-lg">{formatWhenLong(e)}</p>
+                {e.schedule_note && <p className="text-base text-black/60">{e.schedule_note}</p>}
+              </Row>
+              {e.lineup.length > 0 && (
+                <Row label={copy.event.lineup}>
+                  <ul className="text-2xl font-bold uppercase leading-[1.05] tracking-tight">
+                    {e.lineup.map((a) => (
+                      <li key={a}>{a}</li>
+                    ))}
+                  </ul>
+                </Row>
+              )}
+              <Row label={copy.event.location}>
+                <p className="text-lg">
+                  {e.venue.name && <span className="block">{e.venue.name}</span>}
+                  <span className="block text-black/60">
+                    {e.venue.address ? `${e.venue.address} · ` : ""}
+                    <Link href={cityPath(e.city.slug)} className="hover:text-black hover:underline">
+                      {e.city.name}, {e.city.uf}
+                    </Link>
+                  </span>
+                </p>
+                <div className="relative mt-3 h-56 overflow-hidden">
+                  <MiniMap lat={e.venue.lat} lng={e.venue.lng} approximate={approximate} />
+                </div>
+                <p className="mt-2 flex flex-wrap justify-between gap-2 text-xs text-black/60">
+                  <span>{approximate ? copy.event.approximateLocation : null}</span>
+                  <Link
+                    href={exploreHref({ view: "mapa", evento: e.slug })}
+                    className="text-black underline underline-offset-4"
+                  >
+                    {copy.event.openInMap}
+                  </Link>
+                </p>
+              </Row>
+              <Row label={copy.event.organizer}>
+                <p className="text-lg">{e.organizer.name}</p>
+                {e.organizer.links && e.organizer.links.length > 0 && (
+                  <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-base" aria-label={copy.event.officialLinks}>
+                    {e.organizer.links.map((l) => (
+                      <li key={l.url}>
+                        <a href={l.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                          {l.label} ↗
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </Row>
+            </dl>
+
+            {e.source && (
+              <p className="text-xs text-black/60">
+                {copy.event.source}: {e.source}
+              </p>
             )}
-          </section>
-
-          {e.source && (
-            <p className="text-xs text-muted">
-              {copy.event.source}: {e.source}
-            </p>
-          )}
-
-          <Suspense fallback={null}>
-            <RelatedEvents event={e} />
-          </Suspense>
+          </div>
         </div>
+
+        <Suspense fallback={null}>
+          <RelatedEvents event={e} />
+        </Suspense>
       </article>
     </main>
   );

@@ -27,11 +27,11 @@ export function EventPreview({
   return (
     <section
       aria-label={e.title}
-      className="pointer-events-auto max-h-full overflow-y-auto border border-ink bg-paper shadow-[0_8px_30px_rgba(20,20,20,0.18)]"
+      className="pointer-events-auto max-h-full overflow-y-auto border border-black bg-white"
     >
-      <div className="flex items-center justify-between border-b border-line px-3 py-2">
+      <div className="flex items-center justify-between border-b border-dotted border-black px-3 py-2">
         {many ? (
-          <div className="flex items-center gap-1 font-mono text-xs">
+          <div className="flex items-center gap-1 text-xs">
             <button
               type="button"
               className="px-1.5 py-0.5 hover:bg-line/60 disabled:opacity-30"
@@ -55,7 +55,7 @@ export function EventPreview({
             </button>
           </div>
         ) : (
-          <span className="font-mono text-xs uppercase tracking-wider text-muted">
+          <span className="text-xs uppercase tracking-wider text-muted">
             {e.city.name} · {e.city.uf}
           </span>
         )}
@@ -73,26 +73,26 @@ export function EventPreview({
         <EventArt event={e} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           {e.is_demo && <DemoBadge className="self-start" />}
-          <h2 className="text-lg font-semibold leading-tight tracking-tight">
+          <h2 className="text-xl font-bold uppercase leading-[0.95] tracking-tight">
             {e.title}
           </h2>
           <p className="text-sm text-muted">{formatWhenLong(e)}</p>
           {genresLine(e) && (
-            <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
+            <p className="text-[11px] uppercase tracking-wider text-muted">
               {genresLine(e)}
             </p>
           )}
         </div>
       </div>
 
-      <div className="border-t border-line px-3 py-3">
+      <div className="border-t border-dotted border-black px-3 py-3">
         <p className="text-sm leading-relaxed">{e.description}</p>
         {e.description_ai && (
           <p className="pt-1.5 text-xs text-muted">{copy.event.aiSummary}</p>
         )}
       </div>
 
-      <dl className="grid gap-2 border-t border-line px-3 py-3 text-sm">
+      <dl className="grid gap-2 border-t border-dotted border-black px-3 py-3 text-sm">
         <div>
           <dt className="sr-only">{copy.event.venue}</dt>
           <dd>
@@ -109,26 +109,26 @@ export function EventPreview({
         </div>
         {e.lineup.length > 0 && (
           <div>
-            <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">
+            <dt className="text-[11px] uppercase tracking-wider text-muted">
               {copy.event.lineup}
             </dt>
             <dd>{e.lineup.join(", ")}</dd>
           </div>
         )}
         <div>
-          <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">
+          <dt className="text-[11px] uppercase tracking-wider text-muted">
             {copy.event.organizer}
           </dt>
           <dd>{e.organizer.name}</dd>
         </div>
       </dl>
 
-      <div className="flex flex-col gap-1 border-t border-line px-3 py-3">
+      <div className="flex flex-col gap-1 border-t border-dotted border-black px-3 py-3">
         <div className="flex items-baseline justify-between gap-3">
           <p className="text-base font-semibold">{formatEventPrice(e)}</p>
           <Link
             href={eventPath(e.slug)}
-            className="shrink-0 rounded-full bg-ink px-3 py-1.5 text-sm font-medium text-paper hover:opacity-90"
+            className="shrink-0 bg-black px-4 py-1.5 text-sm text-white hover:bg-green"
           >
             {copy.event.open} →
           </Link>

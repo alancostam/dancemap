@@ -11,8 +11,8 @@ export function ViewToggle({ state }: { state: ExploreState }) {
         href={exploreHref({ ...state, view, evento: undefined })}
         scroll={false}
         aria-current={active ? "page" : undefined}
-        className={`rounded-full px-3 py-1 text-sm transition-colors ${
-          active ? "bg-ink text-paper" : "text-ink hover:bg-line/60"
+        className={` px-3 py-1 text-sm transition-colors ${
+          active ? "bg-black text-white" : "text-black hover:bg-black/10"
         }`}
       >
         {label}
@@ -22,7 +22,7 @@ export function ViewToggle({ state }: { state: ExploreState }) {
   return (
     <nav
       aria-label={copy.view.label}
-      className="inline-flex rounded-full border border-line bg-surface p-0.5"
+      className="inline-flex bg-black/[0.06] p-0.5"
     >
       {item("mapa", copy.view.map)}
       {item("lista", copy.view.list)}

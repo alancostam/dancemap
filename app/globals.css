@@ -48,3 +48,25 @@ body {
 .maplibregl-ctrl-attrib {
   font-size: 10px;
 }
+
+/* Regra de marca: todo título em caixa alta. */
+h1,
+h2,
+h3 {
+  text-transform: uppercase;
+}
+
+/* Sem cantos arredondados: controles do mapa quadrados, com borda preta. */
+.maplibregl-ctrl-group {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: 1px solid #000;
+}
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid #000 !important;
+}
+.maplibregl-ctrl-attrib,
+.maplibregl-ctrl-attrib-button,
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  border-radius: 0 !important;
+}

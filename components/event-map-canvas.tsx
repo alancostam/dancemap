@@ -14,16 +14,15 @@ import Map, {
   type MapRef,
 } from "react-map-gl/maplibre";
 import { copy } from "@/lib/copy";
+import { applyBrandMapStyle } from "@/lib/map-brand";
+import { registerMarkerImages } from "@/lib/map-markers";
 import { BRAZIL_BOUNDS, MAP_FONT, MAP_STYLE_URL } from "@/lib/map-style";
 import type { DanceEvent } from "@/lib/types";
 import { EventPreview } from "./event-preview";
 
 import { BRAND } from "@/lib/brand";
 
-const INK = BRAND.black;
-const GREEN = BRAND.green;
 const SAGE = BRAND.sage;
-const WHITE = BRAND.white;
 const CLUSTER_MAX_ZOOM = 14;
 
 type Bounds = [[number, number], [number, number]];
@@ -43,23 +42,15 @@ function boundsOf(events: DanceEvent[]): Bounds {
   ];
 }
 
+// Marcadores quadrados (ver lib/map-markers.ts): sem cantos arredondados.
 const clusterLayer: LayerProps = {
   id: "clusters",
-  type: "circle",
-  filter: ["has", "point_count"],
-  paint: {
-    "circle-color": GREEN,
-    "circle-radius": ["step", ["get", "point_count"], 15, 5, 19, 15, 24],
-    "circle-stroke-width": 2,
-    "circle-stroke-color": WHITE,
-  },
-};
-
-const clusterCountLayer: LayerProps = {
-  id: "cluster-count",
   type: "symbol",
   filter: ["has", "point_count"],
   layout: {
+    "icon-image": "dm-cluster",
+    "icon-size": ["step", ["get", "point_count"], 1, 5, 1.25, 15, 1.6],
+    "icon-allow-overlap": true,
     "text-field": ["get", "point_count_abbreviated"],
     "text-font": MAP_FONT,
     "text-size": 12,
@@ -70,14 +61,12 @@ const clusterCountLayer: LayerProps = {
 
 const pointLayer: LayerProps = {
   id: "points",
-  type: "circle",
+  type: "symbol",
   filter: ["!", ["has", "point_count"]],
-  paint: {
-    "circle-color": GREEN,
-    "circle-radius": 7,
-    "circle-stroke-width": ["case", ["get", "hasOffer"], 3, 2],
-    // Contorno sálvia (destaque de oferta) apenas quando o evento tem oferta ativa.
-    "circle-stroke-color": ["case", ["get", "hasOffer"], SAGE, WHITE],
+  layout: {
+    // Borda sálvia (destaque de oferta) apenas quando o evento tem oferta ativa.
+    "icon-image": ["case", ["get", "hasOffer"], "dm-point-offer", "dm-point"],
+    "icon-allow-overlap": true,
   },
 };
 
@@ -188,6 +177,10 @@ export default function EventMapCanvas({
         minZoom={3}
         maxZoom={17}
         interactiveLayerIds={["clusters", "points"]}
+        onLoad={(ev) => {
+          registerMarkerImages(ev.target);
+          applyBrandMapStyle(ev.target);
+        }}
         onClick={onClick}
         onMouseEnter={() => setCursor("pointer")}
         onMouseLeave={() => setCursor("")}
@@ -207,22 +200,16 @@ export default function EventMapCanvas({
           clusterMaxZoom={CLUSTER_MAX_ZOOM}
         >
           <Layer {...clusterLayer} />
-          <Layer {...clusterCountLayer} />
           <Layer {...pointLayer} />
           <Layer
             id="point-selected"
-            type="circle"
+            type="symbol"
             filter={[
               "all",
               ["!", ["has", "point_count"]],
               ["in", ["get", "id"], ["literal", selection]],
             ]}
-            paint={{
-              "circle-color": "rgba(0,0,0,0)",
-              "circle-radius": 14,
-              "circle-stroke-width": 2,
-              "circle-stroke-color": INK,
-            }}
+            layout={{ "icon-image": "dm-selected", "icon-allow-overlap": true }}
           />
         </Source>
       </Map>

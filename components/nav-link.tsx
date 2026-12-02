@@ -3,18 +3,31 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
+/** Item de navegação; a página atual ganha um ponto verde, como marcador do mapa. */
+export function NavLink({
+  href,
+  children,
+  size = "lg",
+  onNavigate,
+}: {
+  href: string;
+  children: React.ReactNode;
+  size?: "lg" | "md";
+  onNavigate?: () => void;
+}) {
   const pathname = usePathname();
   const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
   return (
     <Link
       href={href}
+      onClick={onNavigate}
       aria-current={active ? "page" : undefined}
-      className={`text-sm font-medium text-sage underline-offset-[6px] hover:text-white hover:underline ${
-        active ? "underline decoration-2" : ""
+      className={`flex items-center justify-between gap-2 hover:underline ${
+        size === "lg" ? "text-xl leading-tight" : "text-base leading-snug"
       }`}
     >
-      {children}
+      <span>{children}</span>
+      {active && <span aria-hidden="true" className="h-3 w-3 shrink-0 bg-green" />}
     </Link>
   );
 }
