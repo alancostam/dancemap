@@ -78,7 +78,7 @@ Evitar: neon em excesso, clichês de balada futurista, cara de template de marke
 
 ### Marca (obrigatória)
 
-- **Logo:** `components/logo.tsx` (vetor, herda a cor do texto) e arquivos em `public/brand/`. Sobre o verde, a logo é sálvia. Não redesenhar nem trocar a logo.
+- **Logo:** `components/logo.tsx` (vetor, herda a cor do texto) e arquivos em `public/brand/`. Sobre o verde, a logo é sálvia. Versão vigente (02/12/2026): símbolo com traço grosso, o mesmo do ícone do site. Não redesenhar nem trocar a logo sem pedido.
 - **Paleta:** verde `#3D493E`, sálvia `#B8C6A1`, preto `#000000` e branco `#FFFFFF`. Nenhuma outra cor; cinzas e linhas só como preto com transparência. Tokens em `app/globals.css` e `lib/brand.ts`.
 - **Uso:** verde nas superfícies de marca (cabeçalho, rodapé, marcadores do mapa, blocos de data); sálvia para a logo sobre o verde e, no conteúdo, só para destacar ofertas (a cor de acento de ofertas).
 - **Tipografia:** Nimbus Sans (`app/fonts/`) é a família única de todo o texto. Todo título (h1, h2, h3 e títulos de card) em caixa alta, negrito, entrelinha justa. Exceção: "BnL" mantém a grafia própria mesmo em títulos.
