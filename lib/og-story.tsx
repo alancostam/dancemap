@@ -115,8 +115,8 @@ export async function eventStoryImage(e: DanceEvent, theme: StoryTheme = "verde"
         <PixelBand seed={11} fade="down" t={t} />
         <PixelBand seed={29} fade="up" t={t} />
 
-        {/* Margens seguras: o Instagram cobre ~200 px no topo e ~250 px embaixo. Tudo alinhado à largura do flyer. */}
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: "100%", paddingTop: 180 }}>
+        {/* Conteúdo centralizado entre as faixas de pixel (200 px cada), alinhado à largura do flyer. */}
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: "100%", height: "100%", padding: "200px 0" }}>
           <div style={{ display: "flex", width: FW, justifyContent: "space-between", alignItems: "flex-end" }}>
             <OgLogo width={280} color={t.logo} />
             <span style={{ fontSize: 24, letterSpacing: 2, color: t.meta }}>
