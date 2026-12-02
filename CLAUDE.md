@@ -24,6 +24,7 @@ Quando o usuário enviar print, post ou arte de um evento, cadastrar o evento co
 - Coordenadas: sempre tentar o ponto exato do local. Rodar `NODE_USE_ENV_PROXY=1 node scripts/geocode.mjs "<endereço>" "<cidade>" "<UF>" "<nome do local>"` (Nominatim/OpenStreetMap; tenta endereço, depois o nome do local). Se não achar, buscar o nome do local ou do complexo também pelo `q` livre e pela web. Resultado no prédio ou no local → `geo_precision: "exact"`; só a rua, o complexo vizinho ou o centro da cidade → `"approximate"` (a interface avisa que a posição é aproximada).
 - `is_demo: false` e `source` com a origem e a data da publicação.
 - Completar o que o material não traz pesquisando na web (site oficial, página de venda, Resident Advisor, imprensa): horários, local e endereço, preço, line-up, gêneros, classificação etária e link oficial de ingresso. Usar só informação de fonte confiável e consistente; dados conflitantes entre fontes (ex.: preços de lotes diferentes) ficam de fora. Registrar as fontes em `source`.
+- Grafias oficiais de nomes de terceiros (sempre assim, inclusive em títulos e no Monday): **D-EDGE** (D-EDGE Rio, D-EDGE SP).
 - O que não for encontrado fica `null`/vazio e simplesmente não aparece na interface: nunca escrever "não informado", "não divulgado" ou "a confirmar".
 
 ### Quadro no Monday

@@ -393,8 +393,8 @@
     {
       "id": "evt-0007",
       "slug": "clubber-festival-cat-dealers-d-edge-rio-de-janeiro-2026-12-04",
-      "title": "Clubber Festival by Cat Dealers no D-Edge Rio",
-      "description": "O D-Edge Rio apresenta o Clubber Festival, novo formato do clube assinado pelo duo Cat Dealers. Além do duo, a noite tem Emekatê, Kopa Kabana, Victoria Vaz, Voltech e Plague Groove na cabine. A festa acontece na sexta-feira, a partir das 23h, no D-Edge Rio, na região portuária do Rio de Janeiro. Ingressos à venda pela Ingresse.",
+      "title": "Clubber Festival by Cat Dealers no D-EDGE Rio",
+      "description": "O D-EDGE Rio apresenta o Clubber Festival, novo formato do clube assinado pelo duo Cat Dealers. Além do duo, a noite tem Emekatê, Kopa Kabana, Victoria Vaz, Voltech e Plague Groove na cabine. A festa acontece na sexta-feira, a partir das 23h, no D-EDGE Rio, na região portuária do Rio de Janeiro. Ingressos à venda pela Ingresse.",
       "starts_at": "2026-12-05T02:00:00Z",
       "ends_at": "2026-12-05T09:00:00Z",
       "time_tbd": false,
@@ -405,7 +405,7 @@
         "uf": "RJ"
       },
       "venue": {
-        "name": "D-Edge Rio",
+        "name": "D-EDGE Rio",
         "address": "Av. Rodrigues Alves, 293 – Saúde",
         "lat": -22.8938451,
         "lng": -43.1892571,
@@ -428,7 +428,7 @@
       "organizers": [
         {
           "slug": "d-edge-rio",
-          "name": "D-Edge Rio",
+          "name": "D-EDGE Rio",
           "links": [
             {
               "label": "Instagram",
