@@ -217,8 +217,8 @@ export const copy = {
     privacyLink: "política de privacidade",
     whatsapp: "Seguir o Canal no WhatsApp",
     whatsappLead: "Prefere o WhatsApp? Siga o nosso Canal: as novidades chegam lá, sem expor o seu número.",
-    cta: "Ingressos com desconto e cortesias? Entre para a lista.",
-    ctaButton: "Participe",
+    cta: "Ingressos com desconto e cortesias? Cadastre-se.",
+    ctaButton: "Eu quero!",
   },
   nearby: {
     title: (state: string) => `Perto de você · ${state}`,

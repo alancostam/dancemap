@@ -11,7 +11,7 @@ export function SignupCta() {
         <p className="text-xl font-bold uppercase leading-[0.95] tracking-tight md:text-2xl">{copy.signup.cta}</p>
       </div>
       <Link href="/participe" className="self-start bg-white px-5 py-2.5 text-base text-black hover:bg-sage md:self-auto">
-        {copy.signup.ctaButton} →
+        {copy.signup.ctaButton}
       </Link>
     </aside>
   );
