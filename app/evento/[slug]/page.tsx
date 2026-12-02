@@ -13,10 +13,10 @@ import { WhatsAppShare } from "@/components/whatsapp-share";
 import { copy } from "@/lib/copy";
 import { getEventBySlug, getEventSlugs } from "@/lib/data";
 import { formatShortDate } from "@/lib/dates";
-import { formatWhenLong, genresLine, placeLine, venueName } from "@/lib/event-format";
+import { formatWhenLong, placeLine, venueName } from "@/lib/event-format";
 import { exploreHref } from "@/lib/filters";
 import { formatEventPrice } from "@/lib/money";
-import { eventPath } from "@/lib/site";
+import { cityPath, eventPath, genrePath } from "@/lib/site";
 
 export async function generateStaticParams() {
   return (await getEventSlugs()).map((slug) => ({ slug }));
@@ -110,12 +110,28 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
                 <EventStatus startsAt={e.starts_at} endsAt={e.ends_at} timeTbd={e.time_tbd} />
               </Suspense>
             </div>
-            {genresLine(e) && <p className={label}>{genresLine(e)}</p>}
+            {e.genres.length > 0 && (
+              <p className={label}>
+                {e.genres.map((g, i) => (
+                  <span key={g.slug}>
+                    {i > 0 && " / "}
+                    <Link href={genrePath(g.slug)} className="hover:text-ink hover:underline">
+                      {g.name}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            )}
             <h1 className="text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
               {e.title}
             </h1>
             <p className="text-base">{formatWhenLong(e)}</p>
-            <p className="text-base text-muted">{placeLine(e)}</p>
+            <p className="text-base text-muted">
+              {venueName(e)} ·{" "}
+              <Link href={cityPath(e.city.slug)} className="underline-offset-4 hover:text-ink hover:underline">
+                {e.city.name}, {e.city.uf}
+              </Link>
+            </p>
           </header>
 
           <section className="flex flex-col gap-2">

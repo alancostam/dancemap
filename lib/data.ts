@@ -171,3 +171,19 @@ export async function recordTicketClick(click: TicketClick): Promise<void> {
     JSON.stringify({ type: "ticket_click", at: new Date().toISOString(), ...click }),
   );
 }
+
+/** Mínimo de eventos futuros para uma página de cidade ou gênero ser indexável. */
+export const MIN_INDEXABLE_EVENTS = 3;
+
+export async function getCityBySlug(slug: string): Promise<City | null> {
+  return (await getCities()).find((c) => c.slug === slug) ?? null;
+}
+
+export async function getGenreBySlug(slug: string): Promise<Genre | null> {
+  return (await getGenres()).find((g) => g.slug === slug) ?? null;
+}
+
+/** Eventos publicados e reais (não demo), para o sitemap. */
+export async function getIndexableEvents(): Promise<DanceEvent[]> {
+  return allEvents.filter((e) => !e.is_demo);
+}

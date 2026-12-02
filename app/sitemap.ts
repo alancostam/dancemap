@@ -1,0 +1,30 @@
+import type { MetadataRoute } from "next";
+import { connection } from "next/server";
+import { getCities, getEvents, getGenres, getIndexableEvents, MIN_INDEXABLE_EVENTS } from "@/lib/data";
+import { absoluteUrl, cityPath, eventPath, genrePath } from "@/lib/site";
+
+/** Calculado na requisição: a regra de 3 eventos futuros depende da data. */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await connection();
+  const upcoming = (await getEvents()).filter((e) => !e.is_demo);
+  const count = (pred: (e: (typeof upcoming)[number]) => boolean) => upcoming.filter(pred).length;
+
+  const cities = (await getCities()).filter(
+    (c) => count((e) => e.city.slug === c.slug) >= MIN_INDEXABLE_EVENTS,
+  );
+  const genres = (await getGenres()).filter(
+    (g) => count((e) => e.genres.some((x) => x.slug === g.slug)) >= MIN_INDEXABLE_EVENTS,
+  );
+
+  return [
+    { url: absoluteUrl("/"), changeFrequency: "daily", priority: 1 },
+    { url: absoluteUrl("/agenda"), changeFrequency: "daily", priority: 0.9 },
+    ...(await getIndexableEvents()).map((e) => ({
+      url: absoluteUrl(eventPath(e.slug)),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
+    ...cities.map((c) => ({ url: absoluteUrl(cityPath(c.slug)), changeFrequency: "daily" as const, priority: 0.6 })),
+    ...genres.map((g) => ({ url: absoluteUrl(genrePath(g.slug)), changeFrequency: "daily" as const, priority: 0.6 })),
+  ];
+}

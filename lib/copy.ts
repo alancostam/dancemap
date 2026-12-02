@@ -110,6 +110,23 @@ export const copy = {
     footer:
       "Os eventos exibidos são fictícios, criados para demonstração. Datas, preços, ofertas e disponibilidade não são informações verificadas.",
   },
+  landing: {
+    cityTitle: (city: string, uf: string) => `Música eletrônica em ${city}, ${uf}`,
+    cityHeading: (city: string) => `Eventos em ${city}`,
+    cityDescription: (city: string, uf: string) =>
+      `Agenda de festas, clubes e festivais de música eletrônica em ${city}, ${uf}: datas, locais e ingressos pelos canais oficiais.`,
+    genreTitle: (genre: string) => `${genre}: eventos no Brasil`,
+    genreHeading: (genre: string) => genre,
+    genreDescription: (genre: string) =>
+      `Agenda de eventos de ${genre} no Brasil: festas, clubes e festivais, com datas, locais e ingressos pelos canais oficiais.`,
+    upcoming: (n: number) =>
+      n === 0 ? "Nenhum evento futuro" : n === 1 ? "1 evento futuro" : `${n} eventos futuros`,
+    empty: "Não há eventos futuros cadastrados por enquanto.",
+    seeMap: "Ver no mapa",
+    seeAgenda: "Ver na agenda com mais filtros",
+    otherCities: "Outras cidades",
+    otherGenres: "Outros gêneros",
+  },
   notFound: {
     title: "Página não encontrada",
     text: "O endereço pode ter mudado ou o evento não está mais publicado.",

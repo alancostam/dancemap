@@ -3,7 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { AgendaFilters } from "@/components/agenda-filters";
-import { EventList } from "@/components/event-list";
+import { EventDayList } from "@/components/event-day-list";
 import { copy } from "@/lib/copy";
 import {
   getCities,
@@ -12,9 +12,7 @@ import {
   getSearchSuggestions,
   getUfs,
 } from "@/lib/data";
-import { dayKey, formatLongDate } from "@/lib/dates";
 import { hasAgendaFilters, parseAgendaParams } from "@/lib/filters";
-import type { DanceEvent } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: copy.agenda.title,
@@ -55,9 +53,6 @@ async function Agenda({
     getSearchSuggestions(),
   ]);
 
-  const today = dayKey(now);
-  const tomorrow = dayKey(new Date(now.getTime() + 86_400_000));
-  const days = groupByDay(events);
 
   return (
     <div className="flex flex-col gap-6">
@@ -87,29 +82,9 @@ async function Agenda({
           )}
         </p>
       ) : (
-        days.map(([key, list]) => (
-          <section key={key} aria-labelledby={`dia-${key}`} className="flex flex-col gap-2">
-            <h2 id={`dia-${key}`} className="flex items-baseline gap-2 text-lg font-semibold tracking-tight">
-              {formatLongDate(list[0].starts_at)}
-              {(key === today || key === tomorrow) && (
-                <span className="font-mono text-xs font-normal uppercase tracking-wider text-muted">
-                  {key === today ? copy.agenda.today : copy.agenda.tomorrow}
-                </span>
-              )}
-            </h2>
-            <EventList events={list} />
-          </section>
-        ))
+        <EventDayList events={events} now={now} />
       )}
     </div>
   );
 }
 
-function groupByDay(events: DanceEvent[]): [string, DanceEvent[]][] {
-  const map = new Map<string, DanceEvent[]>();
-  for (const e of events) {
-    const key = dayKey(new Date(e.starts_at));
-    map.set(key, [...(map.get(key) ?? []), e]);
-  }
-  return [...map.entries()];
-}
