@@ -41,7 +41,10 @@ export function MapExplorer({
   initialFocus,
   initialEvento,
   clearCityHref,
+  mapHeight,
 }: {
+  /** Classes de altura do mapa real (o Brasil em pixel só usa altura fixa a partir do tablet). */
+  mapHeight: string;
   events: DanceEvent[];
   /** Cidade aberta no mapa real (do filtro de cidade ou de ?foco=). */
   initialFocus?: string;
@@ -55,6 +58,7 @@ export function MapExplorer({
 
   if (focus === null) {
     return (
+      <div className={mapHeight.split(" ").filter((c) => c.startsWith("md:") || c.startsWith("lg:")).join(" ")}>
       <PixelBrazil
         points={points}
         onSelect={(slug) => {
@@ -62,6 +66,7 @@ export function MapExplorer({
           setParams({ foco: slug, evento: undefined });
         }}
       />
+      </div>
     );
   }
 
@@ -75,7 +80,7 @@ export function MapExplorer({
   };
 
   return (
-    <div className="relative h-full">
+    <div className={`relative ${mapHeight}`}>
       <button
         type="button"
         onClick={back}

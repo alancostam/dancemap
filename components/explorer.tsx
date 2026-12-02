@@ -64,8 +64,9 @@ export async function Explorer({
       )}
 
       {state.view === "mapa" ? (
-        <div className={MAP_HEIGHT}>
+        <div>
           <MapExplorer
+            mapHeight={MAP_HEIGHT}
             // Recomeça quando filtros ou parâmetros vindos do servidor mudam.
             key={`${state.cidade ?? ""}|${state.evento ?? ""}|${state.data ?? ""}|${state.genero ?? ""}`}
             events={events}
