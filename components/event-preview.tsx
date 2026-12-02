@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { copy } from "@/lib/copy";
-import { formatWhenLong, genresLine, venueName } from "@/lib/event-format";
+import { formatWhenLong, genresLine } from "@/lib/event-format";
 import { formatEventPrice } from "@/lib/money";
 import { eventPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
@@ -96,7 +96,7 @@ export function EventPreview({
         <div>
           <dt className="sr-only">{copy.event.venue}</dt>
           <dd>
-            <span className="font-medium">{venueName(e)}</span>
+            {e.venue.name && <span className="block font-medium">{e.venue.name}</span>}
             {e.venue.address && (
               <span className="block text-muted">{e.venue.address}</span>
             )}
@@ -107,12 +107,14 @@ export function EventPreview({
             )}
           </dd>
         </div>
-        <div>
-          <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">
-            {copy.event.lineup}
-          </dt>
-          <dd>{e.lineup.length ? e.lineup.join(", ") : copy.event.lineupUnknown}</dd>
-        </div>
+        {e.lineup.length > 0 && (
+          <div>
+            <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">
+              {copy.event.lineup}
+            </dt>
+            <dd>{e.lineup.join(", ")}</dd>
+          </div>
+        )}
         <div>
           <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">
             {copy.event.organizer}

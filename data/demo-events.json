@@ -67,7 +67,7 @@
       "id": "evt-0002",
       "slug": "so-track-boa-festival-2027-sao-paulo-2027-05-28",
       "title": "Só Track Boa Festival 2027",
-      "description": "O Só Track Boa é uma marca de festas e festival de música eletrônica nascida em São Paulo, conhecida por line-ups de house e techno com artistas nacionais e internacionais. A edição 2027 do festival acontece em São Paulo nos dias 28 e 29 de maio. Local, horários e line-up ainda não foram divulgados. A pré-venda exigiu inscrição prévia pelo link da organização e começou em 5 de outubro; a Ingresse é a ticketeria oficial.",
+      "description": "O Só Track Boa é uma marca de festas e festival de música eletrônica nascida em São Paulo, conhecida por line-ups de house e techno com artistas nacionais e internacionais. A 11ª edição do festival acontece em São Paulo nos dias 28 e 29 de maio de 2027, com Boris Brejcha e Argy entre as primeiras atrações anunciadas. A pré-venda exigiu inscrição prévia pelo link da organização e começou em 5 de outubro; a Ingresse é a ticketeria oficial.",
       "starts_at": "2027-05-28T03:00:00Z",
       "ends_at": "2027-05-30T02:59:00Z",
       "time_tbd": true,
@@ -83,8 +83,16 @@
         "lng": -46.6333,
         "geo_precision": "approximate"
       },
-      "genres": [],
-      "lineup": [],
+      "genres": [
+        {
+          "slug": "techno",
+          "name": "Techno"
+        }
+      ],
+      "lineup": [
+        "Boris Brejcha",
+        "Argy"
+      ],
       "organizer": {
         "name": "Só Track Boa e Entourage",
         "links": [
@@ -106,7 +114,7 @@
       "ticket_platform": "Ingresse",
       "image_url": "/eventos/so-track-boa-festival-2027-sao-paulo-2027-05-28.webp",
       "offers": [],
-      "source": "Post oficial de @sotrackboa e @entourage.br no Instagram (17/09/2026)",
+      "source": "Post oficial de @sotrackboa e @entourage.br no Instagram (17/09/2026); primeiras atrações: Billboard Brasil",
       "status": "published",
       "is_demo": false,
       "description_ai": true
@@ -115,10 +123,10 @@
       "id": "evt-0003",
       "slug": "gop-tun-festival-2027-sao-paulo-2027-04-09",
       "title": "Gop Tun Festival 2027",
-      "description": "O festival do Gop Tun, que completa 15 anos, ocupa a Mercado Livre Arena Pacaembu, em São Paulo, nos dias 9 e 10 de abril, com programação na sexta, no sábado e no after. O cartaz reúne nomes internacionais como Nina Kraviz, Todd Terje, Mall Grab, Ben UFO, Helena Hauff, Eris Drew e Wata Igarashi, ao lado de artistas brasileiros como Eli Iwasa b2b Vermelho, Millos Kaiser, Gaspar Muniz, Bárbara Malagoli e os Gop Tun DJs. A divisão por dia, os horários e os preços não foram divulgados.",
-      "starts_at": "2027-04-09T03:00:00Z",
-      "ends_at": "2027-04-11T02:59:00Z",
-      "time_tbd": true,
+      "description": "O festival do Gop Tun, que completa 15 anos, ocupa a Mercado Livre Arena Pacaembu, em São Paulo, com noite de abertura na sexta, programação diurna no sábado e after até a manhã de domingo. O cartaz reúne nomes internacionais como Nina Kraviz, Todd Terje, Mall Grab, Ben UFO, Helena Hauff, Eris Drew e Wata Igarashi, ao lado de artistas brasileiros como Eli Iwasa b2b Vermelho, Millos Kaiser, Gaspar Muniz, Bárbara Malagoli e os Gop Tun DJs. A venda oficial é pela Ingresse.",
+      "starts_at": "2027-04-10T01:00:00Z",
+      "ends_at": "2027-04-11T09:00:00Z",
+      "time_tbd": false,
       "city": {
         "slug": "sao-paulo",
         "name": "São Paulo",
@@ -126,12 +134,25 @@
       },
       "venue": {
         "name": "Mercado Livre Arena Pacaembu",
-        "address": null,
+        "address": "Praça Charles Miller, s/n – Pacaembu",
         "lat": -23.5477,
         "lng": -46.6652,
         "geo_precision": "exact"
       },
-      "genres": [],
+      "genres": [
+        {
+          "slug": "techno",
+          "name": "Techno"
+        },
+        {
+          "slug": "house",
+          "name": "House"
+        },
+        {
+          "slug": "disco",
+          "name": "Disco"
+        }
+      ],
       "lineup": [
         "Nina Kraviz",
         "Todd Terje",
@@ -179,13 +200,14 @@
       "price_min": null,
       "price_note": null,
       "currency": "BRL",
-      "ticket_url": "https://goptunfestival.com.br/",
+      "ticket_url": "https://ingresse.com/gop-tun-festival-2027/",
       "ticket_platform": "Ingresse",
       "image_url": "/eventos/gop-tun-festival-2027-sao-paulo-2027-04-09.webp",
       "offers": [],
-      "source": "Post oficial de @goptun no Instagram (11/11/2026)",
+      "source": "Post oficial de @goptun no Instagram (11/11/2026); horários e endereço: Ingresse e imprensa (Billboard Brasil, DJ Sound)",
       "status": "published",
-      "is_demo": false
+      "is_demo": false,
+      "schedule_note": "Sexta: 22h às 4h. Sábado: 13h às 22h30, com after das 21h às 6h."
     },
     {
       "id": "evt-0004",
@@ -202,9 +224,9 @@
       },
       "venue": {
         "name": "Cento&Quatro",
-        "address": null,
-        "lat": -19.9167,
-        "lng": -43.9345,
+        "address": "Praça Rui Barbosa, 104 – Centro",
+        "lat": -19.9171,
+        "lng": -43.9338,
         "geo_precision": "approximate"
       },
       "genres": [],
@@ -226,7 +248,7 @@
       "ticket_platform": "bilheteria virtual da Masterplano",
       "image_url": "/eventos/alivio-masterplano-belo-horizonte-2026-12-19.webp",
       "offers": [],
-      "source": "Post oficial de @masterplanobh no Instagram (01/12/2026)",
+      "source": "Post oficial de @masterplanobh no Instagram (01/12/2026); endereço do Cento&Quatro: guias locais",
       "status": "published",
       "is_demo": false
     },
@@ -234,10 +256,10 @@
       "id": "evt-0005",
       "slug": "zac-long-set-terraza-florianopolis-2026-12-05",
       "title": "Zac (long set) no Terraza",
-      "description": "Zac é DJ brasileiro de música eletrônica e, nesta noite, toca em long set, formato estendido em que um único artista conduz a pista por mais tempo que o habitual. Maya Fourteen e Ricardo Lin completam o line-up no Terraza Music Park. Ingressos avulsos pela Blueticket e camarotes pela Peoplepass; a reserva de camarote é feita só pelo WhatsApp divulgado pela casa. Horário e preços não foram divulgados.",
-      "starts_at": "2026-12-05T03:00:00Z",
-      "ends_at": "2026-12-06T02:59:00Z",
-      "time_tbd": true,
+      "description": "Zac é DJ brasileiro de música eletrônica e, nesta noite, toca em long set, formato estendido em que um único artista conduz a pista por mais tempo que o habitual. Maya Fourteen e Ricardo Lin completam o line-up no Terraza Music Park, no complexo Music Park, em Jurerê Internacional. Há setores de pista e área VIP; ingressos avulsos pela Blueticket e camarotes pela Peoplepass.",
+      "starts_at": "2026-12-06T02:00:00Z",
+      "ends_at": "2026-12-06T09:00:00Z",
+      "time_tbd": false,
       "city": {
         "slug": "florianopolis",
         "name": "Florianópolis",
@@ -245,9 +267,9 @@
       },
       "venue": {
         "name": "Terraza Music Park",
-        "address": null,
-        "lat": -27.5954,
-        "lng": -48.548,
+        "address": "Rod. Jornalista Maurício Sirotsky Sobrinho, 1050 – Jurerê Internacional",
+        "lat": -27.4422,
+        "lng": -48.493,
         "geo_precision": "approximate"
       },
       "genres": [],
@@ -269,23 +291,24 @@
       "price_min": null,
       "price_note": null,
       "currency": "BRL",
-      "ticket_url": "https://blueticket.com.br/terraza",
+      "ticket_url": "https://site.blueticket.com.br/evento/41630/terraza-music-park-zac-long-set",
       "ticket_platform": "Blueticket",
       "image_url": "/eventos/zac-long-set-terraza-florianopolis-2026-12-05.webp",
       "offers": [],
-      "source": "Post oficial de @terrazamusicpark e @dj.zac no Instagram (20/10/2026)",
+      "source": "Post oficial de @terrazamusicpark e @dj.zac no Instagram (20/10/2026); horário e endereço: Blueticket",
       "status": "published",
       "is_demo": false,
-      "description_ai": true
+      "description_ai": true,
+      "end_tbd": true
     },
     {
       "id": "evt-0006",
       "slug": "leo-janeiro-30-anos-terraza-florianopolis-2026-12-19",
       "title": "Leo Janeiro 30 anos de carreira no Terraza",
-      "description": "Leo Janeiro, DJ brasileiro ligado à house music, celebra 30 anos de carreira no Terraza Music Park. Dividem a noite Vivi Seixas, Kaká Franco e Caio Castilho b2b Joaum; segundo Vivi Seixas, a proposta é house music a noite toda. Ingressos avulsos pela Blueticket e camarotes pela Peoplepass. Horário e preços não foram divulgados.",
-      "starts_at": "2026-12-19T03:00:00Z",
-      "ends_at": "2026-12-20T02:59:00Z",
-      "time_tbd": true,
+      "description": "Leo Janeiro, DJ brasileiro ligado à house music, celebra 30 anos de carreira no Terraza Music Park, no complexo Music Park, em Jurerê Internacional. Dividem a noite Vivi Seixas, Kaká Franco e Caio Castilho b2b Joaum; segundo Vivi Seixas, a proposta é house music a noite toda. Ingressos avulsos pela Blueticket e camarotes pela Peoplepass.",
+      "starts_at": "2026-12-20T02:00:00Z",
+      "ends_at": "2026-12-20T10:00:00Z",
+      "time_tbd": false,
       "city": {
         "slug": "florianopolis",
         "name": "Florianópolis",
@@ -293,9 +316,9 @@
       },
       "venue": {
         "name": "Terraza Music Park",
-        "address": null,
-        "lat": -27.5954,
-        "lng": -48.548,
+        "address": "Rod. Jornalista Maurício Sirotsky Sobrinho, 1050 – Jurerê Internacional",
+        "lat": -27.4422,
+        "lng": -48.493,
         "geo_precision": "approximate"
       },
       "genres": [
@@ -327,10 +350,11 @@
       "ticket_platform": "Blueticket",
       "image_url": "/eventos/leo-janeiro-30-anos-terraza-florianopolis-2026-12-19.webp",
       "offers": [],
-      "source": "Post oficial de @terrazamusicpark no Instagram (26/10/2026)",
+      "source": "Post oficial de @terrazamusicpark no Instagram (26/10/2026); horário e classificação: Resident Advisor",
       "status": "published",
       "is_demo": false,
-      "description_ai": true
+      "description_ai": true,
+      "min_age": 18
     }
   ]
 }

@@ -34,6 +34,12 @@ export type DanceEvent = {
    * do último (no fuso de São Paulo). Permite eventos de vários dias.
    */
   time_tbd?: boolean;
+  /** Só o horário de início é conhecido; ends_at serve apenas para tirar o evento da agenda. */
+  end_tbd?: boolean;
+  /** Programação por dia, para eventos de vários dias (ex.: "Sexta: 22h às 4h."). */
+  schedule_note?: string | null;
+  /** Classificação etária, quando informada (ex.: 18). */
+  min_age?: number | null;
   city: City;
   venue: {
     /** null quando o local ainda não foi divulgado. */

@@ -40,7 +40,9 @@ export function EventList({
             )}
             <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-1">
               <div className="flex flex-col gap-0.5">
-                <p className="text-sm font-medium">{formatEventPrice(e)}</p>
+                {formatEventPrice(e) && (
+                  <p className="text-sm font-medium">{formatEventPrice(e)}</p>
+                )}
                 {e.offers.map((o) => (
                   <OfferTag key={o.id} offer={o} />
                 ))}

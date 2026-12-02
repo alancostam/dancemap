@@ -22,7 +22,8 @@ Quando o usuário enviar print, post ou arte de um evento, cadastrar o evento co
 - Arte: recortar só a arte do post e salvar com `node scripts/add-event-image.mjs <imagem> <slug> [--crop x,y,w,h]`, que gera `public/eventos/<slug>.webp`; usar `image_url: "/eventos/<slug>.webp"`.
 - Coordenadas: geocodificar o endereço; se não der, usar o centro da cidade com `geo_precision: "approximate"`.
 - `is_demo: false` e `source` com a origem e a data da publicação.
-- Pendente por padrão: só o link oficial de ingresso (`ticket_url`), a pedir ao usuário. Nunca inventar o que não está no material: campo ausente fica `null` e a interface mostra "não informado".
+- Completar o que o material não traz pesquisando na web (site oficial, página de venda, Resident Advisor, imprensa): horários, local e endereço, preço, line-up, gêneros, classificação etária e link oficial de ingresso. Usar só informação de fonte confiável e consistente; dados conflitantes entre fontes (ex.: preços de lotes diferentes) ficam de fora. Registrar as fontes em `source`.
+- O que não for encontrado fica `null`/vazio e simplesmente não aparece na interface: nunca escrever "não informado", "não divulgado" ou "a confirmar".
 
 ## Stack
 

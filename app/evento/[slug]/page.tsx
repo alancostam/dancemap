@@ -13,7 +13,7 @@ import { WhatsAppShare } from "@/components/whatsapp-share";
 import { copy } from "@/lib/copy";
 import { getEventBySlug, getEventSlugs } from "@/lib/data";
 import { formatShortDate } from "@/lib/dates";
-import { formatWhenLong, placeLine, venueName } from "@/lib/event-format";
+import { formatWhenLong, placeLine } from "@/lib/event-format";
 import { exploreHref } from "@/lib/filters";
 import { formatEventPrice } from "@/lib/money";
 import { cityPath, eventPath, genrePath } from "@/lib/site";
@@ -67,8 +67,9 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
           <EventArt event={e} size="lg" priority />
 
           <section className="flex flex-col gap-2 border border-ink p-4" aria-label={copy.event.tickets}>
-            <p className="text-xl font-semibold">{formatEventPrice(e)}</p>
+            {formatEventPrice(e) && <p className="text-xl font-semibold">{formatEventPrice(e)}</p>}
             {e.price_note && <p className="text-sm">{e.price_note}</p>}
+            {e.min_age && <p className="text-sm text-muted">{copy.event.minAge(e.min_age)}</p>}
             {e.offers.map((o) => (
               <div key={o.id} className="flex flex-wrap items-baseline justify-between gap-2">
                 <OfferTag offer={o} />
@@ -126,8 +127,9 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
               {e.title}
             </h1>
             <p className="text-base">{formatWhenLong(e)}</p>
+            {e.schedule_note && <p className="text-sm text-muted">{e.schedule_note}</p>}
             <p className="text-base text-muted">
-              {venueName(e)} ·{" "}
+              {e.venue.name && `${e.venue.name} · `}
               <Link href={cityPath(e.city.slug)} className="underline-offset-4 hover:text-ink hover:underline">
                 {e.city.name}, {e.city.uf}
               </Link>
@@ -142,23 +144,21 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
             )}
           </section>
 
-          <section className="flex flex-col gap-2">
-            <h2 className={label}>{copy.event.lineup}</h2>
-            {e.lineup.length ? (
+          {e.lineup.length > 0 && (
+            <section className="flex flex-col gap-2">
+              <h2 className={label}>{copy.event.lineup}</h2>
               <ul className="text-lg font-medium leading-snug">
                 {e.lineup.map((a) => (
                   <li key={a}>{a}</li>
                 ))}
               </ul>
-            ) : (
-              <p className="text-muted">{copy.event.lineupUnknown}</p>
-            )}
-          </section>
+            </section>
+          )}
 
           <section className="flex flex-col gap-2">
             <h2 className={label}>{copy.event.location}</h2>
             <p>
-              <span className="font-medium">{venueName(e)}</span>
+              {e.venue.name && <span className="block font-medium">{e.venue.name}</span>}
               <span className="block text-muted">
                 {e.venue.address ? `${e.venue.address} · ` : ""}
                 {e.city.name}, {e.city.uf}
