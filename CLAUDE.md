@@ -59,7 +59,7 @@ Enquanto o Supabase não estiver configurado, a camada de dados lê `data/demo-e
 
 - `generateMetadata` em toda página de evento, cidade e gênero, com Open Graph e imagem gerada (`opengraph-image.tsx`).
 - JSON-LD `MusicEvent` na página do evento.
-- Story de divulgação por evento (PNG 1080×1920): `/evento/[slug]/story` (`lib/og-story.tsx`). Fundo verde, logo, flyer 4:5, data, título, cidade e CTA "Garanta seu ingresso", com faixas de pixel sutis; conteúdo dentro das margens seguras do Instagram.
+- Story de divulgação por evento (PNG 1080×1920): `/evento/[slug]/story` (`lib/og-story.tsx`). Fundo verde, logo, flyer inteiro sem corte (proporção original; a coluna acompanha a largura dele), data, título, cidade e CTA "Garanta seu ingresso", com faixas de pixel sutis; conteúdo dentro das margens seguras do Instagram.
 - Botão de compartilhar no WhatsApp (`https://wa.me/?text=`) com título, data, cidade e URL.
 - `sitemap.ts` e `robots.ts` respeitando a regra de páginas vazias.
 

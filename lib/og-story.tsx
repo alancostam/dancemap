@@ -55,22 +55,30 @@ function DottedRule({ width }: { width: number }) {
   );
 }
 
-/** Flyer como PNG em data URI (o gerador de imagens não lê WebP). */
-async function flyerDataUri(e: DanceEvent, w: number, h: number): Promise<string | null> {
+/**
+ * Flyer inteiro, sem corte, como PNG em data URI (o gerador de imagens não lê WebP).
+ * Cabe na caixa maxW × maxH mantendo a proporção original da arte.
+ */
+async function flyerImage(e: DanceEvent, maxW: number, maxH: number) {
   if (!e.image_url?.startsWith("/")) return null;
   try {
     const buf = await readFile(join(process.cwd(), "public", e.image_url));
-    const png = await sharp(buf).resize(w * 2, h * 2, { fit: "cover", position: "top" }).png().toBuffer();
-    return `data:image/png;base64,${png.toString("base64")}`;
+    const { width = 4, height = 5 } = await sharp(buf).metadata();
+    const scale = Math.min(maxW / width, maxH / height);
+    const w = Math.round(width * scale);
+    const h = Math.round(height * scale);
+    const png = await sharp(buf).resize(w * 2, h * 2, { fit: "fill" }).png().toBuffer();
+    return { src: `data:image/png;base64,${png.toString("base64")}`, w, h };
   } catch {
     return null;
   }
 }
 
 export async function eventStoryImage(e: DanceEvent) {
-  const FW = 720;
-  const FH = 900; // 4:5
-  const flyer = await flyerDataUri(e, FW, FH);
+  const flyer = await flyerImage(e, 720, 900);
+  // A coluna inteira (logo, régua, textos e botão) acompanha a largura do flyer.
+  const FW = flyer?.w ?? 720;
+  const FH = flyer?.h ?? 900;
   const title = e.title.toUpperCase();
   const titleSize = title.length > 42 ? 56 : title.length > 26 ? 66 : 80;
 
@@ -104,7 +112,7 @@ export async function eventStoryImage(e: DanceEvent) {
 
           {flyer ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={flyer} width={FW} height={FH} alt="" style={{ objectFit: "cover" }} />
+            <img src={flyer.src} width={FW} height={FH} alt="" />
           ) : (
             <div style={{ display: "flex", width: FW, height: FH, background: BRAND.black, opacity: 0.25 }} />
           )}
