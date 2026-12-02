@@ -1,5 +1,3 @@
-import { LOGO_PATH } from "@/lib/logo-path";
-
 /**
  * Grafismos da identidade usados no template:
  * - Rule: régua pontilhada dos cortes de seção.
@@ -107,25 +105,3 @@ export function PixelLoader({ label, className = "" }: { label: string; classNam
 }
 
 
-/** Recortes do símbolo da logo (coordenadas do traçado vetorial). */
-const FRAGMENTS = {
-  top: "2690 20 520 420",
-  right: "3000 180 440 520",
-  bottom: "2850 480 420 440",
-  left: "2660 230 420 420",
-} as const;
-
-/** Fragmento ampliado do símbolo da logo: grafismo pontual para áreas vazias. */
-export function SymbolFragment({
-  part = "top",
-  className = "",
-}: {
-  part?: keyof typeof FRAGMENTS;
-  className?: string;
-}) {
-  return (
-    <svg aria-hidden="true" viewBox={FRAGMENTS[part]} className={className} preserveAspectRatio="xMidYMid meet">
-      <path fill="currentColor" fillRule="evenodd" d={LOGO_PATH} />
-    </svg>
-  );
-}

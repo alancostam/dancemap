@@ -19,7 +19,7 @@ export function ExploreFilters({
   const [pending, startTransition] = useTransition();
 
   const go = (patch: Partial<ExploreState>) => {
-    const href = exploreHref({ ...state, evento: undefined, ...patch });
+    const href = exploreHref({ ...state, evento: undefined, foco: undefined, ...patch });
     startTransition(() => router.push(href, { scroll: false }));
   };
 

@@ -2,7 +2,7 @@
 export const copy = {
   brand: {
     name: "DanceMap",
-    tagline: "Música eletrônica no Brasil, no mapa.",
+    tagline: "Nosso destino é a pista",
     description:
       "Descubra festas, clubes e festivais de música eletrônica pelo Brasil: mapa, agenda e ingressos pelos canais oficiais.",
   },

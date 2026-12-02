@@ -14,9 +14,10 @@ import Map, {
   type MapRef,
 } from "react-map-gl/maplibre";
 import { copy } from "@/lib/copy";
-import { applyBrandMapStyle } from "@/lib/map-brand";
 import { registerMarkerImages } from "@/lib/map-markers";
-import { BRAZIL_BOUNDS, MAP_FONT, MAP_STYLE_URL } from "@/lib/map-style";
+import { BRAZIL_BOUNDS, MAP_FONT } from "@/lib/map-style";
+import { PixelLoader } from "./brand-graphics";
+import { useBrandStyle } from "./use-brand-style";
 import type { DanceEvent } from "@/lib/types";
 import { EventPreview } from "./event-preview";
 
@@ -75,13 +76,23 @@ const pointLayer: LayerProps = {
 export default function EventMapCanvas({
   events,
   initialSlug,
+  focusCity,
   onSelectSlug,
 }: {
   events: DanceEvent[];
   initialSlug?: string;
+  /** Cidade em foco: o mapa abre enquadrado nos eventos dela. */
+  focusCity?: string;
   onSelectSlug: (slug: string | undefined) => void;
 }) {
-  const mapRef = useRef<MapRef>(null);
+  const { style, failed } = useBrandStyle();
+  const mapRef = useRef<MapRef | null>(null);
+  // Registra os marcadores no instante em que o mapa nasce, antes das camadas
+  // (evita marcadores "sumidos" no primeiro carregamento).
+  const setMapRef = (ref: MapRef | null) => {
+    if (ref && !mapRef.current) registerMarkerImages(ref.getMap());
+    mapRef.current = ref;
+  };
   const [cursor, setCursor] = useState<string>("");
   const [selection, setSelection] = useState<string[]>(() => {
     const ev = events.find((e) => e.slug === initialSlug);
@@ -128,13 +139,17 @@ export default function EventMapCanvas({
   }, [eventsKey]);
 
   const initialEvent = byId.get(selection[0] ?? "");
+  const focusEvents = focusCity ? events.filter((e) => e.city.slug === focusCity) : [];
   const initialViewState = initialEvent
     ? {
         longitude: initialEvent.venue.lng,
         latitude: initialEvent.venue.lat,
         zoom: 13,
       }
-    : { bounds: boundsOf(events), fitBoundsOptions: { padding: 48, maxZoom: 12 } };
+    : {
+        bounds: boundsOf(focusEvents.length ? focusEvents : events),
+        fitBoundsOptions: { padding: 64, maxZoom: focusEvents.length ? 13 : 12 },
+      };
 
   const select = (ids: string[]) => {
     setSelection(ids);
@@ -143,7 +158,19 @@ export default function EventMapCanvas({
   };
 
   const onClick = async (e: MapLayerMouseEvent) => {
-    const features = e.features ?? [];
+    let features = e.features ?? [];
+    // Toque "quase em cima": procura marcadores num raio de 22 px em volta do dedo.
+    if (!features.length && mapRef.current) {
+      const { x, y } = e.point;
+      const R = 22;
+      features = mapRef.current.queryRenderedFeatures(
+        [
+          [x - R, y - R],
+          [x + R, y + R],
+        ],
+        { layers: ["clusters", "points"] },
+      );
+    }
     const cluster = features.find((f) => f.layer.id === "clusters");
     const map = mapRef.current;
     if (cluster && map) {
@@ -170,21 +197,24 @@ export default function EventMapCanvas({
     }
   };
 
+  if (failed) {
+    return (
+      <div className="flex h-full w-full items-center justify-center text-sm text-black/60">{copy.map.unavailable}</div>
+    );
+  }
+  if (!style) return <PixelLoader label={copy.explore.loading} className="h-full w-full" />;
+
   return (
     <div className="relative h-full w-full" aria-label={copy.map.label}>
       <Map
-        ref={mapRef}
-        mapStyle={MAP_STYLE_URL}
+        ref={setMapRef}
+        mapStyle={style}
         initialViewState={initialViewState}
         minZoom={3.5}
         // Travado no Brasil (com folga): não dá para arrastar para outros continentes.
         maxBounds={BRAZIL_MAX_BOUNDS}
         maxZoom={17}
         interactiveLayerIds={["clusters", "points"]}
-        onLoad={(ev) => {
-          registerMarkerImages(ev.target);
-          applyBrandMapStyle(ev.target);
-        }}
         onClick={onClick}
         onMouseEnter={() => setCursor("pointer")}
         onMouseLeave={() => setCursor("")}
@@ -219,7 +249,8 @@ export default function EventMapCanvas({
       </Map>
 
       {selected.length > 0 && (
-        <div className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex max-h-[65%] flex-col justify-end md:inset-x-auto md:bottom-auto md:left-4 md:top-4 md:max-h-[calc(100%-2rem)] md:w-[380px] md:justify-start">
+        // Celular: cartão compacto, sem rolagem interna. Desktop: painel lateral que rola.
+        <div className="absolute inset-x-3 bottom-3 z-10 border border-black bg-white md:inset-x-auto md:bottom-auto md:left-4 md:top-4 md:max-h-[calc(100%-2rem)] md:w-[380px] md:overflow-y-auto md:overscroll-contain">
           <EventPreview
             events={selected}
             index={Math.min(index, selected.length - 1)}

@@ -3,8 +3,7 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import "@/lib/maplibre-client";
 import Map, { Marker } from "react-map-gl/maplibre";
-import { applyBrandMapStyle } from "@/lib/map-brand";
-import { MAP_STYLE_URL } from "@/lib/map-style";
+import { useBrandStyle } from "./use-brand-style";
 
 export default function MiniMapCanvas({
   lat,
@@ -15,12 +14,13 @@ export default function MiniMapCanvas({
   lng: number;
   approximate: boolean;
 }) {
+  const { style } = useBrandStyle();
+  if (!style) return <div className="h-full w-full bg-black/[0.04]" />;
   return (
     <Map
-      mapStyle={MAP_STYLE_URL}
+      mapStyle={style}
       initialViewState={{ latitude: lat, longitude: lng, zoom: approximate ? 12 : 15 }}
       interactive={false}
-      onLoad={(ev) => applyBrandMapStyle(ev.target)}
       attributionControl={{ compact: true }}
       style={{ width: "100%", height: "100%" }}
     >

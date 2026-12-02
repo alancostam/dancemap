@@ -21,6 +21,8 @@ const first = (v: string | string[] | undefined) =>
 export type ExploreState = ExploreFilters & {
   view: ExploreView;
   evento?: string;
+  /** Cidade aberta no mapa real a partir da visão em pixel (não filtra a lista). */
+  foco?: string;
 };
 
 /** Lê os filtros da query string, descartando valores inválidos. */
@@ -37,6 +39,7 @@ export function parseExploreParams(params: RawParams): ExploreState {
     genero: slug(first(params.genero)),
     view: view === "lista" ? "lista" : "mapa",
     evento: slug(first(params.evento)),
+    foco: slug(first(params.foco)),
   };
 }
 
@@ -48,6 +51,7 @@ export function exploreHref(state: ExploreState): string {
   if (state.genero) q.set("genero", state.genero);
   if (state.view === "lista") q.set("view", "lista");
   if (state.evento) q.set("evento", state.evento);
+  if (state.foco) q.set("foco", state.foco);
   const s = q.toString();
   return s ? `/?${s}` : "/";
 }

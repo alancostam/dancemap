@@ -34,8 +34,13 @@ export const MARKER_IMAGES: Record<string, () => ReturnType<typeof square>> = {
 /** Registra os marcadores (e os recria se o estilo os pedir de novo). */
 export function registerMarkerImages(map: MapLibreMap) {
   const add = (id: string) => {
-    if (MARKER_IMAGES[id] && !map.hasImage(id)) map.addImage(id, MARKER_IMAGES[id](), { pixelRatio: PIXEL_RATIO });
+    try {
+      if (MARKER_IMAGES[id] && !map.hasImage(id)) map.addImage(id, MARKER_IMAGES[id](), { pixelRatio: PIXEL_RATIO });
+    } catch {
+      /* estilo ainda não pronto: será pedido de novo via styleimagemissing */
+    }
   };
-  Object.keys(MARKER_IMAGES).forEach(add);
   map.on("styleimagemissing", (e) => add(e.id));
+  map.on("style.load", () => Object.keys(MARKER_IMAGES).forEach(add));
+  Object.keys(MARKER_IMAGES).forEach(add);
 }

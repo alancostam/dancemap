@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { copy } from "@/lib/copy";
-import { PixelField, Rule, RuleVertical, SymbolFragment } from "./brand-graphics";
+import { Rule, RuleVertical } from "./brand-graphics";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 import { SiteNav } from "./site-nav";
@@ -37,11 +37,6 @@ export function SiteSidebar() {
           {copy.brand.tagline}
         </p>
         <SiteNav />
-      </div>
-      {/* Grafismo pontual: fragmento do símbolo + pixels se desfazendo (só em telas altas). */}
-      <div aria-hidden="true" className="flex min-h-0 flex-1 flex-col items-end justify-center gap-2 overflow-hidden py-6 [@media(max-height:640px)]:hidden">
-        <SymbolFragment part="right" className="h-auto w-24 text-sage" />
-        <PixelField cols={8} rows={6} density={0.4} fade="down" tones={["sage", "green"]} seed={21} className="h-auto w-16 self-end" />
       </div>
       <Link href="/" aria-label={`${copy.brand.name}, página inicial`} className="block pt-4 text-green">
         <Logo className="h-auto w-full" />

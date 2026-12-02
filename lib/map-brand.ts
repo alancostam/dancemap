@@ -1,53 +1,78 @@
-import type { Map as MapLibreMap } from "maplibre-gl";
+import type { StyleSpecification } from "maplibre-gl";
 import { BRAND } from "./brand";
+import { MAP_STYLE_URL } from "./map-style";
+
+type AnyLayer = StyleSpecification["layers"][number] & {
+  paint?: Record<string, unknown>;
+  layout?: Record<string, unknown>;
+};
 
 /**
- * Recolore o estilo base (Positron/OpenFreeMap) para a paleta da marca:
- * terra branca, água sálvia, áreas verdes em verde translúcido, vias e limites
- * em preto translúcido, textos em preto. Pontos de interesse ficam ocultos para
- * que marcadores e artes dos eventos fiquem em primeiro plano.
+ * Recolore o estilo base (Positron/OpenFreeMap) para a paleta da marca antes de
+ * o mapa ser criado (sem "piscar" nas cores originais): terra branca, água
+ * sálvia, áreas verdes em verde translúcido, vias e limites em preto
+ * translúcido, textos em preto; pontos de interesse ocultos.
  */
-export function applyBrandMapStyle(map: MapLibreMap) {
-  const layers = map.getStyle()?.layers ?? [];
-  const set = (id: string, prop: string, value: string | number) => {
-    try {
-      map.setPaintProperty(id, prop as Parameters<MapLibreMap["setPaintProperty"]>[1], value);
-    } catch {
-      /* propriedade inexistente nesta camada */
-    }
-  };
-  for (const layer of layers) {
+export function brandStyle(style: StyleSpecification): StyleSpecification {
+  const layers = (style.layers as AnyLayer[]).map((src) => {
+    const layer = { ...src, paint: { ...(src.paint ?? {}) }, layout: { ...(src.layout ?? {}) } } as AnyLayer;
     const id = layer.id;
-    if (id === "points" || id === "clusters" || id === "point-selected") continue;
     const is = (re: RegExp) => re.test(id);
+    const p = layer.paint!;
+    const l = layer.layout!;
     switch (layer.type) {
       case "background":
-        set(id, "background-color", BRAND.white);
+        p["background-color"] = BRAND.white;
         break;
       case "fill":
-        if (is(/water/)) set(id, "fill-color", BRAND.sage);
-        else if (is(/park|wood|forest|grass|landcover|green/)) set(id, "fill-color", "rgba(61,73,62,0.08)");
-        else set(id, "fill-color", BRAND.white);
-        set(id, "fill-outline-color", "rgba(0,0,0,0)");
+        p["fill-color"] = is(/water/)
+          ? BRAND.sage
+          : is(/park|wood|forest|grass|landcover|green/)
+            ? "rgba(61,73,62,0.08)"
+            : BRAND.white;
+        p["fill-outline-color"] = "rgba(0,0,0,0)";
         break;
       case "fill-extrusion":
-        map.setLayoutProperty(id, "visibility", "none");
+        l.visibility = "none";
         break;
       case "line":
-        if (is(/water|river/)) set(id, "line-color", BRAND.sage);
-        else if (is(/boundary|admin/)) {
-          set(id, "line-color", "rgba(0,0,0,0.45)");
-        } else set(id, "line-color", "rgba(0,0,0,0.12)");
+        // Vias leves: no zoom de cidade as linhas se sobrepõem e escurecem.
+        p["line-color"] = is(/water|river/)
+          ? BRAND.sage
+          : is(/boundary|admin/)
+            ? "rgba(0,0,0,0.35)"
+            : is(/casing/)
+              ? "rgba(0,0,0,0.04)"
+              : "rgba(0,0,0,0.08)";
         break;
       case "symbol":
         if (is(/poi|transit|airport|rail|housenum|shield/)) {
-          map.setLayoutProperty(id, "visibility", "none");
+          l.visibility = "none";
           break;
         }
-        set(id, "text-color", is(/water/) ? BRAND.green : "rgba(0,0,0,0.7)");
-        set(id, "text-halo-color", BRAND.white);
-        set(id, "icon-opacity", 0);
+        p["text-color"] = is(/water/) ? BRAND.green : "rgba(0,0,0,0.7)";
+        p["text-halo-color"] = BRAND.white;
+        p["icon-opacity"] = 0;
         break;
     }
-  }
+    return layer;
+  });
+  return { ...style, layers: layers as StyleSpecification["layers"] };
+}
+
+let cached: Promise<StyleSpecification> | null = null;
+
+/** Baixa o estilo base uma vez por sessão e devolve a versão da marca. */
+export function loadBrandStyle(): Promise<StyleSpecification> {
+  cached ??= fetch(MAP_STYLE_URL)
+    .then((r) => {
+      if (!r.ok) throw new Error(`estilo do mapa: HTTP ${r.status}`);
+      return r.json() as Promise<StyleSpecification>;
+    })
+    .then(brandStyle)
+    .catch((err) => {
+      cached = null; // permite nova tentativa
+      throw err;
+    });
+  return cached;
 }

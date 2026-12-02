@@ -8,7 +8,7 @@ export function ViewToggle({ state }: { state: ExploreState }) {
     const active = state.view === view;
     return (
       <Link
-        href={exploreHref({ ...state, view, evento: undefined })}
+        href={exploreHref({ ...state, view, evento: undefined, foco: undefined })}
         scroll={false}
         aria-current={active ? "page" : undefined}
         className={` px-3 py-1 text-sm transition-colors ${

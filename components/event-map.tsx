@@ -20,9 +20,11 @@ function MapPlaceholder() {
 export function EventMap({
   events,
   initialSlug,
+  focusCity,
 }: {
   events: DanceEvent[];
   initialSlug?: string;
+  focusCity?: string;
 }) {
   // Mantém o evento selecionado na URL (compartilhável) sem refazer a renderização no servidor.
   const onSelectSlug = useCallback((slug: string | undefined) => {
@@ -36,6 +38,7 @@ export function EventMap({
     <EventMapCanvas
       events={events}
       initialSlug={initialSlug}
+      focusCity={focusCity}
       onSelectSlug={onSelectSlug}
     />
   );

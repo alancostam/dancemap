@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, type PointerEvent } from "react";
 import { BRAZIL_GRID } from "@/lib/brazil-grid";
 import { BRAND } from "@/lib/brand";
 import { copy } from "@/lib/copy";
@@ -14,11 +12,11 @@ export type CityPoint = {
   count: number;
   lat: number;
   lng: number;
-  href: string;
 };
 
 const { cols, rows, cells, ufs, proj } = BRAZIL_GRID;
-const BLOCK = 2.4; // tamanho do bloco da cidade, em células
+const BLOCK = 2.4; // bloco da cidade, em células
+const HIT = 6; // área de toque invisível, em células (≈ 35 px no celular)
 
 function toGrid(lat: number, lng: number) {
   const k = Math.cos((proj.lat0 * Math.PI) / 180);
@@ -41,11 +39,19 @@ function layout(points: CityPoint[]) {
 /**
  * Visão geral do Explorar: o Brasil em pixel, no estilo do símbolo da marca.
  * Estados com eventos ficam em sálvia; cada cidade é um bloco verde com a
- * quantidade de eventos. Tocar numa cidade abre o mapa real daquela cidade.
+ * quantidade de eventos. Selecionar uma cidade abre o mapa real dela.
  */
-export function PixelBrazil({ points }: { points: CityPoint[] }) {
-  const router = useRouter();
+export function PixelBrazil({
+  points,
+  onSelect,
+}: {
+  points: CityPoint[];
+  onSelect: (citySlug: string) => void;
+}) {
   const [hover, setHover] = useState<string | null>(null);
+  // Destaque só com mouse: no toque ele ficaria "preso" no bloco.
+  const hoverIn = (slug: string) => (e: PointerEvent) => e.pointerType === "mouse" && setHover(slug);
+  const hoverOut = (e: PointerEvent) => e.pointerType === "mouse" && setHover(null);
   const activeUfs = new Set(points.map((p) => p.uf));
   const blocks = layout(points);
   const sorted = [...points].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "pt-BR"));
@@ -55,7 +61,7 @@ export function PixelBrazil({ points }: { points: CityPoint[] }) {
       <div className="flex min-h-0 flex-1 items-center justify-center">
         <svg
           viewBox={`-1 -1 ${cols + 4} ${rows + 2}`}
-          className="h-full max-h-full w-full max-w-[720px]"
+          className="h-full max-h-full w-full max-w-[720px] touch-manipulation"
           role="img"
           aria-label={copy.map.pixelLabel}
           shapeRendering="crispEdges"
@@ -81,17 +87,24 @@ export function PixelBrazil({ points }: { points: CityPoint[] }) {
             return (
               <g
                 key={b.slug}
-                role="link"
+                role="button"
                 tabIndex={0}
                 aria-label={`${b.name}, ${b.uf}: ${copy.explore.results(b.count)}`}
                 className="cursor-pointer outline-none"
-                onClick={() => router.push(b.href, { scroll: false })}
-                onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && router.push(b.href, { scroll: false })}
-                onMouseEnter={() => setHover(b.slug)}
-                onMouseLeave={() => setHover(null)}
+                onClick={() => onSelect(b.slug)}
+                onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onSelect(b.slug))}
+                onPointerEnter={hoverIn(b.slug)}
+                onPointerLeave={hoverOut}
                 onFocus={() => setHover(b.slug)}
                 onBlur={() => setHover(null)}
               >
+                <rect
+                  x={b.x + BLOCK / 2 - HIT / 2}
+                  y={b.y + BLOCK / 2 - HIT / 2}
+                  width={HIT}
+                  height={HIT}
+                  fill="transparent"
+                />
                 <rect x={b.x} y={b.y} width={BLOCK} height={BLOCK} fill={on ? BRAND.black : BRAND.green} stroke={BRAND.white} strokeWidth={0.2} />
                 <text
                   x={b.x + BLOCK / 2}
@@ -101,7 +114,7 @@ export function PixelBrazil({ points }: { points: CityPoint[] }) {
                   fontSize={1.3}
                   fontWeight={700}
                   fill={on ? BRAND.white : BRAND.sage}
-                  style={{ fontFamily: "var(--font-nimbus-sans)" }}
+                  style={{ fontFamily: "var(--font-nimbus-sans)", pointerEvents: "none" }}
                 >
                   {b.count}
                 </text>
@@ -116,12 +129,12 @@ export function PixelBrazil({ points }: { points: CityPoint[] }) {
         <ul className="border-t border-dotted border-black">
           {sorted.map((p) => (
             <li key={p.slug} className="border-b border-dotted border-black">
-              <Link
-                href={p.href}
-                scroll={false}
-                onMouseEnter={() => setHover(p.slug)}
-                onMouseLeave={() => setHover(null)}
-                className={`flex items-baseline justify-between gap-3 py-2 text-lg leading-tight ${hover === p.slug ? "underline" : ""}`}
+              <button
+                type="button"
+                onClick={() => onSelect(p.slug)}
+                onPointerEnter={hoverIn(p.slug)}
+                onPointerLeave={hoverOut}
+                className={`flex w-full items-baseline justify-between gap-3 py-3 text-left text-lg leading-tight ${hover === p.slug ? "underline" : ""}`}
               >
                 <span className="font-bold uppercase">
                   {p.name}, {p.uf}
@@ -129,7 +142,7 @@ export function PixelBrazil({ points }: { points: CityPoint[] }) {
                 <span className="shrink-0 text-[11px] uppercase tracking-wider text-black/60">
                   {copy.explore.results(p.count)}
                 </span>
-              </Link>
+              </button>
             </li>
           ))}
         </ul>

@@ -28,7 +28,7 @@ export function EventPreview({
   return (
     <section
       aria-label={e.title}
-      className="pointer-events-auto max-h-full overflow-y-auto border border-black bg-white"
+      className="bg-white"
     >
       <div className="flex items-center justify-between border-b border-dotted border-black px-3 py-2">
         {many ? (
@@ -79,6 +79,7 @@ export function EventPreview({
             {e.title}
           </h2>
           <p className="text-sm text-muted">{formatWhenLong(e)}</p>
+          {e.venue.name && <p className="text-sm md:hidden">{e.venue.name}</p>}
           {genresLine(e) && (
             <p className="text-[11px] uppercase tracking-wider text-muted">
               {genresLine(e)}
@@ -87,14 +88,14 @@ export function EventPreview({
         </div>
       </div>
 
-      <div className="border-t border-dotted border-black px-3 py-3">
+      <div className="hidden border-t border-dotted border-black px-3 py-3 md:block">
         <p className="text-sm leading-relaxed">{e.description}</p>
         {e.description_ai && (
           <p className="pt-1.5 text-xs text-muted">{copy.event.aiSummary}</p>
         )}
       </div>
 
-      <dl className="grid gap-2 border-t border-dotted border-black px-3 py-3 text-sm">
+      <dl className="hidden gap-2 border-t border-dotted border-black px-3 py-3 text-sm md:grid">
         <div>
           <dt className="sr-only">{copy.event.venue}</dt>
           <dd>
@@ -155,7 +156,7 @@ export function EventPreview({
           <p className="pt-1 text-sm">{copy.event.ticketPlatform(e.ticket_platform)}</p>
         )}
         {e.source && (
-          <p className="pt-1 text-xs text-muted">
+          <p className="hidden pt-1 text-xs text-muted md:block">
             {copy.event.source}: {e.source}
           </p>
         )}
