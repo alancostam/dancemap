@@ -276,5 +276,6 @@ export const copy = {
     citiesWithEvents: "Cidades com eventos",
     statesWithEvents: "Estados com eventos",
     backToBrazil: "Brasil",
+    hint: "Escolha um estado ou cidade para abrir o mapa.",
   },
 } as const;

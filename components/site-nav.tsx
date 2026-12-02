@@ -12,7 +12,7 @@ function Item({ href, label, size }: { href: string; label: string; size: "lg" |
   return (
     <Suspense
       fallback={
-        <Link href={href} className={size === "lg" ? "text-xl leading-tight" : "text-base"}>
+        <Link href={href} className={size === "lg" ? "text-2xl font-bold uppercase leading-tight tracking-tight" : "text-base"}>
           {label}
         </Link>
       }

@@ -93,7 +93,11 @@ export default function EventMapCanvas({
   // Registra os marcadores no instante em que o mapa nasce, antes das camadas
   // (evita marcadores "sumidos" no primeiro carregamento).
   const setMapRef = (ref: MapRef | null) => {
-    if (ref && !mapRef.current) registerMarkerImages(ref.getMap());
+    if (ref && !mapRef.current) {
+      registerMarkerImages(ref.getMap());
+      // Pinça só aproxima/afasta: sem girar o mapa sem querer com dois dedos.
+      ref.getMap().touchZoomRotate.disableRotation();
+    }
     mapRef.current = ref;
   };
   const [cursor, setCursor] = useState<string>("");

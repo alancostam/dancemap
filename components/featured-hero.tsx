@@ -49,7 +49,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
         </h2>
 
         {/* Celular e tablet: carrossel */}
-        <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 lg:hidden">
+        <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 md:-mx-6 md:scroll-px-6 md:px-6 lg:hidden">
           {events.map((e, i) => (
             <li key={e.id} className="relative w-[82%] shrink-0 snap-start sm:w-[45%]">
               <Link href={eventPath(e.slug)} tabIndex={-1} aria-hidden="true">

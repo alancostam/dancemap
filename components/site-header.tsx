@@ -1,24 +1,19 @@
 import Link from "next/link";
-import { Suspense } from "react";
 import { copy } from "@/lib/copy";
 import { Rule, RuleVertical } from "./brand-graphics";
 import { Logo } from "./logo";
-import { MobileMenu } from "./mobile-menu";
+import { MobileNav } from "./mobile-nav";
 import { SiteNav } from "./site-nav";
 
 /** Barra superior do celular (no desktop, a navegação fica na barra lateral). */
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 bg-white lg:hidden">
-      <div className="mx-4 flex h-[55px] items-center justify-between">
+      <div className="mx-4 flex h-16 items-center justify-between gap-4">
         <Link href="/" aria-label={`${copy.brand.name}, página inicial`} className="text-green">
-          <Logo className="h-7 w-auto" />
+          <Logo className="h-10 w-auto" />
         </Link>
-        <Suspense fallback={null}>
-          <MobileMenu>
-            <SiteNav />
-          </MobileMenu>
-        </Suspense>
+        <MobileNav />
       </div>
       <div className="px-4">
         <Rule />

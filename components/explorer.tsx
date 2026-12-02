@@ -12,7 +12,7 @@ import { ExploreFilters } from "./explore-filters";
 // Mapa ocupa o resto da tela: no celular, abaixo da barra superior e dos filtros;
 // no desktop (barra lateral), abaixo só da faixa de filtros.
 const MAP_HEIGHT =
-  "h-[calc(100dvh-12.5rem)] min-h-[420px] md:h-[calc(100dvh-7.5rem)] lg:h-[calc(100dvh-4rem)]";
+  "h-[calc(100dvh-12rem)] min-h-[420px] md:h-[calc(100dvh-8rem)] lg:h-[calc(100dvh-4rem)]";
 
 export async function Explorer({
   searchParams,

@@ -172,6 +172,11 @@ export function PixelBrazil({
           role="img"
           aria-label={copy.map.pixelLabel}
           shapeRendering="crispEdges"
+          // Tocar em qualquer ponto de um estado com eventos abre o mapa dele.
+          onClick={(e) => {
+            const uf = (e.target as Element).getAttribute("data-uf");
+            if (uf) onSelectState(uf);
+          }}
         >
           {cells.map((line, y) =>
             [...line].map((ch, x) => {
@@ -185,6 +190,8 @@ export function PixelBrazil({
                   width={0.8}
                   height={0.8}
                   fill={activeUfs.has(uf) ? BRAND.sage : INACTIVE[UF_TONE[uf] % INACTIVE.length]}
+                  data-uf={activeUfs.has(uf) ? uf : undefined}
+                  className={activeUfs.has(uf) ? "cursor-pointer" : undefined}
                 />
               );
             }),
@@ -200,7 +207,10 @@ export function PixelBrazil({
                 tabIndex={0}
                 aria-label={`${b.name}, ${b.uf}: ${copy.explore.results(b.count)}`}
                 className="cursor-pointer outline-none"
-                onClick={() => onSelect(b.slug)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelect(b.slug);
+                }}
                 onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onSelect(b.slug))}
                 onPointerEnter={hoverIn(b.slug)}
                 onPointerLeave={hoverOut}
@@ -243,6 +253,7 @@ export function PixelBrazil({
             {copy.nearby.title(UF_NAMES[userUf] ?? userUf)} →
           </button>
         )}
+        {points.length > 0 && <p className="mb-4 text-sm text-black/60">{copy.map.hint}</p>}
         <p className="mb-2 text-[11px] uppercase tracking-wider text-black/60">{copy.map.statesWithEvents}</p>
         <ul className="border-t border-dotted border-black">
           {states.map((st) => (

@@ -23,7 +23,7 @@ export function NavLink({
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       className={`flex items-center justify-between gap-2 hover:underline ${
-        size === "lg" ? "text-xl leading-tight" : "text-base leading-snug"
+        size === "lg" ? "text-2xl font-bold uppercase leading-tight tracking-tight" : "text-base leading-snug"
       }`}
     >
       <span>{children}</span>

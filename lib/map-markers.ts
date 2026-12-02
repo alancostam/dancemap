@@ -25,10 +25,10 @@ function square(size: number, fill: string, stroke: string, border: number) {
 }
 
 export const MARKER_IMAGES: Record<string, () => ReturnType<typeof square>> = {
-  "dm-point": () => square(16, BRAND.green, BRAND.white, 2),
-  "dm-point-offer": () => square(18, BRAND.green, BRAND.sage, 4),
-  "dm-cluster": () => square(30, BRAND.green, BRAND.white, 2),
-  "dm-selected": () => square(28, "transparent", BRAND.black, 2),
+  "dm-point": () => square(20, BRAND.green, BRAND.white, 2),
+  "dm-point-offer": () => square(22, BRAND.green, BRAND.sage, 4),
+  "dm-cluster": () => square(34, BRAND.green, BRAND.white, 2),
+  "dm-selected": () => square(32, "transparent", BRAND.black, 2),
 };
 
 /** Registra os marcadores (e os recria se o estilo os pedir de novo). */
