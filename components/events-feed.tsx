@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { copy } from "@/lib/copy";
+import { FEATURES } from "@/lib/features";
 import { getCities, getEvents, getGenres } from "@/lib/data";
 import { agendaListHref, hasExploreFilters, parseExploreParams } from "@/lib/filters";
 import { PixelField, Rule } from "./brand-graphics";
-import { EventDayList } from "./event-day-list";
+import { EventList } from "./event-list";
 import { ExploreFilters } from "./explore-filters";
 
-/** Agenda: a mesma barra de filtros do mapa (data, cidade, gênero) + lista por dia. */
+/** Agenda: a mesma barra de filtros do mapa (data, cidade, gênero) + grade de eventos em ordem de data. */
 export async function EventsFeed({
   searchParams,
 }: {
@@ -23,7 +24,7 @@ export async function EventsFeed({
     <div className="flex flex-col gap-8">
       <div>
         <div className="flex flex-col gap-2 pb-3 md:flex-row md:items-center md:justify-between md:gap-4">
-          <ExploreFilters base="/" state={state} cities={cities} genres={genres} />
+          <ExploreFilters base="/" state={state} cities={cities} genres={FEATURES.GENRES ? genres : []} />
           <p className="shrink-0 whitespace-nowrap text-[11px] uppercase tracking-wider text-black/60" aria-live="polite">
             {copy.explore.results(events.length)}
           </p>
@@ -44,7 +45,8 @@ export async function EventsFeed({
           </p>
         </div>
       ) : (
-        <EventDayList events={events} now={now} />
+        // Mesmo formato do antigo modo lista: grade de cards, sem títulos por dia.
+        <EventList events={events} />
       )}
     </div>
   );

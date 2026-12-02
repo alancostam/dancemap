@@ -5,7 +5,7 @@ import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { EventDayList } from "@/components/event-day-list";
-import { RegionTile } from "@/components/region-glyph";
+import { RegionGlyph } from "@/components/region-glyph";
 import { Meta, SectionHeading } from "@/components/section-heading";
 import { copy } from "@/lib/copy";
 import { getOrganizerBySlug, getOrganizerEvents, getOrganizers, MIN_INDEXABLE_EVENTS } from "@/lib/data";
@@ -78,9 +78,12 @@ async function OrganizerBody({
 
   return (
     <>
-      <header className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_12rem] lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-8">
+      <header className="flex flex-col gap-3">
         <div className="flex flex-col gap-3">
-          <Meta>{copy.organizer.kicker}</Meta>
+          <div className="flex items-center gap-2">
+            <RegionGlyph uf={uf} className="h-5 w-5 text-green" />
+            <Meta>{copy.organizer.kicker}</Meta>
+          </div>
           <h1 className="text-[clamp(2rem,9vw,4.5rem)] font-bold uppercase leading-[0.9] tracking-tight">
             {name}
           </h1>
@@ -97,7 +100,6 @@ async function OrganizerBody({
             </ul>
           )}
         </div>
-        <RegionTile uf={uf} label={name.toUpperCase()} tone="black" className="w-40 sm:w-full" />
       </header>
       <Rule />
 

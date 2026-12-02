@@ -1,4 +1,5 @@
 import { dayKey, formatFullDate, formatLongDate, formatTime, formatWeekday } from "./dates";
+import { FEATURES } from "./features";
 import type { DanceEvent } from "./types";
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -57,5 +58,6 @@ export function placeLine(e: DanceEvent): string {
 
 /** "House / Techno", ou null. */
 export function genresLine(e: DanceEvent): string | null {
+  if (!FEATURES.GENRES) return null;
   return e.genres.length ? e.genres.map((g) => g.name).join(" / ") : null;
 }

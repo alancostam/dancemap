@@ -33,8 +33,8 @@ function Actions({ e }: { e: DanceEvent }) {
 }
 
 /**
- * Topo da página inicial: 3 eventos em destaque sobre o verde da marca.
- * Desktop: o primeiro grande (flyer + informações ao lado) e dois menores.
+ * Topo da página inicial: 4 eventos em destaque sobre o verde da marca.
+ * Desktop: o primeiro grande (flyer + informações ao lado) e três menores na coluna da direita.
  * Celular: carrossel com deslize lateral, um destaque por vez.
  */
 export function FeaturedHero({ events }: { events: DanceEvent[] }) {
@@ -52,7 +52,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
           {events.map((e, i) => (
             <li key={e.id} className="relative w-[82%] shrink-0 snap-start sm:w-[45%]">
               <Link href={eventPath(e.slug)} tabIndex={-1} aria-hidden="true">
-                <EventArt event={e} size="card" />
+                <EventArt event={e} size="card" bare />
               </Link>
               <div className="flex flex-col gap-1.5 pt-3">
                 <Meta e={e} />
@@ -71,7 +71,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
         <div className="hidden gap-6 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <article className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6">
             <Link href={eventPath(main.slug)} tabIndex={-1} aria-hidden="true">
-              <EventArt event={main} size="card" priority />
+              <EventArt event={main} size="card" priority bare />
             </Link>
             <div className="flex flex-col justify-end gap-3">
               <Meta e={main} />
@@ -84,15 +84,15 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
               <Actions e={main} />
             </div>
           </article>
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col justify-between gap-4">
             {others.map((e) => (
-              <article key={e.id} className="grid grid-cols-[9rem_minmax(0,1fr)] gap-4 border-t border-dotted border-white/50 pt-6 first:border-t-0 first:pt-0">
+              <article key={e.id} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-t border-dotted border-white/50 pt-4 first:border-t-0 first:pt-0 xl:grid-cols-[7.5rem_minmax(0,1fr)]">
                 <Link href={eventPath(e.slug)} tabIndex={-1} aria-hidden="true">
-                  <EventArt event={e} size="card" />
+                  <EventArt event={e} size="card" bare />
                 </Link>
-                <div className="flex flex-col justify-end gap-2">
+                <div className="flex flex-col justify-center gap-1.5">
                   <Meta e={e} />
-                  <h3 className="text-2xl font-bold uppercase leading-[0.95] tracking-tight">
+                  <h3 className="text-xl font-bold uppercase leading-[0.95] tracking-tight xl:text-2xl">
                     <Link href={eventPath(e.slug)} className="hover:underline">{e.title}</Link>
                   </h3>
                   <p className="text-base text-white/80">{placeLine(e)}</p>

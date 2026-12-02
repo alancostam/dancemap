@@ -10,10 +10,7 @@ import { EventArt } from "./event-art";
 import { OfferTag } from "./offer-tag";
 import { RegionGlyph } from "./region-glyph";
 
-/**
- * Lista de eventos: flyer (4:5, inteiro) à esquerda e informações resumidas à
- * direita. Uma coluna no celular, duas no desktop largo.
- */
+/** Grade editorial de eventos: arte em destaque, metadados em caixa alta e título grande. */
 export function EventList({
   events,
   mapHref = (e) => exploreHref({ evento: e.slug }),
@@ -27,36 +24,36 @@ export function EventList({
 }) {
   const Title = headingLevel;
   return (
-    <ul className="grid grid-cols-1 gap-x-8 gap-y-6 xl:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
       {events.map((e) => (
-        <li key={e.id} className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-4 sm:grid-cols-[11rem_minmax(0,1fr)] md:gap-5">
-          <Link href={eventPath(e.slug)} tabIndex={-1} aria-hidden="true" className="self-start">
+        <li key={e.id} className="flex flex-col gap-2">
+          <Link href={eventPath(e.slug)} className="group flex flex-col gap-2" tabIndex={-1} aria-hidden="true">
             <EventArt event={e} size="card" />
           </Link>
-          <div className="flex min-w-0 flex-col gap-2">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-wider text-black/60">
-              <span>{formatWhenShort(e)}</span>
-              {genresLine(e) && <span>{genresLine(e)}</span>}
-              {e.is_demo && <DemoBadge />}
-            </div>
-            <Title className="text-xl font-bold uppercase leading-[0.95] tracking-tight sm:text-2xl">
-              <Link href={eventPath(e.slug)} className="hover:underline">
-                {e.title}
-              </Link>
-            </Title>
-            <p className="flex items-start gap-2 text-sm sm:text-base">
-              <RegionGlyph uf={e.city.uf} className="mt-0.5 h-4 w-4 shrink-0 text-green" />
-              <span>{placeLine(e)}</span>
-            </p>
-            <div className="mt-auto flex flex-col gap-1 border-t border-dotted border-black pt-2 text-sm">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-wider text-black/60">
+            <span>{formatWhenShort(e)}</span>
+            {genresLine(e) && <span>{genresLine(e)}</span>}
+            {e.is_demo && <DemoBadge />}
+          </div>
+          <Title className="text-2xl font-bold uppercase leading-[0.95] tracking-tight">
+            <Link href={eventPath(e.slug)} className="hover:underline">
+              {e.title}
+            </Link>
+          </Title>
+          <p className="flex items-center gap-2 text-base">
+            <RegionGlyph uf={e.city.uf} className="h-4 w-4 shrink-0 text-green" />
+            <span>{placeLine(e)}</span>
+          </p>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-dotted border-black pt-2 text-sm">
+            <div className="flex flex-col gap-1">
               {formatEventPrice(e) && <span>{formatEventPrice(e)}</span>}
               {e.offers.map((o) => (
                 <OfferTag key={o.id} offer={o} />
               ))}
-              <Link href={mapHref(e)} className="self-start underline underline-offset-4 hover:no-underline">
-                {copy.explore.showOnMap}
-              </Link>
             </div>
+            <Link href={mapHref(e)} scroll={false} className="underline underline-offset-4 hover:no-underline">
+              {copy.explore.showOnMap}
+            </Link>
           </div>
         </li>
       ))}

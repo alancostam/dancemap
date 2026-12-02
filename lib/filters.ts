@@ -1,3 +1,4 @@
+import { FEATURES } from "./features";
 import type { DatePreset, ExploreFilters, ExploreView } from "./types";
 
 export const DATE_PRESETS: DatePreset[] = [
@@ -32,7 +33,7 @@ export function parseExploreParams(params: RawParams): ExploreState {
       ? (data as DatePreset)
       : undefined,
     cidade: slug(first(params.cidade)),
-    genero: slug(first(params.genero)),
+    genero: FEATURES.GENRES ? slug(first(params.genero)) : undefined,
     view: view === "lista" ? "lista" : "mapa",
     evento: slug(first(params.evento)),
     foco: slug(first(params.foco)),

@@ -3,8 +3,8 @@ import { PixelLoader, Rule } from "@/components/brand-graphics";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { LandingEvents } from "@/components/landing-page";
-import { RegionTile } from "@/components/region-glyph";
 import { copy } from "@/lib/copy";
+import { FEATURES } from "@/lib/features";
 import { getGenreBySlug, getGenres } from "@/lib/data";
 import { isIndexable, noindex } from "@/lib/indexing";
 import { genrePath } from "@/lib/site";
@@ -15,7 +15,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(props: PageProps<"/genero/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
-  const genre = await getGenreBySlug(slug);
+  const genre = FEATURES.GENRES ? await getGenreBySlug(slug) : null;
   if (!genre) return { title: copy.notFound.title, robots: noindex };
   const title = copy.landing.genreTitle(genre.name);
   const description = copy.landing.genreDescription(genre.name);
@@ -30,7 +30,7 @@ export async function generateMetadata(props: PageProps<"/genero/[slug]">): Prom
 
 export default async function GenrePage(props: PageProps<"/genero/[slug]">) {
   const { slug } = await props.params;
-  const genre = await getGenreBySlug(slug);
+  const genre = FEATURES.GENRES ? await getGenreBySlug(slug) : null;
   if (!genre) notFound();
   const others = (await getGenres()).filter((g) => g.slug !== genre.slug);
 
@@ -43,7 +43,6 @@ export default async function GenrePage(props: PageProps<"/genero/[slug]">) {
           </h1>
           <p className="max-w-prose text-xl leading-snug">{copy.landing.genreDescription(genre.name)}</p>
         </div>
-        <RegionTile uf="BR" label={`${genre.name.toUpperCase()} · BRASIL`} tone="sage" className="w-40 sm:w-full" />
       </header>
       <Rule />
       <Suspense fallback={<PixelLoader label={copy.explore.loading} className="py-16" />}>

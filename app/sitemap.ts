@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { connection } from "next/server";
+import { FEATURES } from "@/lib/features";
 import { getCities, getEvents, getGenres, getIndexableEvents, getOrganizers, MIN_INDEXABLE_EVENTS } from "@/lib/data";
 import { absoluteUrl, cityPath, eventPath, genrePath, organizerPath } from "@/lib/site";
 
@@ -12,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const cities = (await getCities()).filter(
     (c) => count((e) => e.city.slug === c.slug) >= MIN_INDEXABLE_EVENTS,
   );
-  const genres = (await getGenres()).filter(
+  const genres = (FEATURES.GENRES ? await getGenres() : []).filter(
     (g) => count((e) => e.genres.some((x) => x.slug === g.slug)) >= MIN_INDEXABLE_EVENTS,
   );
 

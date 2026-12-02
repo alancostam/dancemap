@@ -69,7 +69,7 @@ export function ExploreFilters({
         ))}
       </div>
 
-      <div className="grid grid-cols-2 gap-1.5 md:flex md:shrink-0">
+      <div className={`grid gap-1.5 md:flex md:shrink-0 ${genres.length > 0 ? "grid-cols-2" : "grid-cols-1"}`}>
         <label className="relative">
           <span className="sr-only">{copy.filters.city}</span>
           <select
@@ -86,22 +86,24 @@ export function ExploreFilters({
           </select>
           <Caret />
         </label>
+        {genres.length > 0 && (
         <label className="relative">
-          <span className="sr-only">{copy.filters.genre}</span>
-          <select
-            className={select}
-            value={state.genero ?? ""}
-            onChange={(e) => go({ genero: e.target.value || undefined })}
-          >
-            <option value="">{copy.filters.anyGenre}</option>
-            {genres.map((g) => (
-              <option key={g.slug} value={g.slug}>
-                {g.name}
-              </option>
-            ))}
-          </select>
-          <Caret />
-        </label>
+            <span className="sr-only">{copy.filters.genre}</span>
+            <select
+              className={select}
+              value={state.genero ?? ""}
+              onChange={(e) => go({ genero: e.target.value || undefined })}
+            >
+              <option value="">{copy.filters.anyGenre}</option>
+              {genres.map((g) => (
+                <option key={g.slug} value={g.slug}>
+                  {g.name}
+                </option>
+              ))}
+            </select>
+            <Caret />
+          </label>
+        )}
       </div>
     </div>
   );

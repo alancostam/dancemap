@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { copy } from "@/lib/copy";
+import { FEATURES } from "@/lib/features";
 import { getCities, getEvents, getGenres } from "@/lib/data";
 import { exploreHref, parseExploreParams } from "@/lib/filters";
 import { PixelField, PixelLoader, Rule } from "./brand-graphics";
@@ -31,7 +32,7 @@ export async function Explorer({
     <>
       <div className="mx-4 md:mx-6">
         <div className="flex flex-col gap-2 py-3 md:flex-row md:items-center md:justify-between md:gap-4">
-          <ExploreFilters state={state} cities={cities} genres={genres} />
+          <ExploreFilters state={state} cities={cities} genres={FEATURES.GENRES ? genres : []} />
           <div className="flex shrink-0 items-center justify-between gap-3 md:justify-end">
             <p className="whitespace-nowrap text-[11px] uppercase tracking-wider text-black/60" aria-live="polite">
               {copy.explore.results(events.length)}

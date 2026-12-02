@@ -212,10 +212,10 @@ export async function getOrganizerEvents(
 }
 
 /**
- * Três destaques da página inicial: os marcados com `featured` (na ordem),
+ * Quatro destaques da página inicial: os marcados com `featured` (na ordem),
  * completados pelos próximos eventos para o topo nunca ficar vazio.
  */
-export async function getFeaturedEvents(now: Date = new Date(), count = 3): Promise<DanceEvent[]> {
+export async function getFeaturedEvents(now: Date = new Date(), count = 4): Promise<DanceEvent[]> {
   const upcoming = await getEvents({}, now);
   const chosen = upcoming
     .filter((e) => e.featured)

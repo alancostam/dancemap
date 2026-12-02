@@ -3,7 +3,7 @@ import { PixelLoader, Rule } from "@/components/brand-graphics";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { LandingEvents } from "@/components/landing-page";
-import { RegionTile } from "@/components/region-glyph";
+import { RegionGlyph } from "@/components/region-glyph";
 import { copy } from "@/lib/copy";
 import { getCities, getCityBySlug } from "@/lib/data";
 import { isIndexable, noindex } from "@/lib/indexing";
@@ -36,14 +36,14 @@ export default async function CityPage(props: PageProps<"/cidade/[slug]">) {
 
   return (
     <main className="flex w-full flex-col gap-6 px-4 pb-16 pt-4 md:px-6">
-      <header className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_12rem] lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-8">
+      <header className="flex flex-col gap-3">
         <div className="flex flex-col gap-3">
+          <RegionGlyph uf={city.uf} className="h-7 w-7 text-green" />
           <h1 className="text-[clamp(2rem,9vw,4.5rem)] font-bold uppercase leading-[0.9] tracking-tight">
             {copy.landing.cityHeading(city.name)}
           </h1>
           <p className="max-w-prose text-xl leading-snug">{copy.landing.cityDescription(city.name, city.uf)}</p>
         </div>
-        <RegionTile uf={city.uf} label={`${city.name.toUpperCase()} · ${city.uf}`} className="w-40 sm:w-full" />
       </header>
       <Rule />
       <Suspense fallback={<PixelLoader label={copy.explore.loading} className="py-16" />}>

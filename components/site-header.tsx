@@ -35,8 +35,11 @@ export function SiteSidebar() {
       <Link href="/" aria-label={`${copy.brand.name}, página inicial`} className="block text-green">
         <Logo className="h-auto w-full" />
       </Link>
-      <p className="border-b border-dotted border-black pb-3 text-base leading-snug">{copy.brand.tagline}</p>
-      <SiteNav />
+      <div className="border-t border-dotted border-black pt-3">
+        <SiteNav />
+      </div>
+      {/* Slogan no pé da barra lateral. */}
+      <p className="mt-auto text-base leading-snug">{copy.brand.tagline}</p>
     </aside>
   );
 }

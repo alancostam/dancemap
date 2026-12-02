@@ -69,7 +69,7 @@ export type DanceEvent = {
   offers: Offer[];
   /** De onde a informação foi verificada. */
   source?: string;
-  /** Destaque da página inicial: 1, 2 ou 3 (ordem no topo). */
+  /** Destaque da página inicial: 1 (o grande) a 4 (ordem no topo). */
   featured?: number;
   status: "published" | "pending" | "cancelled";
   is_demo: boolean;

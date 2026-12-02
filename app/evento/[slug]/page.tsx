@@ -11,9 +11,10 @@ import { MiniMap } from "@/components/mini-map";
 import { OfferTag } from "@/components/offer-tag";
 import { RelatedEvents } from "@/components/related-events";
 import { Meta } from "@/components/section-heading";
-import { RegionTile } from "@/components/region-glyph";
+import { RegionGlyph } from "@/components/region-glyph";
 import { WhatsAppShare } from "@/components/whatsapp-share";
 import { copy } from "@/lib/copy";
+import { FEATURES } from "@/lib/features";
 import { getEventBySlug, getEventSlugs } from "@/lib/data";
 import { formatShortDate } from "@/lib/dates";
 import { formatWhenLong, placeLine } from "@/lib/event-format";
@@ -78,7 +79,7 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
         <header className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-8">
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              {e.genres.length > 0 && (
+              {FEATURES.GENRES && e.genres.length > 0 && (
                 <Meta>
                   {e.genres.map((g, i) => (
                     <span key={g.slug}>
@@ -99,19 +100,18 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
               {e.title}
             </h1>
           </div>
-          <div className="flex flex-col gap-4 text-xl leading-snug lg:pt-8">
-            <div>
+          <div className="text-xl leading-snug lg:pt-8">
             <p>{formatWhenLong(e)}</p>
-            <p>
-              {e.venue.name && `${e.venue.name}, `}
-              <Link href={cityPath(e.city.slug)} className="underline-offset-4 hover:underline">
-                {e.city.name}, {e.city.uf}
-              </Link>
+            <p className="flex items-start gap-2">
+              {/* Ícone do estado: pequeno, verde, sem texto. */}
+              <RegionGlyph uf={e.city.uf} className="mt-1 h-5 w-5 shrink-0 text-green" />
+              <span>
+                {e.venue.name && `${e.venue.name}, `}
+                <Link href={cityPath(e.city.slug)} className="underline-offset-4 hover:underline">
+                  {e.city.name}, {e.city.uf}
+                </Link>
+              </span>
             </p>
-            </div>
-            <Link href={cityPath(e.city.slug)} className="block w-32 hover:opacity-90 lg:w-40" aria-label={`${copy.event.moreIn} ${e.city.name}`}>
-              <RegionTile uf={e.city.uf} label={`${e.city.name.toUpperCase()} · ${e.city.uf}`} />
-            </Link>
           </div>
         </header>
       <Rule />

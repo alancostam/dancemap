@@ -36,10 +36,14 @@ Quando o usuário enviar print, post ou arte de um evento, cadastrar o evento co
 
 Enquanto o Supabase não estiver configurado, a camada de dados lê `data/demo-events.json`. Todo acesso a dados passa por `lib/data.ts`, para que a troca para o Supabase mude só esse arquivo.
 
+## Recursos em pausa
+
+- **Estilos musicais (gêneros):** desligados em `lib/features.ts` (`FEATURES.GENRES = false`) até definirmos como classificar os eventos. Não aparecem filtro, linha de gêneros, nem páginas `/genero` (404, fora do sitemap). Os dados seguem no JSON.
+
 ## Estrutura de rotas
 
 - Menu principal: só **Agenda** e **Mapa**.
-- `/` Agenda (página inicial): topo com 3 eventos em destaque sobre o verde (campo `featured` 1–3 em cada evento; se faltar, completa com os próximos; o topo some quando há filtro) e, abaixo, a lista de eventos por dia com a barra de filtros de data, cidade e gênero na URL. Cards em lista: flyer 4:5 inteiro à esquerda, informações resumidas à direita. `/agenda` redireciona para `/` (mantendo a query).
+- `/` Agenda (página inicial): topo com 4 eventos em destaque sobre o verde, um grande e 3 na coluna da direita (campo `featured` 1–4 em cada evento; se faltar, completa com os próximos; o topo some quando há filtro) e, abaixo, a grade de eventos em ordem de data (formato do antigo modo lista: flyer 4:5 inteiro em cima, informações embaixo, sem títulos por dia) com a barra de filtros de data, cidade e gênero na URL. `/agenda` redireciona para `/` (mantendo a query).
 - `/mapa` Mapa: o produto é só Brasil, então o mapa não é global. Visão geral: o Brasil em pixel (`components/pixel-brazil.tsx`, grade em `lib/brazil-grid.ts`) com divisas e tons alternados entre estados, estados com eventos em sálvia, cidades como blocos com a contagem e a lista "Estados com eventos". Ao escolher uma cidade (bloco ou filtro), um estado (lista) ou um evento, abre o mapa real travado no Brasil (`?foco=<cidade>` ou `?foco=estado-<uf>`), com "← Brasil" para voltar. Sem alternância mapa/lista.
 - `/oportunidades` ofertas ativas (desconto, lote especial, código, tempo limitado, cortesia autorizada, campanha de parceiro).
 - `/evento/[slug]` página do evento: arte, data e horário, cidade, venue e endereço, mini mapa, descrição, line-up, gêneros, organizador, redes oficiais, link oficial de ingresso, ofertas com validade, eventos relacionados e próximos.
@@ -69,7 +73,7 @@ Evitar: neon em excesso, clichês de balada futurista, cara de template de marke
 - **Tipografia:** Nimbus Sans (`app/fonts/`) é a família única de todo o texto. Todo título (h1, h2, h3 e títulos de card) em caixa alta, negrito, entrelinha justa.
 - **Layout (referência: thepowerplant.org):** fundo branco, barra lateral fixa no desktop com navegação e a logo no pé, réguas pontilhadas separando seções, metadados em caixa alta pequena, títulos grandes, cards sem caixa (arte em destaque, metadados, título), botões em pílula preta para a ação principal e pílula cinza para ações secundárias.
 - **Grafismos do template:** módulo de pixel (`PixelField` em `components/brand-graphics.tsx`, quadrados em verde/sálvia) em rodapé, carregamentos, estados vazios e blocos de data. Réguas continuam pontilhadas e retas. Testados e descartados: linhas em degrau e fragmento ampliado do símbolo na barra lateral.
-- **Grafismos regionais:** contornos em pixel das UFs (`components/region-glyph.tsx`, dados em `lib/region-glyphs.ts`), no estilo do símbolo da logo, com o rótulo "DANCE MAP / LUGAR". Para o Brasil, usar o próprio símbolo da logo.
+- **Grafismos regionais:** contornos em pixel das UFs (`RegionGlyph` em `components/region-glyph.tsx`, dados em `lib/region-glyphs.ts`), no estilo do símbolo da logo, usados como **ícone pequeno, verde, fundo transparente e sem texto** (ao lado da cidade/local). O bloco grande com rótulo "DANCE MAP / LUGAR" foi descartado por ficar desproporcional.
 
 O mapa é parte central da identidade: estilo de mapa customizado, discreto, nas cores da marca, que deixe os marcadores e a arte dos eventos em primeiro plano.
 
