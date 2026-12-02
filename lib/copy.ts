@@ -128,21 +128,19 @@ export const copy = {
   about: {
     title: "Sobre",
     description:
-      "O que é o Dance Map, como os eventos são escolhidos e como funcionam os ingressos, descontos e cortesias.",
-    lead: "O Dance Map reúne a música eletrônica do Brasil em um só lugar: festas, clubes e festivais, na agenda e no mapa. Nosso destino é a pista.",
+      "O que é o Dance Map, quem está por trás do projeto e como funcionam os ingressos, descontos e cortesias.",
+    lead: "O Dance Map reúne os principais eventos de música eletrônica do Brasil em um só lugar: festas, clubs e festivais para serem encontrados no modo agenda e no mapa. Nosso destino é a pista.",
     sections: [
       {
-        title: "Como os eventos entram no Dance Map",
+        title: "Um projeto BnL",
         body: [
-          "Cada evento é cadastrado a partir da divulgação oficial de quem produz, como posts, sites e páginas de venda, e conferido em fontes públicas antes de ir ao ar.",
-          "Datas, locais e links de ingresso vêm dos canais oficiais. Quando uma informação não está confirmada, ela não aparece.",
+          "A plataforma tem assinatura de desenvolvimento da BnL, agência brasileira com atuação focada na cena eletrônica e mais de 10 anos de mercado, com um casting de mais de 900 clientes atendidos e sociedade com marcas como Alataj, GRVE e Techno Perfect.",
         ],
       },
       {
         title: "Ingressos, descontos e cortesias",
         body: [
-          "A compra acontece sempre no site oficial de venda de cada evento. O Dance Map não vende ingressos e não processa pagamentos.",
-          "Descontos e cortesias vêm de acordos com produtores e parceiros e aparecem sempre com as condições e a validade.",
+          "O Dance Map possui parceria com alguns dos principais produtores de eventos do país, o que nos garante acesso a condições exclusivas de cortesias e descontos, mesmo para os eventos mais disputados. Fique de olho!",
         ],
       },
       {
