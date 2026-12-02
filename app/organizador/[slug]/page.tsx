@@ -9,7 +9,7 @@ import { RegionGlyph } from "@/components/region-glyph";
 import { Meta, SectionHeading } from "@/components/section-heading";
 import { copy } from "@/lib/copy";
 import { getOrganizerBySlug, getOrganizerEvents, getOrganizers, MIN_INDEXABLE_EVENTS } from "@/lib/data";
-import { formatWhenShort, placeLine } from "@/lib/event-format";
+import { cityLine, formatWhenShort } from "@/lib/event-format";
 import { noindex } from "@/lib/indexing";
 import { eventPath, organizerPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
@@ -123,7 +123,8 @@ async function OrganizerBody({
                   <Link href={eventPath(e.slug)} className="text-xl font-bold uppercase leading-tight hover:underline">
                     {e.title}
                   </Link>
-                  <span className="block text-black/60">{placeLine(e)}</span>
+                  <span className="block font-bold uppercase tracking-tight">{cityLine(e)}</span>
+                  {e.venue.name && <span className="block text-black/60">{e.venue.name}</span>}
                 </span>
               </li>
             ))}

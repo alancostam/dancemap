@@ -12,7 +12,7 @@ import { OfferTag } from "@/components/offer-tag";
 import { RelatedEvents } from "@/components/related-events";
 import { SignupCta } from "@/components/signup-cta";
 import { Meta } from "@/components/section-heading";
-import { RegionGlyph } from "@/components/region-glyph";
+import { EventPlace } from "@/components/event-place";
 import { WhatsAppShare } from "@/components/whatsapp-share";
 import { copy } from "@/lib/copy";
 import { FEATURES } from "@/lib/features";
@@ -103,16 +103,9 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
           </div>
           <div className="text-xl leading-snug lg:pt-8">
             <p>{formatWhenLong(e)}</p>
-            <p className="flex items-start gap-2">
-              {/* Ícone do estado: pequeno, verde, sem texto. */}
-              <RegionGlyph uf={e.city.uf} className="mt-1 h-5 w-5 shrink-0 text-green" />
-              <span>
-                {e.venue.name && `${e.venue.name}, `}
-                <Link href={cityPath(e.city.slug)} className="underline-offset-4 hover:underline">
-                  {e.city.name}, {e.city.uf}
-                </Link>
-              </span>
-            </p>
+            <Link href={cityPath(e.city.slug)} className="mt-2 block hover:underline">
+              <EventPlace event={e} size="lg" />
+            </Link>
           </div>
         </header>
       <Rule />

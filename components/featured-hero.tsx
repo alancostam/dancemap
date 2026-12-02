@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { copy } from "@/lib/copy";
-import { formatWhenShort, genresLine, placeLine } from "@/lib/event-format";
+import { formatWhenShort, genresLine } from "@/lib/event-format";
 import { formatEventPrice } from "@/lib/money";
 import { eventPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
 import { DemoBadge } from "./demo-badge";
 import { EventArt } from "./event-art";
+import { EventPlace } from "./event-place";
 
 /** Linha de metadados em caixa alta pequena (sobre o verde). */
 function Meta({ e }: { e: DanceEvent }) {
   return (
-    <p className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] uppercase tracking-wider text-sage">
+    <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium uppercase tracking-wider text-sage">
       <span>{formatWhenShort(e)}</span>
       {genresLine(e) && <span>{genresLine(e)}</span>}
     </p>
@@ -59,7 +60,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
                 <h3 className="text-2xl font-bold uppercase leading-[0.95] tracking-tight">
                   <Link href={eventPath(e.slug)} className="hover:underline">{e.title}</Link>
                 </h3>
-                <p className="text-base text-white/80">{placeLine(e)}</p>
+                <EventPlace event={e} tone="dark" />
                 {e.is_demo && <DemoBadge className="self-start bg-white" />}
                 <span className="sr-only">{`${i + 1} de ${events.length}`}</span>
               </div>
@@ -78,7 +79,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
               <h3 className="text-5xl font-bold uppercase leading-[0.9] tracking-tight">
                 <Link href={eventPath(main.slug)} className="hover:underline">{main.title}</Link>
               </h3>
-              <p className="text-xl leading-snug text-white/80">{placeLine(main)}</p>
+              <EventPlace event={main} tone="dark" size="lg" />
               {formatEventPrice(main) && <p className="text-base">{formatEventPrice(main)}</p>}
               {main.is_demo && <DemoBadge className="self-start bg-white" />}
               <Actions e={main} />
@@ -95,7 +96,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
                   <h3 className="text-xl font-bold uppercase leading-[0.95] tracking-tight xl:text-2xl">
                     <Link href={eventPath(e.slug)} className="hover:underline">{e.title}</Link>
                   </h3>
-                  <p className="text-base text-white/80">{placeLine(e)}</p>
+                  <EventPlace event={e} tone="dark" />
                   {e.is_demo && <DemoBadge className="self-start bg-white" />}
                 </div>
               </article>

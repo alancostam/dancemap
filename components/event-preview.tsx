@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { copy } from "@/lib/copy";
-import { formatWhenLong, genresLine } from "@/lib/event-format";
+import { cityLine, formatWhenLong, genresLine } from "@/lib/event-format";
 import { formatEventPrice } from "@/lib/money";
 import { eventPath, organizerPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
 import { DemoBadge } from "./demo-badge";
 import { EventArt } from "./event-art";
 import { OfferTag } from "./offer-tag";
-import { RegionGlyph } from "./region-glyph";
 
 /** Prévia exibida sobre o mapa ao clicar num marcador. */
 export function EventPreview({
@@ -56,10 +55,7 @@ export function EventPreview({
             </button>
           </div>
         ) : (
-          <span className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted">
-            <RegionGlyph uf={e.city.uf} className="h-4 w-4 shrink-0 text-green" />
-            {e.city.name} · {e.city.uf}
-          </span>
+          <span aria-hidden="true" />
         )}
         <button
           type="button"
@@ -79,7 +75,8 @@ export function EventPreview({
             {e.title}
           </h2>
           <p className="text-sm text-muted">{formatWhenLong(e)}</p>
-          {e.venue.name && <p className="text-sm md:hidden">{e.venue.name}</p>}
+          <p className="text-sm font-bold uppercase tracking-tight">{cityLine(e)}</p>
+          {e.venue.name && <p className="text-sm text-black/60 md:hidden">{e.venue.name}</p>}
           {genresLine(e) && (
             <p className="text-[11px] uppercase tracking-wider text-muted">
               {genresLine(e)}

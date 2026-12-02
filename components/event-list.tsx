@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { copy } from "@/lib/copy";
-import { formatWhenShort, genresLine, placeLine } from "@/lib/event-format";
+import { formatWhenShort, genresLine } from "@/lib/event-format";
 import { exploreHref } from "@/lib/filters";
 import { formatEventPrice } from "@/lib/money";
 import { eventPath } from "@/lib/site";
@@ -8,7 +8,7 @@ import type { DanceEvent } from "@/lib/types";
 import { DemoBadge } from "./demo-badge";
 import { EventArt } from "./event-art";
 import { OfferTag } from "./offer-tag";
-import { RegionGlyph } from "./region-glyph";
+import { EventPlace } from "./event-place";
 
 /** Grade editorial de eventos: arte em destaque, metadados em caixa alta e título grande. */
 export function EventList({
@@ -30,7 +30,7 @@ export function EventList({
           <Link href={eventPath(e.slug)} className="group flex flex-col gap-2" tabIndex={-1} aria-hidden="true">
             <EventArt event={e} size="card" />
           </Link>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-wider text-black/60">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium uppercase tracking-wider text-black">
             <span>{formatWhenShort(e)}</span>
             {genresLine(e) && <span>{genresLine(e)}</span>}
             {e.is_demo && <DemoBadge />}
@@ -40,10 +40,7 @@ export function EventList({
               {e.title}
             </Link>
           </Title>
-          <p className="flex items-center gap-2 text-base">
-            <RegionGlyph uf={e.city.uf} className="h-4 w-4 shrink-0 text-green" />
-            <span>{placeLine(e)}</span>
-          </p>
+          <EventPlace event={e} />
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-dotted border-black pt-2 text-sm">
             <div className="flex flex-col gap-1">
               {formatEventPrice(e) && <span>{formatEventPrice(e)}</span>}

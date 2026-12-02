@@ -56,6 +56,11 @@ export function placeLine(e: DanceEvent): string {
   return e.venue.name ? `${e.venue.name} · ${city}` : city;
 }
 
+/** "Florianópolis · SC": segunda informação mais importante, depois do título e da data. */
+export function cityLine(e: DanceEvent): string {
+  return `${e.city.name} · ${e.city.uf}`;
+}
+
 /** "House / Techno", ou null. */
 export function genresLine(e: DanceEvent): string | null {
   if (!FEATURES.GENRES) return null;
