@@ -38,7 +38,8 @@ export function EventArt({
         width={600}
         height={750}
         sizes="(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 100vw"
-        className={`aspect-[4/5] w-full object-contain ${bare ? "" : "bg-black/[0.04]"}`}
+        // Arte inteira, encostada no canto superior esquerdo: alinha com títulos e textos.
+        className={`aspect-[4/5] w-full object-contain object-left-top ${bare ? "" : "bg-black/[0.04]"}`}
       />
     );
   return (

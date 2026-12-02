@@ -16,7 +16,7 @@ export const copy = {
     agenda: "Eventos",
   },
   home: {
-    featured: "Em destaque",
+    featured: "Nossas escolhas",
     allEvents: "Agenda",
     seeEvent: "Ver evento",
     buy: "Ingressos",
@@ -117,7 +117,7 @@ export const copy = {
     freeOption: "Há ingressos gratuitos",
   },
   footer: {
-    tickets: "Ingressos sempre pelos canais oficiais de cada evento.",
+    tickets: "Ingressos com desconto e cortesias para as melhores pistas do país",
     citiesTitle: "Dance Map pelo Brasil",
   },
   demo: {

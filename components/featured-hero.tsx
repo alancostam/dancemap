@@ -43,7 +43,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
   return (
     <section aria-labelledby="destaques" className="bg-green text-white">
       <div className="px-4 pb-6 pt-5 md:px-6 lg:pb-8">
-        <h2 id="destaques" className="mb-4 text-[11px] font-normal uppercase tracking-wider text-sage">
+        <h2 id="destaques" className="mb-5 text-2xl font-bold uppercase leading-none tracking-tight text-sage md:text-3xl">
           {copy.home.featured}
         </h2>
 
