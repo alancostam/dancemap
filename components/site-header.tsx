@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { copy } from "@/lib/copy";
+import { StepRule, StepRuleVertical } from "./brand-graphics";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 import { SiteNav } from "./site-nav";
@@ -9,7 +10,7 @@ import { SiteNav } from "./site-nav";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 bg-white lg:hidden">
-      <div className="mx-4 flex h-14 items-center justify-between border-b border-dotted border-black">
+      <div className="mx-4 flex h-[46px] items-center justify-between">
         <Link href="/" aria-label={`${copy.brand.name}, página inicial`} className="text-green">
           <Logo className="h-7 w-auto" />
         </Link>
@@ -19,6 +20,9 @@ export function SiteHeader() {
           </MobileMenu>
         </Suspense>
       </div>
+      <div className="px-4">
+        <StepRule />
+      </div>
     </header>
   );
 }
@@ -26,7 +30,8 @@ export function SiteHeader() {
 /** Barra lateral do desktop: navegação no topo e logo no pé, como assinatura. */
 export function SiteSidebar() {
   return (
-    <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col justify-between border-r border-black px-4 py-4 lg:flex">
+    <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col justify-between py-4 pl-4 pr-6 lg:flex">
+      <StepRuleVertical className="absolute right-0 top-0 h-full" />
       <div className="flex flex-col gap-3 overflow-y-auto">
         <p className="border-b border-dotted border-black pb-3 text-base leading-snug">
           {copy.brand.tagline}

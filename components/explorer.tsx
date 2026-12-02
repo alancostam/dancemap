@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { copy } from "@/lib/copy";
 import { getCities, getEvents, getGenres } from "@/lib/data";
 import { exploreHref, parseExploreParams } from "@/lib/filters";
+import { PixelField, PixelLoader, StepRule } from "./brand-graphics";
 import { EventList } from "./event-list";
 import { EventMap } from "./event-map";
 import { ExploreFilters } from "./explore-filters";
@@ -30,7 +31,7 @@ export async function Explorer({
 
   return (
     <>
-      <div className="mx-4 border-b border-dotted border-black md:mx-6">
+      <div className="mx-4 md:mx-6">
         <div className="flex flex-col gap-2 py-3 md:flex-row md:items-center md:justify-between md:gap-4">
           <ExploreFilters state={state} cities={cities} genres={genres} />
           <div className="flex shrink-0 items-center justify-between gap-3 md:justify-end">
@@ -40,10 +41,12 @@ export async function Explorer({
             <ViewToggle state={state} />
           </div>
         </div>
+        <StepRule />
       </div>
 
       {events.length === 0 && (
-        <div className="px-4 py-3 md:px-6">
+        <div className="flex flex-col gap-3 px-4 py-6 md:px-6">
+          <PixelField cols={24} rows={3} density={0.3} seed={5} className="h-6 w-48" />
           <p className="text-sm">
             {copy.explore.empty}{" "}
             <span className="text-muted">{copy.explore.emptyHint}</span>{" "}
@@ -86,12 +89,8 @@ export async function Explorer({
 export function ExplorerFallback() {
   return (
     <>
-      <div className="h-[6.5rem] border-b border-line md:h-[3.75rem]" />
-      <div
-        className={`${MAP_HEIGHT} flex items-center justify-center bg-surface text-sm text-muted`}
-      >
-        {copy.explore.loading}
-      </div>
+      <div className="h-[6.5rem] md:h-[3.75rem]" />
+      <PixelLoader label={copy.explore.loading} className={MAP_HEIGHT} />
     </>
   );
 }

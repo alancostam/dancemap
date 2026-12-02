@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StepRule } from "./brand-graphics";
 
 /** Título de seção: caixa alta, negrito, com régua pontilhada (estilo editorial). */
 export function SectionHeading({
@@ -13,11 +14,14 @@ export function SectionHeading({
   as?: "h1" | "h2" | "h3";
 }) {
   return (
-    <div className="flex items-end justify-between gap-3 border-b border-dotted border-black pb-2">
-      <Tag id={id} className="text-xl font-bold uppercase leading-none tracking-tight md:text-2xl">
-        {children}
-      </Tag>
-      {action && <PillLink href={action.href}>{action.label}</PillLink>}
+    <div className="flex flex-col gap-2">
+      <div className="flex items-end justify-between gap-3">
+        <Tag id={id} className="text-xl font-bold uppercase leading-none tracking-tight md:text-2xl">
+          {children}
+        </Tag>
+        {action && <PillLink href={action.href}>{action.label}</PillLink>}
+      </div>
+      <StepRule />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PixelLoader, StepRule } from "@/components/brand-graphics";
 import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
@@ -53,7 +54,7 @@ export default async function OrganizerPage(props: PageProps<"/organizador/[slug
 
   return (
     <main className="flex w-full flex-col gap-8 px-4 pb-16 pt-4 md:px-6">
-      <Suspense fallback={<p className="text-sm text-black/60">{copy.explore.loading}</p>}>
+      <Suspense fallback={<PixelLoader label={copy.explore.loading} className="py-16" />}>
         <OrganizerBody slug={slug} name={org.name} links={org.links ?? []} />
       </Suspense>
     </main>
@@ -98,6 +99,7 @@ async function OrganizerBody({
         </div>
         <RegionTile uf={uf} label={name.toUpperCase()} tone="black" className="w-40 sm:w-full" />
       </header>
+      <StepRule />
 
       <section className="flex flex-col gap-6">
         <SectionHeading>{copy.organizer.upcoming}</SectionHeading>

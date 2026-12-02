@@ -35,7 +35,7 @@ export function EventArt({
         width={600}
         height={750}
         sizes="(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 100vw"
-        className="aspect-[4/5] w-full bg-green object-cover"
+        className="aspect-[4/5] w-full bg-black/[0.04] object-contain"
       />
     );
   return (
@@ -45,7 +45,7 @@ export function EventArt({
       width={160}
       height={192}
       sizes="80px"
-      className="h-24 w-20 shrink-0 bg-green object-cover"
+      className="h-24 w-20 shrink-0 bg-black/[0.04] object-contain"
     />
   );
 }

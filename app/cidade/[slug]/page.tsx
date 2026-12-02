@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PixelLoader, StepRule } from "@/components/brand-graphics";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { LandingEvents } from "@/components/landing-page";
@@ -44,7 +45,8 @@ export default async function CityPage(props: PageProps<"/cidade/[slug]">) {
         </div>
         <RegionTile uf={city.uf} label={`${city.name.toUpperCase()} · ${city.uf}`} className="w-40 sm:w-full" />
       </header>
-      <Suspense fallback={<p className="text-sm text-muted">{copy.explore.loading}</p>}>
+      <StepRule />
+      <Suspense fallback={<PixelLoader label={copy.explore.loading} className="py-16" />}>
         <LandingEvents
           filters={{ cidade: city.slug }}
           relatedTitle={copy.landing.otherCities}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { StepRule } from "@/components/brand-graphics";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -113,6 +114,7 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
             </Link>
           </div>
         </header>
+      <StepRule />
 
         <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
           <div className="flex flex-col gap-3">

@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback } from "react";
 import { copy } from "@/lib/copy";
+import { PixelLoader } from "./brand-graphics";
 import type { DanceEvent } from "@/lib/types";
 
 const EventMapCanvas = dynamic(() => import("./event-map-canvas"), {
@@ -12,9 +13,7 @@ const EventMapCanvas = dynamic(() => import("./event-map-canvas"), {
 
 function MapPlaceholder() {
   return (
-    <div className="flex h-full w-full items-center justify-center bg-surface text-sm text-muted">
-      {copy.explore.loading}
-    </div>
+    <PixelLoader label={copy.explore.loading} className="h-full w-full" />
   );
 }
 

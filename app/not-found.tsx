@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { copy } from "@/lib/copy";
-import { RegionTile } from "@/components/region-glyph";
+import { PixelField } from "@/components/brand-graphics";
 
 export default function NotFound() {
   return (
@@ -11,7 +11,7 @@ export default function NotFound() {
       <Link href="/" className="mt-2 self-start underline underline-offset-4">
         {copy.notFound.back}
       </Link>
-      <RegionTile uf="BR" label="BRASIL" className="mt-6 w-48" />
+      <PixelField cols={40} rows={10} density={0.3} fade="right" seed={404} className="mt-8 h-auto w-full max-w-2xl" />
     </main>
   );
 }

@@ -70,3 +70,15 @@ h3 {
 .maplibregl-ctrl-attrib.maplibregl-compact {
   border-radius: 0 !important;
 }
+
+/* Módulo de pixel animado (carregamentos). */
+@keyframes pixel-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.1; }
+}
+.pixel-blink {
+  animation: pixel-blink 1.2s steps(2, jump-none) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pixel-blink { animation: none; }
+}
