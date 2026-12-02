@@ -127,6 +127,9 @@ export const copy = {
     byPrefix: "Um projeto",
     byBnl: "Um projeto BnL",
   },
+  story: {
+    cta: "Garanta seu ingresso",
+  },
   about: {
     title: "Sobre",
     description:
