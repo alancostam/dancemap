@@ -37,7 +37,7 @@ Enquanto o Supabase não estiver configurado, a camada de dados lê `data/demo-e
 
 ## Estrutura de rotas
 
-- `/` Explorar: mapa como interface principal, alternância mapa/lista, filtros de data, cidade e gênero persistidos na URL (query string).
+- `/` Explorar: mapa como interface principal, alternância mapa/lista, filtros de data, cidade e gênero persistidos na URL (query string). O produto é só Brasil, então o mapa não é global: a visão geral é o Brasil em pixel (`components/pixel-brazil.tsx`, grade em `lib/brazil-grid.ts`), com cidades como blocos e a contagem de eventos; ao escolher uma cidade (bloco, lista ou filtro) ou um evento, abre o mapa real travado no Brasil, com "← Brasil" para voltar.
 - `/agenda` lista cronológica com filtros: hoje, amanhã, este fim de semana, próximos 7/30 dias; cidade e UF; gênero; artista; venue/festival/organizador; gratuito ou pago; com oferta.
 - `/oportunidades` ofertas ativas (desconto, lote especial, código, tempo limitado, cortesia autorizada, campanha de parceiro).
 - `/evento/[slug]` página do evento: arte, data e horário, cidade, venue e endereço, mini mapa, descrição, line-up, gêneros, organizador, redes oficiais, link oficial de ingresso, ofertas com validade, eventos relacionados e próximos.
@@ -66,6 +66,7 @@ Evitar: neon em excesso, clichês de balada futurista, cara de template de marke
 - **Uso:** verde nas superfícies de marca (cabeçalho, rodapé, marcadores do mapa, blocos de data); sálvia para a logo sobre o verde e, no conteúdo, só para destacar ofertas (a cor de acento de ofertas).
 - **Tipografia:** Nimbus Sans (`app/fonts/`) é a família única de todo o texto. Todo título (h1, h2, h3 e títulos de card) em caixa alta, negrito, entrelinha justa.
 - **Layout (referência: thepowerplant.org):** fundo branco, barra lateral fixa no desktop com navegação e a logo no pé, réguas pontilhadas separando seções, metadados em caixa alta pequena, títulos grandes, cards sem caixa (arte em destaque, metadados, título), botões em pílula preta para a ação principal e pílula cinza para ações secundárias.
+- **Grafismos do template:** módulo de pixel (`PixelField` em `components/brand-graphics.tsx`, quadrados em verde/sálvia) em rodapé, carregamentos, estados vazios e blocos de data; fragmentos do símbolo da logo (`SymbolFragment`) como grafismo pontual em áreas brancas (ex.: barra lateral). Réguas continuam pontilhadas e retas (linhas em degrau foram testadas e descartadas).
 - **Grafismos regionais:** contornos em pixel das UFs (`components/region-glyph.tsx`, dados em `lib/region-glyphs.ts`), no estilo do símbolo da logo, com o rótulo "DANCE MAP / LUGAR". Para o Brasil, usar o próprio símbolo da logo.
 
 O mapa é parte central da identidade: estilo de mapa customizado, discreto, nas cores da marca, que deixe os marcadores e a arte dos eventos em primeiro plano.

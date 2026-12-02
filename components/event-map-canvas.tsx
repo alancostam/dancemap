@@ -24,6 +24,8 @@ import { BRAND } from "@/lib/brand";
 
 const SAGE = BRAND.sage;
 const CLUSTER_MAX_ZOOM = 14;
+// Limites do Brasil com folga (oeste-sul, leste-norte).
+const BRAZIL_MAX_BOUNDS: [number, number, number, number] = [-80, -38, -28, 9];
 
 type Bounds = [[number, number], [number, number]];
 
@@ -174,7 +176,9 @@ export default function EventMapCanvas({
         ref={mapRef}
         mapStyle={MAP_STYLE_URL}
         initialViewState={initialViewState}
-        minZoom={3}
+        minZoom={3.5}
+        // Travado no Brasil (com folga): não dá para arrastar para outros continentes.
+        maxBounds={BRAZIL_MAX_BOUNDS}
         maxZoom={17}
         interactiveLayerIds={["clusters", "points"]}
         onLoad={(ev) => {

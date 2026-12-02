@@ -153,5 +153,8 @@ export const copy = {
   map: {
     label: "Mapa de eventos",
     unavailable: "Não foi possível carregar o mapa.",
+    pixelLabel: "Mapa do Brasil com as cidades que têm eventos",
+    citiesWithEvents: "Cidades com eventos",
+    backToBrazil: "Brasil",
   },
 } as const;

@@ -2,10 +2,12 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { copy } from "@/lib/copy";
 import { getCities, getEvents, getGenres } from "@/lib/data";
-import { exploreHref, parseExploreParams } from "@/lib/filters";
-import { PixelField, PixelLoader, StepRule } from "./brand-graphics";
+import { exploreHref, parseExploreParams, type ExploreState } from "@/lib/filters";
+import type { DanceEvent } from "@/lib/types";
+import { PixelField, PixelLoader, Rule } from "./brand-graphics";
 import { EventList } from "./event-list";
 import { EventMap } from "./event-map";
+import { PixelBrazil, type CityPoint } from "./pixel-brazil";
 import { ExploreFilters } from "./explore-filters";
 import { ViewToggle } from "./view-toggle";
 
@@ -41,7 +43,7 @@ export async function Explorer({
             <ViewToggle state={state} />
           </div>
         </div>
-        <StepRule />
+        <Rule />
       </div>
 
       {events.length === 0 && (
@@ -63,11 +65,23 @@ export async function Explorer({
         </div>
       )}
 
-      {state.view === "mapa" ? (
+      {state.view === "mapa" && !state.cidade && !state.evento ? (
+        // Visão geral: Brasil em pixel; tocar numa cidade abre o mapa real dela.
         <div className={MAP_HEIGHT}>
+          <PixelBrazil points={cityPoints(events, state)} />
+        </div>
+      ) : state.view === "mapa" ? (
+        <div className={`relative ${MAP_HEIGHT}`}>
+          <Link
+            href={exploreHref({ ...state, cidade: undefined, evento: undefined })}
+            scroll={false}
+            className="absolute left-3 top-3 z-20 bg-black px-3 py-1.5 text-sm text-white hover:bg-green md:left-auto md:right-14"
+          >
+            ← {copy.map.backToBrazil}
+          </Link>
           <EventMap
             // Remonta o mapa quando a seleção vinda da URL muda (ex.: "Ver no mapa").
-            key={state.evento ?? "explorar"}
+            key={state.evento ?? state.cidade ?? "explorar"}
             events={events}
             initialSlug={state.evento}
           />
@@ -93,4 +107,30 @@ export function ExplorerFallback() {
       <PixelLoader label={copy.explore.loading} className={MAP_HEIGHT} />
     </>
   );
+}
+
+/** Agrupa os eventos por cidade para a visão geral em pixel. */
+function cityPoints(events: DanceEvent[], state: ExploreState): CityPoint[] {
+  const map = new Map<string, CityPoint & { sumLat: number; sumLng: number }>();
+  for (const e of events) {
+    const cur = map.get(e.city.slug);
+    if (cur) {
+      cur.count += 1;
+      cur.sumLat += e.venue.lat;
+      cur.sumLng += e.venue.lng;
+    } else {
+      map.set(e.city.slug, {
+        slug: e.city.slug,
+        name: e.city.name,
+        uf: e.city.uf,
+        count: 1,
+        lat: 0,
+        lng: 0,
+        sumLat: e.venue.lat,
+        sumLng: e.venue.lng,
+        href: exploreHref({ ...state, cidade: e.city.slug, view: "mapa" }),
+      });
+    }
+  }
+  return [...map.values()].map(({ sumLat, sumLng, ...p }) => ({ ...p, lat: sumLat / p.count, lng: sumLng / p.count }));
 }

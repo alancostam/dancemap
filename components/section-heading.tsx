@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { StepRule } from "./brand-graphics";
+import { Rule } from "./brand-graphics";
 
 /** Título de seção: caixa alta, negrito, com régua pontilhada (estilo editorial). */
 export function SectionHeading({
@@ -21,7 +21,7 @@ export function SectionHeading({
         </Tag>
         {action && <PillLink href={action.href}>{action.label}</PillLink>}
       </div>
-      <StepRule />
+      <Rule />
     </div>
   );
 }

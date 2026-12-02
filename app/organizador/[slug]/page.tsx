@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PixelLoader, StepRule } from "@/components/brand-graphics";
+import { PixelLoader, Rule } from "@/components/brand-graphics";
 import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
@@ -99,7 +99,7 @@ async function OrganizerBody({
         </div>
         <RegionTile uf={uf} label={name.toUpperCase()} tone="black" className="w-40 sm:w-full" />
       </header>
-      <StepRule />
+      <Rule />
 
       <section className="flex flex-col gap-6">
         <SectionHeading>{copy.organizer.upcoming}</SectionHeading>

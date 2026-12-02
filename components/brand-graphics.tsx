@@ -1,6 +1,8 @@
+import { LOGO_PATH } from "@/lib/logo-path";
+
 /**
  * Grafismos da identidade usados no template:
- * - StepRule: linha em degrau de pixel (do contorno do símbolo da logo).
+ * - Rule: régua pontilhada dos cortes de seção.
  * - PixelField: campo de módulos de pixel (o quadrado que forma o símbolo).
  */
 
@@ -12,42 +14,14 @@ const COLOR: Record<Tone, string> = {
   white: "#FFFFFF",
 };
 
-/** Unidade do degrau (120 × 10), repetida na horizontal. */
-const STEP_H = "M0 9H14V5H26V1H40V5H52V9H66V5H74V9H92V3H104V9H120";
-/** Mesma unidade na vertical (10 × 120). */
-const STEP_V = "M9 0V14H5V26H1V40H5V52H9V66H5V74H9V92H3V104H9V120";
-
-function stepUrl(d: string, w: number, h: number, color: string) {
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'><path d='${d}' fill='none' stroke='${color}' stroke-width='1.5' stroke-linecap='square'/></svg>`;
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+/** Régua pontilhada dos cortes de seção. */
+export function Rule({ className = "" }: { className?: string }) {
+  return <div aria-hidden="true" className={`w-full shrink-0 border-t border-dotted border-black ${className}`} />;
 }
 
-/** Régua em degrau (substitui a régua reta nos cortes principais). */
-export function StepRule({
-  tone = "black",
-  className = "",
-}: {
-  tone?: Tone;
-  className?: string;
-}) {
-  return (
-    <div
-      aria-hidden="true"
-      className={`h-[10px] w-full shrink-0 bg-repeat-x ${className}`}
-      style={{ backgroundImage: stepUrl(STEP_H, 120, 10, COLOR[tone]), backgroundSize: "120px 10px" }}
-    />
-  );
-}
-
-/** Borda vertical em degrau (barra lateral). */
-export function StepRuleVertical({ tone = "black", className = "" }: { tone?: Tone; className?: string }) {
-  return (
-    <div
-      aria-hidden="true"
-      className={`w-[10px] shrink-0 bg-repeat-y ${className}`}
-      style={{ backgroundImage: stepUrl(STEP_V, 10, 120, COLOR[tone]), backgroundSize: "10px 120px" }}
-    />
-  );
+/** Borda vertical reta da barra lateral. */
+export function RuleVertical({ className = "" }: { className?: string }) {
+  return <div aria-hidden="true" className={`w-px shrink-0 bg-black ${className}`} />;
 }
 
 /** Gerador pseudoaleatório determinístico (mesmo desenho no servidor e no navegador). */
@@ -129,5 +103,29 @@ export function PixelLoader({ label, className = "" }: { label: string; classNam
       <PixelField cols={12} rows={4} density={0.5} animated className="h-8 w-24" seed={3} />
       <span className="text-[11px] uppercase tracking-wider text-black/60">{label}</span>
     </div>
+  );
+}
+
+
+/** Recortes do símbolo da logo (coordenadas do traçado vetorial). */
+const FRAGMENTS = {
+  top: "2690 20 520 420",
+  right: "3000 180 440 520",
+  bottom: "2850 480 420 440",
+  left: "2660 230 420 420",
+} as const;
+
+/** Fragmento ampliado do símbolo da logo: grafismo pontual para áreas vazias. */
+export function SymbolFragment({
+  part = "top",
+  className = "",
+}: {
+  part?: keyof typeof FRAGMENTS;
+  className?: string;
+}) {
+  return (
+    <svg aria-hidden="true" viewBox={FRAGMENTS[part]} className={className} preserveAspectRatio="xMidYMid meet">
+      <path fill="currentColor" fillRule="evenodd" d={LOGO_PATH} />
+    </svg>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PixelLoader, StepRule } from "@/components/brand-graphics";
+import { PixelLoader, Rule } from "@/components/brand-graphics";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -30,7 +30,7 @@ export default function AgendaPage(props: PageProps<"/agenda">) {
         </h1>
         <p className="text-xl leading-snug lg:pt-2">{copy.agenda.intro}</p>
       </header>
-      <StepRule />
+      <Rule />
       <Suspense fallback={<PixelLoader label={copy.explore.loading} className="py-16" />}>
         <Agenda searchParams={props.searchParams} />
       </Suspense>
