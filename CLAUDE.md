@@ -32,7 +32,7 @@ Quando o usuário enviar print, post ou arte de um evento, cadastrar o evento co
 - Tailwind CSS
 - Supabase (Postgres + Auth + Row Level Security). Schema em `supabase/schema.sql`.
 - Mapbox GL JS via `react-map-gl`, com clustering nativo. Token em `NEXT_PUBLIC_MAPBOX_TOKEN`.
-- Deploy na Vercel (plano Hobby enquanto o projeto for pessoal, sem receita). Domínio oficial: `dancemap.com.br` (`SITE_DOMAIN` em `lib/site.ts`), usado em metadados, sitemap e compartilhamento.
+- Deploy na Vercel (plano Hobby enquanto o projeto for pessoal, sem receita). Domínio oficial: `www.dancemap.com.br` (`SITE_DOMAIN` em `lib/site.ts`; `dancemap.com.br` redireciona para ele na Vercel), usado em metadados, sitemap e compartilhamento.
 
 Enquanto o Supabase não estiver configurado, a camada de dados lê `data/demo-events.json`. Todo acesso a dados passa por `lib/data.ts`, para que a troca para o Supabase mude só esse arquivo.
 

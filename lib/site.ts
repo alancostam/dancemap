@@ -1,5 +1,5 @@
 /** Domínio oficial do Dance Map. */
-export const SITE_DOMAIN = "dancemap.com.br";
+export const SITE_DOMAIN = "www.dancemap.com.br";
 
 /**
  * URL pública do site, usada em metadados, JSON-LD, sitemap e compartilhamento.
