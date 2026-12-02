@@ -124,6 +124,8 @@ export const copy = {
     about: "Sobre",
     signup: "Participe",
     privacy: "Privacidade",
+    byPrefix: "Um projeto",
+    byBnl: "Um projeto BnL",
   },
   about: {
     title: "Sobre",

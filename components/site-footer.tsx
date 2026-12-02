@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { copy } from "@/lib/copy";
 import { hasDemoData } from "@/lib/data";
+import { BnlLogo } from "./bnl-logo";
 import { PixelField, Rule } from "./brand-graphics";
 
 export async function SiteFooter() {
@@ -22,11 +23,21 @@ export async function SiteFooter() {
           </span>
           {copy.footer.tickets}
         </p>
-        <nav aria-label={copy.footer.links} className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+        <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <nav aria-label={copy.footer.links} className="flex flex-wrap gap-x-4 gap-y-1">
           <Link href="/participe" className="underline underline-offset-4 hover:no-underline">{copy.footer.signup}</Link>
           <Link href="/sobre" className="underline underline-offset-4 hover:no-underline">{copy.footer.about}</Link>
           <Link href="/privacidade" className="underline underline-offset-4 hover:no-underline">{copy.footer.privacy}</Link>
         </nav>
+        <Link
+          href="/sobre"
+          aria-label={copy.footer.byBnl}
+          className="flex items-center gap-2 self-start text-[11px] uppercase tracking-wider text-black/60 hover:text-black sm:self-auto"
+        >
+          <span aria-hidden="true">{copy.footer.byPrefix}</span>
+          <BnlLogo className="h-4 w-auto text-black" title="" />
+        </Link>
+        </div>
       </div>
       {demo && (
         <p role="note" className="pt-4 text-xs text-black/60">
