@@ -10,7 +10,7 @@ export function NavLink({ href, children }: { href: string; children: React.Reac
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`text-sm font-medium underline-offset-[6px] hover:underline ${
+      className={`text-sm font-medium text-sage underline-offset-[6px] hover:text-white hover:underline ${
         active ? "underline decoration-2" : ""
       }`}
     >

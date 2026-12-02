@@ -198,7 +198,7 @@ export function AgendaFilters({
               name="oferta"
               value="1"
               defaultChecked={state.oferta}
-              className="h-4 w-4 accent-[var(--offer)]"
+              className="h-4 w-4 accent-[var(--green)]"
             />
             <span>{copy.agenda.withOffer}</span>
           </label>

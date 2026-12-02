@@ -12,10 +12,10 @@ export function OfferTag({ offer }: { offer: Offer }) {
         ? copy.price.free
         : formatBRL(offer.price);
   return (
-    <p className="flex flex-wrap items-baseline gap-x-1.5 text-xs text-offer">
+    <p className="inline-flex flex-wrap items-baseline gap-x-1.5 self-start bg-offer px-1.5 py-0.5 text-xs text-black">
       <span className="font-semibold">{offer.label}</span>
       {price && <span>· {price}</span>}
-      <span className="text-offer/80">
+      <span>
         · {copy.event.offerUntil} {formatShortDate(offer.valid_until)}
       </span>
     </p>

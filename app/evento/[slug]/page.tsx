@@ -77,7 +77,7 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
                   <a
                     href={`/r/${o.id}`}
                     rel="nofollow"
-                    className="text-xs font-medium text-offer underline underline-offset-4"
+                    className="text-xs font-medium underline decoration-offer decoration-2 underline-offset-4"
                   >
                     {copy.event.buyOffer}
                   </a>

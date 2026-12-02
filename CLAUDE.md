@@ -58,7 +58,14 @@ Referências: design editorial contemporâneo, plataformas culturais digitais, c
 
 Evitar: neon em excesso, clichês de balada futurista, cara de template de marketplace ou de site de ingressos, elementos decorativos sem função, estética de dashboard nas páginas públicas.
 
-O mapa é parte central da identidade: estilo Mapbox customizado, discreto, que deixe os marcadores e a arte dos eventos em primeiro plano. Ofertas destacadas com uma cor de acento única, usada só para isso.
+### Marca (obrigatória)
+
+- **Logo:** `components/logo.tsx` (vetor, herda a cor do texto) e arquivos em `public/brand/`. Sobre o verde, a logo é sálvia. Não redesenhar nem trocar a logo.
+- **Paleta:** verde `#3D493E`, sálvia `#B8C6A1`, preto `#000000` e branco `#FFFFFF`. Nenhuma outra cor; cinzas e linhas só como preto com transparência. Tokens em `app/globals.css` e `lib/brand.ts`.
+- **Uso:** verde nas superfícies de marca (cabeçalho, rodapé, marcadores do mapa, blocos de data); sálvia para a logo sobre o verde e, no conteúdo, só para destacar ofertas (a cor de acento de ofertas).
+- **Tipografia:** Nimbus Sans (`app/fonts/`) é a família única de todo o texto.
+
+O mapa é parte central da identidade: estilo de mapa customizado, discreto, nas cores da marca, que deixe os marcadores e a arte dos eventos em primeiro plano.
 
 ## Fases
 

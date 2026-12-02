@@ -1,35 +1,40 @@
 @import "tailwindcss";
 
+/*
+ * Paleta oficial: verde #3D493E, sálvia #B8C6A1, preto e branco puros.
+ * Cinzas e linhas são preto com transparência (não há outras cores).
+ */
 :root {
-  --paper: #f3f0e8;
-  --surface: #fbfaf6;
-  --ink: #141414;
-  --muted: #6b675f;
-  --line: #d9d4c7;
-  /* Cor de acento: usada exclusivamente para ofertas. */
-  --offer: #d9481c;
+  --green: #3d493e;
+  --sage: #b8c6a1;
+  --black: #000000;
+  --white: #ffffff;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-offer: var(--offer);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-green: var(--green);
+  --color-sage: var(--sage);
+  /* Aliases semânticos usados nos componentes */
+  --color-paper: var(--white);
+  --color-surface: var(--white);
+  --color-ink: var(--black);
+  --color-muted: rgb(0 0 0 / 0.6);
+  --color-line: rgb(0 0 0 / 0.15);
+  /* Destaque de ofertas: sálvia, usado no conteúdo só para isso. */
+  --color-offer: var(--sage);
+  /* Nimbus Sans para tudo; "mono" é só um alias, sem segunda família. */
+  --font-sans: var(--font-nimbus-sans);
+  --font-mono: var(--font-nimbus-sans);
 }
 
-html {
-  background: var(--paper);
-  color: var(--ink);
+html,
+body {
+  background: var(--white);
+  color: var(--black);
 }
 
 body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-nimbus-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 /* Barra de rolagem discreta para as faixas de filtros horizontais. */

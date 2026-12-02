@@ -14,7 +14,7 @@ export function EventDateTile({
   const big = size === "lg";
   return (
     <div
-      className={`flex shrink-0 flex-col justify-between bg-ink text-paper ${
+      className={`flex shrink-0 flex-col justify-between bg-green text-sage ${
         big ? "aspect-[4/3] w-full p-4" : "h-24 w-20 p-2.5"
       }`}
       aria-hidden="true"

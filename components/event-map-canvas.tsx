@@ -18,9 +18,12 @@ import { BRAZIL_BOUNDS, MAP_FONT, MAP_STYLE_URL } from "@/lib/map-style";
 import type { DanceEvent } from "@/lib/types";
 import { EventPreview } from "./event-preview";
 
-const INK = "#141414";
-const PAPER = "#f3f0e8";
-const OFFER = "#d9481c";
+import { BRAND } from "@/lib/brand";
+
+const INK = BRAND.black;
+const GREEN = BRAND.green;
+const SAGE = BRAND.sage;
+const WHITE = BRAND.white;
 const CLUSTER_MAX_ZOOM = 14;
 
 type Bounds = [[number, number], [number, number]];
@@ -45,10 +48,10 @@ const clusterLayer: LayerProps = {
   type: "circle",
   filter: ["has", "point_count"],
   paint: {
-    "circle-color": INK,
+    "circle-color": GREEN,
     "circle-radius": ["step", ["get", "point_count"], 15, 5, 19, 15, 24],
     "circle-stroke-width": 2,
-    "circle-stroke-color": PAPER,
+    "circle-stroke-color": WHITE,
   },
 };
 
@@ -62,7 +65,7 @@ const clusterCountLayer: LayerProps = {
     "text-size": 12,
     "text-allow-overlap": true,
   },
-  paint: { "text-color": PAPER },
+  paint: { "text-color": SAGE },
 };
 
 const pointLayer: LayerProps = {
@@ -70,11 +73,11 @@ const pointLayer: LayerProps = {
   type: "circle",
   filter: ["!", ["has", "point_count"]],
   paint: {
-    "circle-color": INK,
+    "circle-color": GREEN,
     "circle-radius": 7,
     "circle-stroke-width": ["case", ["get", "hasOffer"], 3, 2],
-    // Contorno na cor de acento apenas quando o evento tem oferta ativa.
-    "circle-stroke-color": ["case", ["get", "hasOffer"], OFFER, PAPER],
+    // Contorno sálvia (destaque de oferta) apenas quando o evento tem oferta ativa.
+    "circle-stroke-color": ["case", ["get", "hasOffer"], SAGE, WHITE],
   },
 };
 

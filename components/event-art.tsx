@@ -22,7 +22,7 @@ export function EventArt({
       height={1500}
       priority={priority}
       sizes="(min-width: 768px) 40vw, 100vw"
-      className="h-auto w-full bg-ink"
+      className="h-auto w-full bg-green"
     />
   ) : (
     <Image
@@ -31,7 +31,7 @@ export function EventArt({
       width={160}
       height={192}
       sizes="80px"
-      className="h-24 w-20 shrink-0 bg-ink object-cover"
+      className="h-24 w-20 shrink-0 bg-green object-cover"
     />
   );
 }
