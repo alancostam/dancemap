@@ -57,6 +57,7 @@ Enquanto o Supabase não estiver configurado, a camada de dados lê `data/demo-e
 
 ## SEO e compartilhamento
 
+- Ícone do site: `app/icon.svg` (símbolo de traço grosso, verde sobre branco) e `app/apple-icon.png` (180×180, gerado do SVG).
 - `generateMetadata` em toda página de evento, cidade e gênero, com Open Graph e imagem gerada (`opengraph-image.tsx`).
 - JSON-LD `MusicEvent` na página do evento.
 - Story de divulgação por evento (PNG 1080×1920): `/evento/[slug]/story` (`lib/og-story.tsx`). Fundo verde, logo, flyer inteiro sem corte (proporção original; a coluna acompanha a largura dele), data, título, cidade e CTA "Garanta seu ingresso", com faixas de pixel sutis; conteúdo dentro das margens seguras do Instagram.

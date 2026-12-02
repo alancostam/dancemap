@@ -18,10 +18,10 @@ export async function ogFonts() {
   ];
 }
 
-export function OgLogo({ width = 260 }: { width?: number }) {
+export function OgLogo({ width = 260, color = BRAND.sage }: { width?: number; color?: string }) {
   return (
     <svg viewBox={LOGO_VIEWBOX} width={width} height={(width * 920) / 3396}>
-      <path fill={BRAND.sage} fillRule="evenodd" d={LOGO_PATH} />
+      <path fill={color} fillRule="evenodd" d={LOGO_PATH} />
     </svg>
   );
 }

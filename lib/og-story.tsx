@@ -12,6 +12,22 @@ import type { DanceEvent } from "./types";
 /** Story vertical (Instagram/WhatsApp): 1080×1920. */
 export const storySize = { width: 1080, height: 1920 };
 
+/** Temas do story: verde (padrão) e branco. */
+export const STORY_THEMES = {
+  verde: {
+    bg: BRAND.green, logo: BRAND.sage, meta: BRAND.sage, title: BRAND.white, city: BRAND.sage,
+    rule: BRAND.sage, ruleOp: 0.6, ctaBg: BRAND.white, ctaFg: BRAND.black,
+    pixels: [[BRAND.sage, 0.28], [BRAND.black, 0.4]] as const,
+  },
+  branco: {
+    bg: BRAND.white, logo: BRAND.green, meta: "rgba(0,0,0,0.6)", title: BRAND.black, city: BRAND.green,
+    rule: BRAND.black, ruleOp: 0.7, ctaBg: BRAND.black, ctaFg: BRAND.white,
+    pixels: [[BRAND.sage, 1], [BRAND.green, 1]] as const,
+  },
+};
+export type StoryTheme = keyof typeof STORY_THEMES;
+type Theme = (typeof STORY_THEMES)[StoryTheme];
+
 /** Mesmo gerador determinístico dos grafismos do site. */
 function rng(seed: number) {
   let s = seed >>> 0 || 1;
@@ -24,7 +40,7 @@ function rng(seed: number) {
 }
 
 /** Faixa de módulos de pixel que se desmancha (sutil, nas bordas do story). */
-function PixelBand({ seed, fade, cols = 27, rows = 5 }: { seed: number; fade: "up" | "down"; cols?: number; rows?: number }) {
+function PixelBand({ seed, fade, t: th, cols = 27, rows = 5 }: { seed: number; fade: "up" | "down"; t: Theme; cols?: number; rows?: number }) {
   const r = rng(seed);
   const cell = storySize.width / cols;
   const rects: React.ReactElement[] = [];
@@ -32,8 +48,8 @@ function PixelBand({ seed, fade, cols = 27, rows = 5 }: { seed: number; fade: "u
     for (let x = 0; x < cols; x++) {
       const t = fade === "up" ? y / (rows - 1) : 1 - y / (rows - 1);
       if (r() < 0.38 * (0.08 + 0.92 * t ** 1.4)) {
-        const fill = r() < 0.7 ? BRAND.sage : BRAND.black;
-        rects.push(<rect key={`${x}-${y}`} x={x * cell} y={y * cell} width={cell} height={cell} fill={fill} fillOpacity={fill === BRAND.sage ? 0.28 : 0.4} />);
+        const [fill, op] = th.pixels[r() < 0.7 ? 0 : 1];
+        rects.push(<rect key={`${x}-${y}`} x={x * cell} y={y * cell} width={cell} height={cell} fill={fill} fillOpacity={op} />);
       } else r();
     }
   return (
@@ -44,12 +60,12 @@ function PixelBand({ seed, fade, cols = 27, rows = 5 }: { seed: number; fade: "u
 }
 
 /** Régua pontilhada (como as do site). */
-function DottedRule({ width }: { width: number }) {
+function DottedRule({ width, t: th }: { width: number; t: Theme }) {
   const n = Math.floor(width / 8);
   return (
     <svg width={width} height={3} viewBox={`0 0 ${width} 3`}>
       {Array.from({ length: n }, (_, i) => (
-        <rect key={i} x={i * 8} y={0} width={3} height={3} fill={BRAND.sage} fillOpacity={0.6} />
+        <rect key={i} x={i * 8} y={0} width={3} height={3} fill={th.rule} fillOpacity={th.ruleOp} />
       ))}
     </svg>
   );
@@ -74,7 +90,8 @@ async function flyerImage(e: DanceEvent, maxW: number, maxH: number) {
   }
 }
 
-export async function eventStoryImage(e: DanceEvent) {
+export async function eventStoryImage(e: DanceEvent, theme: StoryTheme = "verde") {
+  const t = STORY_THEMES[theme];
   const flyer = await flyerImage(e, 720, 900);
   // A coluna inteira (logo, régua, textos e botão) acompanha a largura do flyer.
   const FW = flyer?.w ?? 720;
@@ -90,24 +107,24 @@ export async function eventStoryImage(e: DanceEvent) {
           height: "100%",
           display: "flex",
           position: "relative",
-          background: BRAND.green,
+          background: t.bg,
           fontFamily: "Nimbus Sans",
-          color: BRAND.white,
+          color: t.title,
         }}
       >
-        <PixelBand seed={11} fade="down" />
-        <PixelBand seed={29} fade="up" />
+        <PixelBand seed={11} fade="down" t={t} />
+        <PixelBand seed={29} fade="up" t={t} />
 
         {/* Margens seguras: o Instagram cobre ~200 px no topo e ~250 px embaixo. Tudo alinhado à largura do flyer. */}
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: "100%", paddingTop: 180 }}>
           <div style={{ display: "flex", width: FW, justifyContent: "space-between", alignItems: "flex-end" }}>
-            <OgLogo width={280} />
-            <span style={{ fontSize: 24, letterSpacing: 2, color: BRAND.sage }}>
+            <OgLogo width={280} color={t.logo} />
+            <span style={{ fontSize: 24, letterSpacing: 2, color: t.meta }}>
               {e.is_demo ? copy.demo.badge.toUpperCase() : SITE_DOMAIN.replace(/^www\./, "").toUpperCase()}
             </span>
           </div>
           <div style={{ display: "flex", marginTop: 26, marginBottom: 34 }}>
-            <DottedRule width={FW} />
+            <DottedRule width={FW} t={t} />
           </div>
 
           {flyer ? (
@@ -118,9 +135,9 @@ export async function eventStoryImage(e: DanceEvent) {
           )}
 
           <div style={{ display: "flex", flexDirection: "column", width: FW, marginTop: 30, gap: 12 }}>
-            <span style={{ fontSize: 28, letterSpacing: 2, color: BRAND.sage }}>{formatWhenShort(e).toUpperCase()}</span>
+            <span style={{ fontSize: 28, letterSpacing: 2, color: t.meta }}>{formatWhenShort(e).toUpperCase()}</span>
             <span style={{ fontSize: titleSize, fontWeight: 700, lineHeight: 0.95, letterSpacing: -1 }}>{title}</span>
-            <span style={{ fontSize: 30, fontWeight: 700, color: BRAND.sage }}>{cityLine(e).toUpperCase()}</span>
+            <span style={{ fontSize: 30, fontWeight: 700, color: t.city }}>{cityLine(e).toUpperCase()}</span>
           </div>
 
           <div
@@ -130,8 +147,8 @@ export async function eventStoryImage(e: DanceEvent) {
               marginTop: 34,
               justifyContent: "space-between",
               alignItems: "center",
-              background: BRAND.white,
-              color: BRAND.black,
+              background: t.ctaBg,
+              color: t.ctaFg,
               fontSize: 34,
               fontWeight: 700,
               padding: "26px 36px",
