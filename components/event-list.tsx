@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { copy } from "@/lib/copy";
 import { dateStamp, genresLine } from "@/lib/event-format";
 import { formatEventPrice } from "@/lib/money";
 import { eventPath } from "@/lib/site";
@@ -32,6 +33,12 @@ export function EventList({
               {e.title}
             </Link>
           </Title>
+          {e.lineup.length > 0 && (
+            <p className="pt-2 text-sm leading-snug">
+              {e.lineup.slice(0, 3).join(", ")}
+              {e.lineup.length > 3 && <span className="text-black/60">{` ${copy.event.lineupMore(e.lineup.length - 3)}`}</span>}
+            </p>
+          )}
           <div className="pt-2.5">
             <EventPlace event={e} />
           </div>

@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { copy } from "@/lib/copy";
 import { Rule, RuleVertical } from "./brand-graphics";
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
+import { SidebarAgenda } from "./sidebar-agenda";
 import { SiteNav } from "./site-nav";
 
 /** Barra superior do celular (no desktop, a navegação fica na barra lateral). */
@@ -22,7 +24,7 @@ export function SiteHeader() {
   );
 }
 
-/** Barra lateral do desktop: navegação no topo e logo no pé, como assinatura. */
+/** Barra lateral do desktop: logo e navegação no topo, resumo vivo da agenda e slogan no pé. */
 export function SiteSidebar() {
   return (
     <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-4 py-4 pl-4 pr-6 lg:flex">
@@ -32,6 +34,11 @@ export function SiteSidebar() {
       </Link>
       <div className="border-t border-dotted border-black pt-3">
         <SiteNav />
+      </div>
+      <div className="pt-6">
+        <Suspense fallback={null}>
+          <SidebarAgenda />
+        </Suspense>
       </div>
       {/* Slogan no pé da barra lateral. */}
       <p className="mt-auto text-base leading-snug">{copy.brand.tagline}</p>

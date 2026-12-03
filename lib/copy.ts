@@ -78,6 +78,7 @@ export const copy = {
     },
   },
   event: {
+    lineupMore: (n: number) => `e mais ${n}`,
     lineup: "Line-up",
     venue: "Local",
     organizer: "Organização",
@@ -223,6 +224,10 @@ export const copy = {
     whatsappLead: "Prefere o WhatsApp? Siga o nosso Canal: as novidades chegam lá, sem expor o seu número.",
     cta: "Ingressos com desconto e cortesias? Cadastre-se.",
     ctaButton: "Eu quero!",
+  },
+  sidebar: {
+    week: (n: number) => (n === 1 ? "evento nos próximos 7 dias" : "eventos nos próximos 7 dias"),
+    cities: "Cidades",
   },
   nearby: {
     title: (state: string) => `Perto de você · ${state}`,

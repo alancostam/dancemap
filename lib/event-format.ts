@@ -73,10 +73,10 @@ const clean = (s: string) => s.replace(".", "");
  * Data em dois níveis para os cards: o dia em destaque ("04 dez", "09–10 abr")
  * e o complemento pequeno ("sex · 22h", "sex e sáb · 2027").
  */
-export function dateStamp(e: DanceEvent, now = new Date()): { day: string; detail: string } {
-  const thisYear = formatFullDate(now.toISOString()).slice(6);
+export function dateStamp(e: DanceEvent, now: Date | null = new Date()): { day: string; detail: string } {
+  // now = null: sempre mostra o ano (páginas estáticas, que não podem ler o relógio).
   const year = formatFullDate(e.starts_at).slice(6);
-  const suffix = year !== thisYear ? ` · ${year}` : "";
+  const suffix = !now || year !== formatFullDate(now.toISOString()).slice(6) ? ` · ${year}` : "";
   if (isMultiDay(e)) {
     const last = lastDayIso(e);
     const [a, b] = [clean(formatShortDate(e.starts_at)), clean(formatShortDate(last))];

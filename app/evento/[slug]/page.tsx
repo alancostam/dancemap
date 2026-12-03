@@ -18,7 +18,7 @@ import { copy } from "@/lib/copy";
 import { FEATURES } from "@/lib/features";
 import { getEventBySlug, getEventSlugs } from "@/lib/data";
 import { formatShortDate } from "@/lib/dates";
-import { formatWhenLong, placeLine } from "@/lib/event-format";
+import { dateStamp, formatWhenLong, placeLine } from "@/lib/event-format";
 import { exploreHref } from "@/lib/filters";
 import { formatEventPrice } from "@/lib/money";
 import { cityPath, eventPath, genrePath, organizerPath } from "@/lib/site";
@@ -68,6 +68,7 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
 
   const approximate = e.venue.geo_precision === "approximate";
   const price = formatEventPrice(e);
+  const stamp = dateStamp(e, null);
 
   return (
     <main className="w-full px-4 pb-16 pt-4 md:px-6">
@@ -77,46 +78,46 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
       </Link>
 
       <article className="mt-4 flex flex-col gap-8">
-        <header className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-8">
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              {FEATURES.GENRES && e.genres.length > 0 && (
-                <Meta>
-                  {e.genres.map((g, i) => (
-                    <span key={g.slug}>
-                      {i > 0 && " / "}
-                      <Link href={genrePath(g.slug)} className="hover:text-black hover:underline">
-                        {g.name}
-                      </Link>
-                    </span>
-                  ))}
-                </Meta>
-              )}
+        <header className="flex flex-col gap-4">
+          <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
+            {/* Data como âncora, no mesmo padrão dos cards: dia grande em verde, complemento pequeno. */}
+            <p className="text-6xl uppercase leading-[0.8] tracking-tight text-green md:text-7xl">{stamp.day}</p>
+            <p className="pb-1 text-sm uppercase tracking-wider">{stamp.detail}</p>
+            <div className="flex flex-wrap items-center gap-2 pb-1">
               {e.is_demo && <DemoBadge />}
               <Suspense fallback={null}>
                 <EventStatus startsAt={e.starts_at} endsAt={e.ends_at} timeTbd={e.time_tbd} />
               </Suspense>
             </div>
-            <h1 className="text-[clamp(2rem,9vw,4.5rem)] font-bold uppercase leading-[0.9] tracking-tight">
-              {e.title}
-            </h1>
           </div>
-          <div className="text-xl leading-snug lg:pt-8">
-            <p>{formatWhenLong(e)}</p>
-            <Link href={cityPath(e.city.slug)} className="mt-2 block hover:underline">
-              <EventPlace event={e} size="lg" />
-            </Link>
-          </div>
+          <h1 className="max-w-5xl text-[clamp(2.25rem,10vw,5.5rem)] font-bold uppercase leading-[0.88] tracking-tight">
+            {e.title}
+          </h1>
+          <Link href={cityPath(e.city.slug)} className="self-start hover:underline">
+            <EventPlace event={e} size="lg" />
+          </Link>
+          {FEATURES.GENRES && e.genres.length > 0 && (
+            <Meta>
+              {e.genres.map((g, i) => (
+                <span key={g.slug}>
+                  {i > 0 && " / "}
+                  <Link href={genrePath(g.slug)} className="hover:text-black hover:underline">
+                    {g.name}
+                  </Link>
+                </span>
+              ))}
+            </Meta>
+          )}
         </header>
-      <Rule />
+        <Rule />
 
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
-          <div className="flex flex-col gap-3">
-            <EventArt event={e} size="lg" priority />
-            {e.image_credit && <p className="text-[11px] uppercase tracking-wider text-black/60">{copy.event.photoCredit(e.image_credit)}</p>}
-          </div>
-
-          <div className="flex min-w-0 flex-col gap-6">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+          {/* Arte e ingresso juntos; no desktop a coluna acompanha a rolagem. */}
+          <div className="flex flex-col gap-5 lg:sticky lg:top-6 lg:self-start">
+            <div className="flex flex-col gap-2">
+              <EventArt event={e} size="lg" priority />
+              {e.image_credit && <p className="text-[11px] uppercase tracking-wider text-black/60">{copy.event.photoCredit(e.image_credit)}</p>}
+            </div>
             <section aria-label={copy.event.tickets} className="flex flex-col gap-2">
               {price && <p className="text-3xl font-bold uppercase leading-none">{price}</p>}
               {e.price_note && <p className="text-base">{e.price_note}</p>}
@@ -150,6 +151,31 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
               {e.min_age && <p className="text-sm text-black/60">{copy.event.minAge(e.min_age)}</p>}
               <WhatsAppShare event={e} />
             </section>
+          </div>
+
+          <div className="flex min-w-0 flex-col gap-10">
+            {e.lineup.length > 0 && (
+              <section aria-labelledby="lineup" className="flex flex-col gap-3">
+                <h2 id="lineup" className="text-[11px] font-normal uppercase tracking-wider text-black/60">{copy.event.lineup}</h2>
+                {/* Line-up como cartaz: um por linha se for curto; em fluxo, separado por barras, se for longo. */}
+                {e.lineup.length <= 8 ? (
+                  <ul className="text-4xl font-bold uppercase leading-[0.95] tracking-tight md:text-5xl">
+                    {e.lineup.map((a) => (
+                      <li key={a}>{a}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-2xl font-bold uppercase leading-[1.05] tracking-tight md:text-3xl">
+                    {e.lineup.map((a, i) => (
+                      <span key={a}>
+                        {a}
+                        {i < e.lineup.length - 1 && <span className="font-normal text-green"> / </span>}
+                      </span>
+                    ))}
+                  </p>
+                )}
+              </section>
+            )}
 
             <section className="flex flex-col gap-2">
               <p className="text-xl leading-snug">{e.description}</p>
@@ -161,15 +187,6 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
                 <p className="text-lg">{formatWhenLong(e)}</p>
                 {e.schedule_note && <p className="text-base text-black/60">{e.schedule_note}</p>}
               </Row>
-              {e.lineup.length > 0 && (
-                <Row label={copy.event.lineup}>
-                  <ul className="text-2xl font-bold uppercase leading-[1.05] tracking-tight">
-                    {e.lineup.map((a) => (
-                      <li key={a}>{a}</li>
-                    ))}
-                  </ul>
-                </Row>
-              )}
               <Row label={copy.event.location}>
                 <p className="text-lg">
                   {e.venue.name && <span className="block">{e.venue.name}</span>}
