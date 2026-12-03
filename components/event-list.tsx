@@ -25,7 +25,7 @@ export function EventList({
           <Link href={eventPath(e.slug)} className="group flex flex-col" tabIndex={-1} aria-hidden="true">
             <EventArt event={e} size="card" />
           </Link>
-          {/* Data como âncora, numa faixa verde colada na arte (alinhada na fileira, artes 4:5). */}
+          {/* Data como âncora: dia grande em verde, complemento pequeno (alinhada na fileira, artes 4:5). */}
           <DateLine e={e} />
           <Title className="pt-4 text-2xl font-bold uppercase leading-[0.95] tracking-tight">
             <Link href={eventPath(e.slug)} className="hover:underline">
@@ -49,17 +49,17 @@ export function EventList({
   );
 }
 
-/** Faixa verde sob a arte: "04 DEZ" grande em sálvia + "sex · 22h" pequeno (o mesmo bloco de data do topo). */
+/** "04 DEZ" grande em verde + "sex · 22h" pequeno, sobre uma régua pontilhada. */
 function DateLine({ e }: { e: DanceEvent }) {
   const { day, detail } = dateStamp(e);
   const genres = genresLine(e);
   return (
-    <div className="flex items-end justify-between gap-3 bg-green px-3 pb-2.5 pt-3 text-sage">
-      <p className="text-4xl uppercase leading-[0.85] tracking-tight">{day}</p>
+    <div className="flex items-end justify-between gap-3 border-b border-dotted border-black pb-3 pt-6">
+      <p className="text-5xl uppercase leading-[0.8] tracking-tight text-green">{day}</p>
       <p className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-right text-xs uppercase tracking-wider">
         <span>{detail}</span>
-        {genres && <span>{genres}</span>}
-        {e.is_demo && <DemoBadge className="bg-white" />}
+        {genres && <span className="text-black/60">{genres}</span>}
+        {e.is_demo && <DemoBadge />}
       </p>
     </div>
   );
