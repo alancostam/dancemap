@@ -21,7 +21,7 @@ export async function EventsFeed({
   const [events, cities, genres] = await Promise.all([getEvents(state, now), getCities(), getGenres()]);
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-10">
       <div>
         <div className="flex flex-col gap-2 pb-3 md:flex-row md:items-center md:justify-between md:gap-4">
           <ExploreFilters base="/" state={state} cities={cities} genres={FEATURES.GENRES ? genres : []} />

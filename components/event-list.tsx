@@ -19,20 +19,20 @@ export function EventList({
 }) {
   const Title = headingLevel;
   return (
-    <ul className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 md:gap-x-8 md:gap-y-16 xl:grid-cols-3">
       {events.map((e) => (
         <li key={e.id} className="flex flex-col">
           <Link href={eventPath(e.slug)} className="group flex flex-col" tabIndex={-1} aria-hidden="true">
             <EventArt event={e} size="card" />
           </Link>
-          {/* Data como âncora: o dia grande em peso regular, o complemento pequeno. A régua fica alinhada na fileira (artes 4:5). */}
+          {/* Data como âncora, numa faixa verde colada na arte (alinhada na fileira, artes 4:5). */}
           <DateLine e={e} />
-          <Title className="pt-3 text-2xl font-bold uppercase leading-[0.95] tracking-tight">
+          <Title className="pt-4 text-2xl font-bold uppercase leading-[0.95] tracking-tight">
             <Link href={eventPath(e.slug)} className="hover:underline">
               {e.title}
             </Link>
           </Title>
-          <div className="pt-2">
+          <div className="pt-2.5">
             <EventPlace event={e} />
           </div>
           {(formatEventPrice(e) || e.offers.length > 0) && (
@@ -49,17 +49,17 @@ export function EventList({
   );
 }
 
-/** "04 DEZ" grande + "sex · 22h" pequeno, sobre uma régua pontilhada. */
+/** Faixa verde sob a arte: "04 DEZ" grande em sálvia + "sex · 22h" pequeno (o mesmo bloco de data do topo). */
 function DateLine({ e }: { e: DanceEvent }) {
   const { day, detail } = dateStamp(e);
   const genres = genresLine(e);
   return (
-    <div className="flex items-end justify-between gap-3 border-b border-dotted border-black pb-2 pt-3">
+    <div className="flex items-end justify-between gap-3 bg-green px-3 pb-2.5 pt-3 text-sage">
       <p className="text-4xl uppercase leading-[0.85] tracking-tight">{day}</p>
       <p className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-right text-xs uppercase tracking-wider">
         <span>{detail}</span>
-        {genres && <span className="text-black/60">{genres}</span>}
-        {e.is_demo && <DemoBadge />}
+        {genres && <span>{genres}</span>}
+        {e.is_demo && <DemoBadge className="bg-white" />}
       </p>
     </div>
   );
