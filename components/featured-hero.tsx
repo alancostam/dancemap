@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { copy } from "@/lib/copy";
-import { formatWhenShort, genresLine } from "@/lib/event-format";
+import { dateStamp, genresLine } from "@/lib/event-format";
 import { formatEventPrice } from "@/lib/money";
 import { eventPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
@@ -8,12 +8,14 @@ import { DemoBadge } from "./demo-badge";
 import { EventArt } from "./event-art";
 import { EventPlace } from "./event-place";
 
-/** Linha de metadados em caixa alta pequena (sobre o verde). */
-function Meta({ e }: { e: DanceEvent }) {
+/** Data em dois níveis sobre o verde: dia grande em sálvia, complemento pequeno. */
+function Meta({ e, big = false }: { e: DanceEvent; big?: boolean }) {
+  const { day, detail } = dateStamp(e);
   return (
-    <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium uppercase tracking-wider text-sage">
-      <span>{formatWhenShort(e)}</span>
-      {genresLine(e) && <span>{genresLine(e)}</span>}
+    <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sage">
+      <span className={`${big ? "text-5xl" : "text-3xl"} uppercase leading-[0.85] tracking-tight`}>{day}</span>
+      <span className="text-xs font-medium uppercase tracking-wider">{detail}</span>
+      {genresLine(e) && <span className="text-xs font-medium uppercase tracking-wider">{genresLine(e)}</span>}
     </p>
   );
 }
@@ -75,7 +77,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
               <EventArt event={main} size="card" priority bare />
             </Link>
             <div className="flex flex-col justify-end gap-3">
-              <Meta e={main} />
+              <Meta e={main} big />
               <h3 className="text-5xl font-bold uppercase leading-[0.9] tracking-tight">
                 <Link href={eventPath(main.slug)} className="hover:underline">{main.title}</Link>
               </h3>

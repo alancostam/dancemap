@@ -67,6 +67,39 @@ export function NearbyEvents({ events, uf }: { events: DanceEvent[]; uf: string 
 
   const title = geo ? copy.nearby.nearMe : uf ? copy.nearby.title(UF_NAMES[uf]) : copy.nearby.titleUnknown;
 
+  // Sem estado conhecido: uma linha só, em vez de um título com a seção vazia.
+  if (!uf && !geo) {
+    return (
+      <section aria-label={copy.nearby.titleUnknown} className={`flex flex-col gap-2 border-y border-dotted border-black py-3 text-sm sm:flex-row sm:items-center sm:gap-4 ${pending ? "opacity-70" : ""}`}>
+        <p className="text-base">{copy.nearby.prompt}</p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <label className="relative">
+            <span className="sr-only">{copy.nearby.chooseState}</span>
+            <select
+              defaultValue=""
+              onChange={(e) => e.target.value && chooseState(e.target.value)}
+              className="appearance-none border-b border-black bg-transparent py-0.5 pr-5 text-sm focus:outline-none"
+            >
+              <option value="" disabled>
+                {copy.nearby.chooseState}
+              </option>
+              {states.map((s) => (
+                <option key={s} value={s}>
+                  {UF_NAMES[s]}
+                </option>
+              ))}
+            </select>
+            <span aria-hidden="true" className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-xs">↓</span>
+          </label>
+          <button type="button" onClick={nearMe} className="underline underline-offset-4 hover:no-underline">
+            {locating ? copy.nearby.locating : copy.nearby.useLocation}
+          </button>
+          {denied && <span className="text-black/60">{copy.nearby.denied}</span>}
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section aria-labelledby="perto" className={`flex flex-col gap-4 ${pending ? "opacity-70" : ""}`}>
       <SectionHeading id="perto">{title}</SectionHeading>

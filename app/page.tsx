@@ -26,8 +26,8 @@ export default function HomePage(props: PageProps<"/">) {
       <Suspense fallback={null}>
         <Nearby searchParams={props.searchParams} />
       </Suspense>
-      <section aria-labelledby="todos" className="flex flex-col gap-6 px-4 pb-10 pt-6 md:px-6">
-        <SectionHeading id="todos">{copy.home.allEvents}</SectionHeading>
+      <section aria-labelledby="todos" className="flex flex-col gap-6 px-4 pb-10 pt-10 md:px-6 md:pt-14">
+        <SectionHeading id="todos" size="lg">{copy.home.allEvents}</SectionHeading>
         <Suspense fallback={<PixelLoader label={copy.explore.loading} className="py-16" />}>
           <EventsFeed searchParams={props.searchParams} />
         </Suspense>

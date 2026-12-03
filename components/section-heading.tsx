@@ -7,16 +7,20 @@ export function SectionHeading({
   id,
   action,
   as: Tag = "h2",
+  size = "md",
 }: {
   children: React.ReactNode;
   id?: string;
   action?: { href: string; label: string };
   as?: "h1" | "h2" | "h3";
+  /** "lg": título de abertura de página, bem maior que os de seção. */
+  size?: "md" | "lg";
 }) {
+  const sizes = size === "lg" ? "text-4xl leading-[0.9] md:text-6xl" : "text-xl leading-none md:text-2xl";
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-end justify-between gap-3">
-        <Tag id={id} className="text-xl font-bold uppercase leading-none tracking-tight md:text-2xl">
+        <Tag id={id} className={`font-bold uppercase tracking-tight ${sizes}`}>
           {children}
         </Tag>
         {action && <PillLink href={action.href}>{action.label}</PillLink>}

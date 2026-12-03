@@ -1,4 +1,4 @@
-import { dayKey, formatFullDate, formatLongDate, formatTime, formatWeekday } from "./dates";
+import { dayKey, formatFullDate, formatLongDate, formatShortDate, formatTime, formatWeekday } from "./dates";
 import { FEATURES } from "./features";
 import type { DanceEvent } from "./types";
 
@@ -65,4 +65,27 @@ export function cityLine(e: DanceEvent): string {
 export function genresLine(e: DanceEvent): string | null {
   if (!FEATURES.GENRES) return null;
   return e.genres.length ? e.genres.map((g) => g.name).join(" / ") : null;
+}
+
+const clean = (s: string) => s.replace(".", "");
+
+/**
+ * Data em dois níveis para os cards: o dia em destaque ("04 dez", "09–10 abr")
+ * e o complemento pequeno ("sex · 22h", "sex e sáb · 2027").
+ */
+export function dateStamp(e: DanceEvent, now = new Date()): { day: string; detail: string } {
+  const thisYear = formatFullDate(now.toISOString()).slice(6);
+  const year = formatFullDate(e.starts_at).slice(6);
+  const suffix = year !== thisYear ? ` · ${year}` : "";
+  if (isMultiDay(e)) {
+    const last = lastDayIso(e);
+    const [a, b] = [clean(formatShortDate(e.starts_at)), clean(formatShortDate(last))];
+    const sameMonth = a.slice(3) === b.slice(3);
+    const day = sameMonth ? `${a.slice(0, 2)}–${b}` : `${a}–${b}`;
+    const span = (new Date(dayKey(new Date(last))).getTime() - new Date(dayKey(new Date(e.starts_at))).getTime()) / (24 * HOUR);
+    const join = span < 2 ? " e " : " a ";
+    return { day, detail: `${formatWeekday(e.starts_at)}${join}${formatWeekday(last)}${suffix}`.replace(/\./g, "") };
+  }
+  const time = e.time_tbd ? "" : ` · ${formatTime(e.starts_at)}`;
+  return { day: clean(formatShortDate(e.starts_at)), detail: `${formatWeekday(e.starts_at).replace(".", "")}${time}${suffix}` };
 }

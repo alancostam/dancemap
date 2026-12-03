@@ -17,7 +17,7 @@ export const copy = {
   },
   home: {
     featured: "Nossas escolhas",
-    allEvents: "Agenda",
+    allEvents: "Próximas datas",
     seeEvent: "Ver evento",
     buy: "Ingressos",
   },
@@ -229,6 +229,8 @@ export const copy = {
     change: "trocar",
     chooseState: "Escolha seu estado",
     titleUnknown: "Perto de você",
+    prompt: "Quer ver primeiro o que acontece perto?",
+    useLocation: "Usar minha localização",
     nearMe: "Perto de mim",
     locating: "Localizando…",
     denied: "Não foi possível usar a sua localização.",

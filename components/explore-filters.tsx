@@ -26,13 +26,14 @@ export function ExploreFilters({
     startTransition(() => router.push(href, { scroll: false }));
   };
 
+  // Datas como texto (ativa em negrito e sublinhada), sem pílulas: menos cara de painel.
   const chip = (active: boolean) =>
-    `shrink-0 border px-3 py-1.5 text-sm transition-colors ${
-      active ? "border-black bg-black text-white" : "border-transparent bg-black/[0.06] text-black hover:border-black"
+    `shrink-0 border-b-2 py-1 text-sm transition-colors ${
+      active ? "border-black font-bold text-black" : "border-transparent text-black/60 hover:text-black"
     }`;
 
   const select =
-    "w-full appearance-none border border-transparent bg-black/[0.06] py-1.5 pl-3 pr-8 text-sm text-black hover:border-black focus:border-black focus:outline-none";
+    "w-full appearance-none border-b border-black bg-transparent py-1 pl-0 pr-6 text-sm text-black focus:outline-none md:min-w-48";
 
   return (
     <div
@@ -42,7 +43,7 @@ export function ExploreFilters({
       className={`flex min-w-0 flex-col gap-2 md:flex-row md:items-center ${pending ? "opacity-70" : ""}`}
     >
       <div
-        className="no-scrollbar -mx-4 flex min-w-0 gap-1.5 overflow-x-auto px-4 md:mx-0 md:flex-1 md:px-0"
+        className="no-scrollbar -mx-4 flex min-w-0 gap-5 overflow-x-auto px-4 md:mx-0 md:flex-1 md:px-0"
         role="radiogroup"
         aria-label={copy.filters.date}
       >
@@ -114,7 +115,7 @@ function Caret() {
     <svg
       aria-hidden="true"
       viewBox="0 0 10 6"
-      className="pointer-events-none absolute right-3 top-1/2 h-1.5 w-2.5 -translate-y-1/2"
+      className="pointer-events-none absolute right-0.5 top-1/2 h-1.5 w-2.5 -translate-y-1/2"
     >
       <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
     </svg>
