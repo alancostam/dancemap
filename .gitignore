@@ -42,3 +42,6 @@ next-env.d.ts
 
 # gerado por scripts/copy-maplibre-worker.mjs
 /public/maplibre/
+
+# prints de verificação soltos na raiz
+/*.png
