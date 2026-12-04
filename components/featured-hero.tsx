@@ -149,7 +149,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
                 <Link href={eventPath(e.slug)} tabIndex={-1} aria-hidden="true">
                   <EventArt event={e} size="card" bare />
                 </Link>
-                <div className="flex flex-col justify-center gap-1.5">
+                <div className="flex flex-col justify-start gap-1.5">
                   <Meta e={e} />
                   <HighlightTag e={e} onGreen className="mb-1.5 mt-2.5" />
                   <h3 className="text-xl font-bold uppercase leading-[0.95] tracking-tight xl:text-2xl">
