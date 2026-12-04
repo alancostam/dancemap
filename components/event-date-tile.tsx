@@ -14,8 +14,8 @@ export function EventDateTile({
   const [day, month] = formatShortDate(startsAt).split(" ");
   const box = {
     md: "h-24 w-20 p-2.5",
-    card: "aspect-[4/5] w-full p-4",
-    lg: "aspect-[4/5] w-full p-6",
+    card: "aspect-[3/4] w-full p-4",
+    lg: "aspect-[3/4] w-full p-6",
   }[size];
   const dayCls = { md: "text-3xl", card: "text-7xl", lg: "text-8xl" }[size];
   return (

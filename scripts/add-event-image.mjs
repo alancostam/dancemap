@@ -1,7 +1,7 @@
 // Converte a arte de um evento para public/eventos/<slug>.webp.
 // Uso: node scripts/add-event-image.mjs <imagem> <slug> [--crop x,y,largura,altura] [--pb]
 // O recorte (em pixels da imagem original) serve para extrair só a arte de um print.
-// --pb: para quando não há flyer (foto do headliner ou do local): recorta em 4:5
+// --pb: para quando não há flyer (foto do headliner ou do local): recorta em 3:4
 // (centrado no ponto de interesse) e aplica P&B claro, no padrão do site.
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -22,8 +22,8 @@ if (crop) {
   img = img.extract({ left, top, width, height });
 }
 if (pb) {
-  // 4:5 e P&B claro: cinzas suaves, sem preto chapado (contraste baixo, tudo puxado para o branco).
-  img = sharp(await img.resize(1200, 1500, { fit: "cover", position: sharp.strategy.attention }).toBuffer())
+  // 3:4 e P&B claro: cinzas suaves, sem preto chapado (contraste baixo, tudo puxado para o branco).
+  img = sharp(await img.resize(1200, 1600, { fit: "cover", position: sharp.strategy.attention }).toBuffer())
     .grayscale()
     .linear(0.62, 255 * 0.36);
 }

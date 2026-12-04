@@ -12,7 +12,7 @@ export function EventArt({
   /** Sem fundo de preenchimento atrás da arte (ex.: sobre o verde do topo). */
   bare?: boolean;
   event: DanceEvent;
-  /** md: miniatura; card: capa de card (4:5); lg: arte da página do evento. */
+  /** md: miniatura; card: capa de card (3:4); lg: arte da página do evento. */
   size?: "md" | "card" | "lg";
   priority?: boolean;
 }) {
@@ -39,7 +39,7 @@ export function EventArt({
         height={750}
         sizes="(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 100vw"
         // Arte inteira, encostada no canto superior esquerdo: alinha com títulos e textos.
-        className={`aspect-[4/5] w-full object-contain object-left-top ${bare ? "" : "bg-black/[0.04]"}`}
+        className={`aspect-[3/4] w-full object-contain object-left-top ${bare ? "" : "bg-black/[0.04]"}`}
       />
     );
   return (

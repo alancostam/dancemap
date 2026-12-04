@@ -55,7 +55,7 @@ export function EventList({
               <EventArt event={e} size="card" />
             )}
           </Link>
-          {/* Data como âncora: dia grande em verde, complemento pequeno (alinhada na fileira, artes 4:5). */}
+          {/* Data como âncora: dia grande em verde, complemento pequeno (alinhada na fileira, artes 3:4). */}
           <DateLine e={e} />
           {e.highlight && (
             <div className="pt-5">
