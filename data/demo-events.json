@@ -77,7 +77,7 @@
       "id": "evt-0002",
       "slug": "so-track-boa-festival-2027-sao-paulo-2027-05-28",
       "title": "Só Track Boa Festival 2027",
-      "description": "O Só Track Boa é uma marca de festas e festival de música eletrônica nascida em São Paulo, conhecida por line-ups de house e techno com artistas nacionais e internacionais. A 11ª edição do festival acontece em São Paulo nos dias 28 e 29 de maio de 2027, com Boris Brejcha, Argy e KI/KI entre as atrações anunciadas. A pré-venda exigiu inscrição prévia pelo link da organização e começou em 5 de outubro; a Ingresse é a ticketeria oficial.",
+      "description": "O Só Track Boa é uma marca de festas e festival de música eletrônica nascida em São Paulo, conhecida por line-ups de house e techno com artistas nacionais e internacionais. A 11ª edição do festival acontece em São Paulo nos dias 28 e 29 de maio de 2027. Entre as atrações anunciadas estão Joseph Capriati, Boris Brejcha, em sua última turnê de festivais antes de deixar os palcos, e um set em trio de Adam Beyer, Joris Voorn e Vintage Culture. Klangkuenstler estreia no festival, no palco NSD. A Ingresse é a ticketeria oficial.",
       "starts_at": "2027-05-28T03:00:00Z",
       "ends_at": "2027-05-30T02:59:00Z",
       "time_tbd": true,
@@ -100,8 +100,18 @@
         }
       ],
       "lineup": [
+        "Joseph Capriati",
         "Boris Brejcha",
+        "Adam Beyer B2B Joris Voorn B2B Vintage Culture",
         "Argy",
+        "I Hate Models",
+        "ANNA",
+        "Maceo Plex",
+        "Jimi Jules",
+        "WhoMadeWho",
+        "Layton Giordani",
+        "BLOND:ISH",
+        "Klangkuenstler",
         "KI/KI"
       ],
       "organizers": [
@@ -134,7 +144,7 @@
       "ticket_platform": "Ingresse",
       "image_url": "/eventos/so-track-boa-festival-2027-sao-paulo-2027-05-28.webp",
       "offers": [],
-      "source": "Post oficial de @sotrackboa e @entourage.br no Instagram (17/09/2026); primeiras atrações: Billboard Brasil; KI/KI: anúncio oficial de @sotrackboa (dez/2026)",
+      "source": "Post oficial de @sotrackboa e @entourage.br no Instagram (17/09/2026); primeiras atrações: Billboard Brasil; KI/KI: anúncio oficial de @sotrackboa (dez/2026); line-up completo informado pelo usuário com base nos anúncios oficiais (04/12/2026)",
       "status": "published",
       "is_demo": false,
       "description_ai": true,
