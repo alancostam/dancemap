@@ -58,12 +58,12 @@ export function EventList({
           {/* Data como âncora: dia grande em verde, complemento pequeno (alinhada na fileira, artes 4:5). */}
           <DateLine e={e} />
           {e.highlight && (
-            <div className="pt-4">
+            <div className="pt-5">
               <HighlightTag e={e} />
             </div>
           )}
           <Title
-            className={`${e.highlight ? "pt-2.5" : "pt-4"} text-2xl font-bold uppercase leading-[0.95] tracking-tight`}
+            className={`${e.highlight ? "pt-2" : "pt-4"} text-2xl font-bold uppercase leading-[0.95] tracking-tight`}
           >
             <Link href={eventPath(e.slug)} className="hover:underline">
               {e.title}

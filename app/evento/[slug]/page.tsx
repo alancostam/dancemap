@@ -107,8 +107,8 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
               </Suspense>
             </div>
           </div>
-          <div className="flex flex-col items-start gap-3">
-            <HighlightTag e={e} />
+          <div className="flex flex-col items-start gap-2.5">
+            <HighlightTag e={e} className="mt-2" />
             <h1 className="max-w-5xl text-[clamp(2.25rem,10vw,5.5rem)] font-bold uppercase leading-[0.88] tracking-tight">
               {e.title}
             </h1>

@@ -99,7 +99,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
               </Link>
               <div className="flex flex-col gap-1.5 pt-3">
                 <Meta e={e} />
-                <HighlightTag e={e} onGreen />
+                <HighlightTag e={e} onGreen className="mt-2.5" />
                 <h3 className="text-2xl font-bold uppercase leading-[0.95] tracking-tight">
                   <Link href={eventPath(e.slug)} className="hover:underline">
                     {e.title}
@@ -126,7 +126,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
             </Link>
             <div className="flex flex-col justify-end gap-3">
               <Meta e={main} big />
-              <HighlightTag e={main} onGreen />
+              <HighlightTag e={main} onGreen className="-mb-1 mt-2" />
               <h3 className="text-5xl font-bold uppercase leading-[0.9] tracking-tight">
                 <Link href={eventPath(main.slug)} className="hover:underline">
                   {main.title}
@@ -151,7 +151,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
                 </Link>
                 <div className="flex flex-col justify-center gap-1.5">
                   <Meta e={e} />
-                  <HighlightTag e={e} onGreen />
+                  <HighlightTag e={e} onGreen className="mt-2.5" />
                   <h3 className="text-xl font-bold uppercase leading-[0.95] tracking-tight xl:text-2xl">
                     <Link href={eventPath(e.slug)} className="hover:underline">
                       {e.title}
