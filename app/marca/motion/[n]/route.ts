@@ -357,11 +357,12 @@ boot(render, SECONDS);
 
 /** 3 · Slogan explosivo na mesma grade: palavra a palavra em tela cheia, depois empilhado nas margens. */
 const M3 = String.raw`
-const SECONDS = 9.4;
+const INTRO = 2.3; // cena de abertura: pixels grandes interagindo, antes da frase
+const SECONDS = 9.1 + INTRO;
 const M = 90, ROW = 270;
 const WORDS = (() => { const w = D.slogan.split(" "); const out = []; for (let i = 0; i < w.length; i++) { if (w[i].length <= 1 && w[i + 1]) { out.push(w[i] + " " + w[i + 1]); i++; } else out.push(w[i]); } return out; })();
 const PAIRS = [[C.sage, C.green], [C.black, C.white], [C.white, C.black], [C.green, C.sage]];
-const SLOT = 0.75, START = 0.3;
+const SLOT = 0.75, START = INTRO;
 const r = rng(5);
 function rule(y, k, col, d = 12) { const n = Math.round((W - 2 * M + d) / (2 * d)); const m = Math.round(k * n); ctx.fillStyle = col; for (let i = 0; i < m; i++) ctx.fillRect(M + i * 2 * d, y - d / 2, d, d); }
 // Métricas reais da tinta (sem as sobras laterais da fonte), para encostar nas margens.
@@ -405,15 +406,62 @@ function text(t, size, x, yBase, col, scale = 1, cx = W / 2, cy = H / 2) {
 // Estilhaços: quadrados de 30/60/90 em posições da grade de 30, voam em passos.
 const SHARDS = WORDS.map(() => Array.from({ length: 12 }, () => ({ a: r() * Math.PI * 2, d: 6 + Math.floor(r() * 10), s: 30 * (1 + Math.floor(r() * 3)) })));
 
+// --- Abertura: grade de 12×15 módulos de 90 px.
+const GC = W / M, GR = H / M;
+const ri = rng(21);
+// Cobras em degrau (como o traço do símbolo): 2 casas num sentido, 1 no outro.
+function snakePath(x, y, a, b, n) { const pts = []; for (let i = 0; i < n; i++) { pts.push([x, y]); if (i % 3 === 2) { x += b[0]; y += b[1]; } else { x += a[0]; y += a[1]; } } return pts; }
+const SNAKES = [
+  { pts: snakePath(-1, 11, [1, 0], [0, -1], 40), head: C.white, body: C.sage, t0: 0.15 },
+  { pts: snakePath(GC, 3, [-1, 0], [0, 1], 40), head: C.sage, body: C.black, t0: 0.35 },
+  { pts: snakePath(3, GR, [0, -1], [1, 0], 40), head: C.white, body: C.black, t0: 0.55 },
+];
+const SPEED = 0.065, LEN = 6;
+// Campo de módulos ao fundo: trocam de tom e alguns saltam uma casa.
+const FIELD = Array.from({ length: 34 }, () => ({ x: Math.floor(ri() * GC), y: Math.floor(ri() * GR), k: ri() < 0.6 ? 0 : 1, d: ri(), h: ri() }));
+// Preenchimento final: todas as casas viram sálvia, do centro para fora com ruído.
+const FILL = [];
+for (let y = 0; y < GR; y++) for (let x = 0; x < GC; x++) FILL.push({ x, y, o: Math.hypot(x - GC / 2 + 0.5, y - GR / 2 + 0.5) / 9.5 + ri() * 0.35 });
+
+function intro(t) {
+  ctx.fillStyle = C.green; ctx.fillRect(0, 0, W, H);
+  for (const c of FIELD) {
+    if (t < 0.1 + c.d * 0.5) continue;
+    const ph = Math.floor((t + c.d * 3) / 0.24) % 4;
+    const k = ph === 3 ? 1 - c.k : c.k;
+    let dx = 0; if (c.h > 0.75 && Math.floor((t + c.d) / 0.36) % 2) dx = c.h > 0.88 ? 1 : -1;
+    ctx.fillStyle = k ? "rgba(0,0,0,0.34)" : "rgba(0,0,0,0.16)"; // só preto com transparência
+    ctx.fillRect((c.x + dx) * M, c.y * M, M, M);
+  }
+  // Cobras: onde duas se cruzam, a casa pisca em branco.
+  const occ = new Map();
+  for (const sn of SNAKES) {
+    if (t < sn.t0) continue;
+    const head = Math.floor((t - sn.t0) / SPEED);
+    for (let i = LEN - 1; i >= 0; i--) {
+      const idx = head - i; if (idx < 0 || idx >= sn.pts.length) continue;
+      const [x, y] = sn.pts[idx]; const key = x + "," + y;
+      occ.set(key, (occ.get(key) || 0) + 1);
+      ctx.fillStyle = i === 0 ? sn.head : sn.body;
+      ctx.fillRect(x * M, y * M, M, M);
+    }
+  }
+  for (const [key, n] of occ) if (n > 1 && Math.floor(t / 0.06) % 2) { const [x, y] = key.split(",").map(Number); ctx.fillStyle = C.white; ctx.fillRect(x * M, y * M, M, M); }
+  // Preenche a tela de sálvia casa a casa (vira o fundo do "NOSSO").
+  ctx.fillStyle = C.sage;
+  for (const c of FILL) if (t >= 1.45 + c.o * 0.75) ctx.fillRect(c.x * M, c.y * M, M, M);
+}
+
 function render(t) {
   ctx.fillStyle = C.green; ctx.fillRect(0, 0, W, H);
+  if (t < START) { intro(t); return; }
   const END = START + WORDS.length * SLOT;
 
   if (t >= START && t < END) {
     const i = Math.min(WORDS.length - 1, Math.floor((t - START) / SLOT));
     const f = t - START - i * SLOT;
     const [bg, fg] = PAIRS[i % PAIRS.length];
-    ctx.fillStyle = i > 0 ? PAIRS[(i - 1) % PAIRS.length][0] : C.green; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = i > 0 ? PAIRS[(i - 1) % PAIRS.length][0] : C.sage; ctx.fillRect(0, 0, W, H);
     // plano novo entra faixa a faixa (5 × 270)
     const rows = Math.round(stepq(clamp(f / 0.2), 5) * 5);
     ctx.fillStyle = bg;
