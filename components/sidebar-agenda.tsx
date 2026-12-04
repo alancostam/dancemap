@@ -2,12 +2,13 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { copy } from "@/lib/copy";
 import { getEvents } from "@/lib/data";
-import { agendaListHref } from "@/lib/filters";
+import { agendaListHref, exploreHref } from "@/lib/filters";
+import { UF_NAMES, stateFocus } from "@/lib/ufs";
 import { CountUp } from "./count-up";
 
 /**
  * Resumo vivo da agenda na barra lateral do desktop: quantos eventos há nos
- * próximos 7 dias e as cidades com eventos, cada uma levando ao filtro.
+ * próximos 7 dias e os estados com eventos, cada um levando ao mapa do estado.
  */
 export async function SidebarAgenda() {
   await connection();
@@ -15,13 +16,12 @@ export async function SidebarAgenda() {
   const [upcoming, week] = await Promise.all([getEvents({}, now), getEvents({ data: "7-dias" }, now)]);
   if (upcoming.length === 0) return null;
 
-  const counts = new Map<string, { name: string; uf: string; n: number }>();
-  for (const e of upcoming) {
-    const c = counts.get(e.city.slug) ?? { name: e.city.name, uf: e.city.uf, n: 0 };
-    c.n += 1;
-    counts.set(e.city.slug, c);
-  }
-  const cities = [...counts.entries()].sort((a, b) => b[1].n - a[1].n || a[1].name.localeCompare(b[1].name, "pt-BR")).slice(0, 8);
+  const counts = new Map<string, number>();
+  for (const e of upcoming) counts.set(e.city.uf, (counts.get(e.city.uf) ?? 0) + 1);
+  const states = [...counts.entries()]
+    .map(([uf, n]) => ({ uf, n, name: UF_NAMES[uf] ?? uf }))
+    .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, "pt-BR"))
+    .slice(0, 8);
 
   return (
     <div className="flex flex-col gap-6">
@@ -34,13 +34,13 @@ export async function SidebarAgenda() {
         </Link>
       )}
       <div className="flex flex-col gap-2">
-        <p className="text-[11px] uppercase tracking-wider text-black/60">{copy.sidebar.cities}</p>
+        <p className="text-[11px] uppercase tracking-wider text-black/60">{copy.sidebar.states}</p>
         <ul className="flex flex-col">
-          {cities.map(([slug, c]) => (
-            <li key={slug} className="border-t border-dotted border-black last:border-b">
-              <Link href={agendaListHref({ cidade: slug })} className="flex items-baseline justify-between gap-2 py-1.5 text-sm hover:underline">
-                <span className="truncate">{c.name} · {c.uf}</span>
-                <span className="tabular-nums text-black/60">{c.n}</span>
+          {states.map((s) => (
+            <li key={s.uf} className="border-t border-dotted border-black last:border-b">
+              <Link href={exploreHref({ foco: stateFocus(s.uf) })} className="flex items-baseline justify-between gap-2 py-1.5 text-sm hover:underline">
+                <span className="truncate">{s.name}</span>
+                <span className="tabular-nums text-black/60">{s.n}</span>
               </Link>
             </li>
           ))}

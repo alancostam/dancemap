@@ -94,8 +94,8 @@ export function PixelField({
               key={i}
               x={c.x}
               y={c.y}
-              width={1}
-              height={1}
+              width={1.06}
+              height={1.06}
               className={hops ? "pf-hop" : "pf-wave"}
               style={{
                 fill: c.c,
@@ -114,8 +114,9 @@ export function PixelField({
             key={i}
             x={c.x}
             y={c.y}
-            width={1}
-            height={1}
+            // Leve sobreposição: sem ela, o arredondamento da tela deixa frestas finas entre vizinhos.
+            width={1.06}
+            height={1.06}
             fill={c.c}
             className={animated ? "pixel-blink" : undefined}
             style={animated ? { animationDelay: `${c.d}ms` } : undefined}
@@ -196,8 +197,8 @@ export function PixelSnake({
           key={i}
           x={x}
           y={y}
-          width={1}
-          height={1}
+          width={1.06}
+          height={1.06}
           className="pf-trail"
           style={{
             fill: COLOR[body],
