@@ -257,24 +257,29 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
                     </Link>
                   </span>
                 </p>
-                <div className="relative mt-3 h-56 overflow-hidden">
-                  <MiniMap
-                    lat={e.venue.lat}
-                    lng={e.venue.lng}
-                    approximate={approximate}
-                  />
-                </div>
-                <p className="mt-2 flex flex-wrap justify-between gap-2 text-xs text-black/60">
-                  <span>
-                    {approximate ? copy.event.approximateLocation : null}
-                  </span>
-                  <Link
-                    href={exploreHref({ evento: e.slug })}
-                    className="text-black underline underline-offset-4"
-                  >
-                    {copy.event.openInMap}
-                  </Link>
-                </p>
+                {/* Sem local divulgado, o ponto seria só o centro da cidade: não mostra o mini mapa. */}
+                {e.venue.name && (
+                  <>
+                    <div className="relative mt-3 h-56 overflow-hidden">
+                      <MiniMap
+                        lat={e.venue.lat}
+                        lng={e.venue.lng}
+                        approximate={approximate}
+                      />
+                    </div>
+                    <p className="mt-2 flex flex-wrap justify-between gap-2 text-xs text-black/60">
+                      <span>
+                        {approximate ? copy.event.approximateLocation : null}
+                      </span>
+                      <Link
+                        href={exploreHref({ evento: e.slug })}
+                        className="text-black underline underline-offset-4"
+                      >
+                        {copy.event.openInMap}
+                      </Link>
+                    </p>
+                  </>
+                )}
               </Row>
               <Row label={copy.event.organizer}>
                 <ul className="flex flex-col gap-2">

@@ -887,6 +887,52 @@
       "status": "published",
       "is_demo": false,
       "stars": 4
+    },
+    {
+      "id": "evt-0014",
+      "slug": "time-warp-sao-paulo-2027-09-24",
+      "title": "Time Warp São Paulo 2027",
+      "description": "O Time Warp nasceu em 1994 em Mannheim, na Alemanha, e se tornou um dos festivais de techno mais tradicionais do mundo. É conhecido pela produção de luz e som e por reunir nomes centrais do techno e do house em sets longos, com várias pistas. A marca levou o festival a outros países, e São Paulo recebe a edição brasileira. Em 2027, o Time Warp São Paulo acontece em dois dias, 24 e 25 de setembro.",
+      "description_ai": true,
+      "starts_at": "2027-09-24T03:00:00Z",
+      "ends_at": "2027-09-26T02:59:00Z",
+      "time_tbd": true,
+      "city": {
+        "slug": "sao-paulo",
+        "name": "São Paulo",
+        "uf": "SP"
+      },
+      "venue": {
+        "name": null,
+        "address": null,
+        "lat": -23.5505,
+        "lng": -46.6333,
+        "geo_precision": "approximate"
+      },
+      "genres": [
+        {
+          "slug": "techno",
+          "name": "Techno"
+        }
+      ],
+      "lineup": [],
+      "organizers": [
+        {
+          "slug": "time-warp",
+          "name": "Time Warp",
+          "links": []
+        }
+      ],
+      "is_free": false,
+      "price_min": null,
+      "currency": "BRL",
+      "ticket_url": null,
+      "image_url": "/eventos/time-warp-sao-paulo-2027-09-24.webp",
+      "offers": [],
+      "source": "Save the date oficial do Time Warp São Paulo (04/12/2026); descrição complementada por IA",
+      "status": "published",
+      "is_demo": false,
+      "stars": 5
     }
   ]
 }
