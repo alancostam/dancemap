@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OrganizerLine } from "./organizer-seal";
 import { ViewTransition } from "react";
 import { copy } from "@/lib/copy";
 import { dateStamp, genresLine } from "@/lib/event-format";
@@ -79,6 +80,7 @@ export function EventList({
           <div className="pt-2.5">
             <EventPlace event={e} />
           </div>
+          <OrganizerLine organizers={e.organizers} className="pt-2" />
           {(formatEventPrice(e) || e.offers.length > 0) && (
             <div className="mt-auto flex flex-col gap-1 pt-3 text-sm">
               {formatEventPrice(e) && <span>{formatEventPrice(e)}</span>}

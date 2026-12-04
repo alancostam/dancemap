@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OrganizerSeal } from "@/components/organizer-seal";
 import { Rule } from "@/components/brand-graphics";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,7 +23,7 @@ import { formatShortDate } from "@/lib/dates";
 import { dateStamp, formatWhenLong, placeLine } from "@/lib/event-format";
 import { exploreHref } from "@/lib/filters";
 import { formatEventPrice } from "@/lib/money";
-import { cityPath, eventPath, genrePath, organizerPath } from "@/lib/site";
+import { cityPath, eventPath, genrePath } from "@/lib/site";
 
 export async function generateStaticParams() {
   return (await getEventSlugs()).map((slug) => ({ slug }));
@@ -288,12 +289,7 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
                       key={o.slug}
                       className="flex flex-wrap items-baseline gap-x-4 gap-y-1"
                     >
-                      <Link
-                        href={organizerPath(o.slug)}
-                        className="text-lg underline underline-offset-4 hover:no-underline"
-                      >
-                        {o.name}
-                      </Link>
+                      <OrganizerSeal slug={o.slug} name={o.name} />
                       {o.links?.map((l) => (
                         <a
                           key={l.url}

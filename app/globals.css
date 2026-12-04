@@ -141,3 +141,20 @@ h3 {
   .logo-draw-text, .dm-stagger > ul > li, .br-light, .br-pop, .dm-map-in { animation: none; opacity: 1; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Selo do organizador: rastro de pixel e régua que se completa no hover. */
+.org-seal-px { opacity: 0; transition: opacity 0s; }
+.org-seal:hover .org-seal-px-2, .org-seal:focus-visible .org-seal-px-2 { opacity: 1; transition-delay: 60ms; }
+.org-seal:hover .org-seal-px-1, .org-seal:focus-visible .org-seal-px-1 { opacity: 1; transition-delay: 120ms; }
+.org-seal-name {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  padding-bottom: 2px;
+  transition: background-size 220ms steps(6);
+}
+.org-seal:hover .org-seal-name, .org-seal:focus-visible .org-seal-name { background-size: 100% 1px; }
+@media (prefers-reduced-motion: reduce) {
+  .org-seal-px, .org-seal-name { transition: none !important; }
+}

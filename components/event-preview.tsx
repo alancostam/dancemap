@@ -2,7 +2,8 @@ import Link from "next/link";
 import { copy } from "@/lib/copy";
 import { cityLine, dateStamp, genresLine } from "@/lib/event-format";
 import { formatEventPrice } from "@/lib/money";
-import { eventPath, organizerPath } from "@/lib/site";
+import { eventPath } from "@/lib/site";
+import { OrganizerSeal } from "./organizer-seal";
 import type { DanceEvent } from "@/lib/types";
 import { DemoBadge } from "./demo-badge";
 import { EventArt } from "./event-art";
@@ -130,9 +131,7 @@ export function EventPreview({
             {e.organizers.map((o, i) => (
               <span key={o.slug}>
                 {i > 0 && " e "}
-                <Link href={organizerPath(o.slug)} className="underline underline-offset-4 hover:no-underline">
-                  {o.name}
-                </Link>
+                <OrganizerSeal slug={o.slug} name={o.name} />
               </span>
             ))}
           </dd>
