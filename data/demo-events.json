@@ -72,7 +72,7 @@
       "status": "published",
       "is_demo": false,
       "featured": 3,
-      "stars": 3
+      "stars": 4
     },
     {
       "id": "evt-0002",
@@ -405,7 +405,7 @@
       "is_demo": false,
       "description_ai": true,
       "min_age": 18,
-      "stars": 4
+      "stars": 3
     },
     {
       "id": "evt-0007",
@@ -467,7 +467,7 @@
       "is_demo": false,
       "description_ai": false,
       "min_age": null,
-      "stars": 4
+      "stars": 2
     }
   ]
 }
