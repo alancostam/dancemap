@@ -4,6 +4,9 @@
  */
 import demo from "@/data/demo-events.json";
 import { dayKey, presetRange } from "./dates";
+import { dateStamp } from "./event-format";
+import type { SearchEvent } from "./search";
+import { normalizeText } from "./text";
 import type { City, DanceEvent, EventFilters, Genre, Organizer } from "./types";
 
 /** Regra editorial: descrição curta e objetiva. */
@@ -56,16 +59,13 @@ for (const e of allEvents) {
 const byName = (a: { name: string }, b: { name: string }) =>
   a.name.localeCompare(b.name, "pt-BR");
 
-/** Eventos que ainda não terminaram, com os filtros aplicados. */
-/** Minúsculas e sem acentos, para busca textual. */
-export function normalizeText(s: string): string {
-  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-}
+export { normalizeText };
 
 export function hasActiveOffer(e: DanceEvent, nowIso: string): boolean {
   return e.offers.some((o) => o.valid_until > nowIso);
 }
 
+/** Eventos que ainda não terminaram, com os filtros aplicados. */
 export async function getEvents(
   filters: EventFilters = {},
   now: Date = new Date(),
@@ -125,6 +125,26 @@ export async function getSearchSuggestions(): Promise<{
       ),
     ),
   };
+}
+
+/** Índice da busca do site: eventos futuros, com o que se procura (título, cidade, local, atrações, organizadores). */
+export async function getSearchIndex(now: Date = new Date()): Promise<SearchEvent[]> {
+  const events = rankByScore(await getEvents({}, now), now);
+  return events.map((e) => {
+    const { day, detail } = dateStamp(e, now);
+    return {
+      slug: e.slug,
+      title: e.title,
+      day,
+      detail,
+      city: e.city.name,
+      uf: e.city.uf,
+      venue: e.venue.name,
+      lineup: e.lineup,
+      organizers: e.organizers.map((o) => ({ slug: o.slug, name: o.name })),
+      image_url: e.image_url,
+    };
+  });
 }
 
 export async function getGenres(): Promise<Genre[]> {

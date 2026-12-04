@@ -5,7 +5,9 @@ import { Rule, RuleVertical } from "./brand-graphics";
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
 import { NotOnMap } from "./not-on-map";
+import { SearchIcon } from "./search-icon";
 import { SidebarAgenda } from "./sidebar-agenda";
+import { SidebarSearch } from "./sidebar-search";
 import { SiteNav } from "./site-nav";
 
 /** Barra superior do celular (no desktop, a navegação fica na barra lateral). */
@@ -16,7 +18,16 @@ export function SiteHeader() {
         <Link href="/" aria-label={`${copy.brand.name}, página inicial`} className="text-green">
           <Logo className="h-10 w-auto" draw="logo-draw-mobile" />
         </Link>
-        <MobileNav />
+        <div className="flex items-center gap-1">
+          <Link
+            href="/busca"
+            aria-label={copy.search.label}
+            className="flex h-10 w-10 items-center justify-center"
+          >
+            <SearchIcon />
+          </Link>
+          <MobileNav />
+        </div>
       </div>
       <div className="px-4">
         <Rule />
@@ -36,6 +47,7 @@ export function SiteSidebar() {
       <div className="border-t border-dotted border-black pt-3">
         <SiteNav />
       </div>
+      <SidebarSearch />
       <NotOnMap>
         <div className="pt-6">
           <Suspense fallback={null}>
