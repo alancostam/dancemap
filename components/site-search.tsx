@@ -71,7 +71,7 @@ export function SiteSearch({
                     <button
                       type="button"
                       onClick={() => setQuery(s)}
-                      className="rounded-full bg-black/[0.06] px-4 py-2 text-sm hover:bg-black/[0.12]"
+                      className="bg-black/[0.06] px-3 py-2 text-sm hover:bg-black hover:text-white"
                     >
                       {s}
                     </button>
