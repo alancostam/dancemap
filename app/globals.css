@@ -126,6 +126,12 @@ h3 {
 @keyframes br-pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
 .br-pop { transform-box: fill-box; transform-origin: center; animation: br-pop 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
 
+/* Brasil em pixel: onda que se espalha do toque/mouse e corrente lenta nos estados sem eventos. */
+@keyframes br-ripple { 0% { opacity: 0; } 12%, 34% { opacity: var(--o, 1); } 35%, 100% { opacity: 0; } }
+.br-ripple { opacity: 0; animation: br-ripple 1.5s steps(1, end) both; }
+@keyframes br-drift { 0%, 84%, 100% { fill: var(--c); } 88%, 92% { fill: rgba(0, 0, 0, 0.17); } }
+.br-drift { animation: br-drift 11s steps(1, end) infinite; }
+
 /* Mapa real entra logo depois do zoom do Brasil em pixel. */
 @keyframes dm-map-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
 .dm-map-in { animation: dm-map-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -139,5 +145,7 @@ h3 {
   .pf-trail { animation: none; fill-opacity: 1; }
   .logo-draw-stroke { animation: none; stroke-dashoffset: 0; }
   .logo-draw-text, .dm-stagger > ul > li, .br-light, .br-pop, .dm-map-in { animation: none; opacity: 1; }
+  .br-drift { animation: none; }
+  .br-ripple { display: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

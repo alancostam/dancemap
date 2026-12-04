@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore, type PointerEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
 import { BRAZIL_GRID } from "@/lib/brazil-grid";
 import { BRAND } from "@/lib/brand";
 import { copy } from "@/lib/copy";
@@ -40,6 +40,11 @@ cells.forEach((line, y) =>
 );
 
 const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZa";
+
+/** Todas as células de terra (para a onda de pixels). */
+const LAND: [number, number][] = [];
+cells.forEach((line, y) => [...line].forEach((ch, x) => ch !== "." && !isolated.has(`${x}-${y}`) && LAND.push([x, y])));
+const RIPPLE_R = 9; // raio da onda, em células
 const ufAt = (x: number, y: number) => {
   const ch = cells[y]?.[x];
   return ch && ch !== "." ? ufs[ALPHA.indexOf(ch)] : null;
@@ -152,6 +157,25 @@ export function PixelBrazil({
   onSelectState: (uf: string) => void;
 }) {
   const [hover, setHover] = useState<string | null>(null);
+  // Ondas de pixel: nascem onde o dedo toca (celular) ou por onde o mouse passa (desktop).
+  const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
+  const last = useRef({ x: -99, y: -99, t: 0, id: 0 });
+  const svgRef = useRef<SVGSVGElement>(null);
+  const spawn = (e: PointerEvent<SVGSVGElement>, force: boolean) => {
+    const svg = svgRef.current;
+    const m = svg?.getScreenCTM();
+    if (!svg || !m || zoom) return;
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    const now = performance.now();
+    const L = last.current;
+    if (!force && (now - L.t < 900 || Math.hypot(pt.x - L.x, pt.y - L.y) < 4)) return;
+    if (!onLand(pt.x, pt.y) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = ++L.id;
+    Object.assign(L, { x: pt.x, y: pt.y, t: now });
+    setRipples((r) => [...r.slice(-1), { id, x: Math.floor(pt.x), y: Math.floor(pt.y) }]);
+    window.setTimeout(() => setRipples((r) => r.filter((q) => q.id !== id)), 2800);
+  };
+
   // Zoom de saída: o país amplia em degraus até o ponto escolhido antes de abrir o mapa real.
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
   const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -193,6 +217,9 @@ export function PixelBrazil({
           role="img"
           aria-label={copy.map.pixelLabel}
           shapeRendering="crispEdges"
+          ref={svgRef}
+          onPointerMove={(e) => e.pointerType === "mouse" && spawn(e, false)}
+          onPointerDown={(e) => e.pointerType !== "mouse" && spawn(e, true)}
           // Tocar em qualquer ponto de um estado com eventos abre o mapa dele.
           onClick={(e) => {
             const uf = (e.target as Element).getAttribute("data-uf");
@@ -224,7 +251,7 @@ export function PixelBrazil({
                   fill={activeUfs.has(uf) ? BRAND.sage : INACTIVE[UF_TONE[uf] % INACTIVE.length]}
                   data-uf={activeUfs.has(uf) ? uf : undefined}
                   // Estados com eventos acendem em sálvia numa varredura de oeste para leste.
-                  className={activeUfs.has(uf) ? "br-light cursor-pointer" : undefined}
+                  className={activeUfs.has(uf) ? "br-light cursor-pointer" : "br-drift"}
                   style={
                     activeUfs.has(uf)
                       ? {
@@ -232,12 +259,37 @@ export function PixelBrazil({
                           ["--to" as string]: BRAND.sage,
                           animationDelay: `${120 + x * 14 + ((x * 7 + y * 13) % 5) * 20}ms`,
                         }
-                      : undefined
+                      : {
+                          // Estados sem eventos: corrente lenta e sutil atravessando o país (oeste → leste).
+                          ["--c" as string]: INACTIVE[UF_TONE[uf] % INACTIVE.length],
+                          animationDelay: `${-((cols - x) * 0.12 + y * 0.05)}s`,
+                        }
                   }
                 />
               );
             }),
           )}
+          {/* Onda: anéis de módulos verdes que se acendem em degrau a partir do ponto e somem. */}
+          {ripples.map((r) => (
+            <g key={r.id} pointerEvents="none">
+              {LAND.map(([x, y]) => {
+                const d = Math.round(Math.hypot(x - r.x, y - r.y));
+                if (d > RIPPLE_R) return null;
+                return (
+                  <rect
+                    key={`${x}-${y}`}
+                    x={x + 0.1}
+                    y={y + 0.1}
+                    width={0.8}
+                    height={0.8}
+                    fill={BRAND.green}
+                    className="br-ripple"
+                    style={{ animationDelay: `${d * 110}ms`, ["--o" as string]: String(1 - d / (RIPPLE_R + 2)) }}
+                  />
+                );
+              })}
+            </g>
+          ))}
           <path d={BORDERS} fill="none" stroke={BRAND.white} strokeWidth={0.35} strokeLinecap="square" />
           <path d={BORDERS} fill="none" stroke="rgba(0,0,0,0.55)" strokeWidth={0.12} strokeLinecap="square" />
           {blocks.map((b, i) => {
