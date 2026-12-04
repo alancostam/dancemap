@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
 import { BRAZIL_GRID } from "@/lib/brazil-grid";
 import { BRAND } from "@/lib/brand";
 import { copy } from "@/lib/copy";
@@ -41,10 +41,10 @@ cells.forEach((line, y) =>
 
 const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZa";
 
-/** Todas as células de terra (para a onda de pixels). */
+/** Todas as células de terra (para a bola de escurecimento do mouse). */
 const LAND: [number, number][] = [];
 cells.forEach((line, y) => [...line].forEach((ch, x) => ch !== "." && !isolated.has(`${x}-${y}`) && LAND.push([x, y])));
-const RIPPLE_R = 9; // raio da onda, em células
+const SPOT_R = 6; // raio da bola de escurecimento, em células
 const ufAt = (x: number, y: number) => {
   const ch = cells[y]?.[x];
   return ch && ch !== "." ? ufs[ALPHA.indexOf(ch)] : null;
@@ -157,23 +157,37 @@ export function PixelBrazil({
   onSelectState: (uf: string) => void;
 }) {
   const [hover, setHover] = useState<string | null>(null);
-  // Ondas de pixel: nascem onde o dedo toca (celular) ou por onde o mouse passa (desktop).
-  const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
-  const last = useRef({ x: -99, y: -99, t: 0, id: 0 });
+  // Desktop: uma bola de leve escurecimento acompanha o mouse, com atraso suave.
   const svgRef = useRef<SVGSVGElement>(null);
-  const spawn = (e: PointerEvent<SVGSVGElement>, force: boolean) => {
-    const svg = svgRef.current;
-    const m = svg?.getScreenCTM();
-    if (!svg || !m || zoom) return;
+  const target = useRef<{ x: number; y: number } | null>(null);
+  const [spot, setSpot] = useState<{ x: number; y: number; on: boolean } | null>(null);
+  const pos = useRef<{ x: number; y: number } | null>(null);
+  const raf = useRef(0);
+  // Aproxima a bola do mouse aos poucos (6% da distância por quadro) e para quando chega.
+  const follow = () => {
+    const t = target.current;
+    const p = pos.current;
+    if (!t) {
+      raf.current = 0;
+      setSpot((cur) => cur && { ...cur, on: false });
+      return;
+    }
+    const next = p ? { x: p.x + (t.x - p.x) * 0.06, y: p.y + (t.y - p.y) * 0.06 } : t;
+    pos.current = next;
+    setSpot({ ...next, on: true });
+    raf.current = Math.hypot(t.x - next.x, t.y - next.y) > 0.02 ? requestAnimationFrame(follow) : 0;
+  };
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  const onMove = (e: PointerEvent<SVGSVGElement>) => {
+    if (e.pointerType !== "mouse" || zoom || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const m = svgRef.current?.getScreenCTM();
+    if (!m) return;
     const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
-    const now = performance.now();
-    const L = last.current;
-    if (!force && (now - L.t < 900 || Math.hypot(pt.x - L.x, pt.y - L.y) < 4)) return;
-    if (!onLand(pt.x, pt.y) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = ++L.id;
-    Object.assign(L, { x: pt.x, y: pt.y, t: now });
-    setRipples((r) => [...r.slice(-1), { id, x: Math.floor(pt.x), y: Math.floor(pt.y) }]);
-    window.setTimeout(() => setRipples((r) => r.filter((q) => q.id !== id)), 2800);
+    target.current = { x: pt.x, y: pt.y };
+    if (!raf.current) raf.current = requestAnimationFrame(follow);
+  };
+  const onLeave = () => {
+    target.current = null;
   };
 
   // Zoom de saída: o país amplia em degraus até o ponto escolhido antes de abrir o mapa real.
@@ -218,8 +232,8 @@ export function PixelBrazil({
           aria-label={copy.map.pixelLabel}
           shapeRendering="crispEdges"
           ref={svgRef}
-          onPointerMove={(e) => e.pointerType === "mouse" && spawn(e, false)}
-          onPointerDown={(e) => e.pointerType !== "mouse" && spawn(e, true)}
+          onPointerMove={onMove}
+          onPointerLeave={onLeave}
           // Tocar em qualquer ponto de um estado com eventos abre o mapa dele.
           onClick={(e) => {
             const uf = (e.target as Element).getAttribute("data-uf");
@@ -251,7 +265,7 @@ export function PixelBrazil({
                   fill={activeUfs.has(uf) ? BRAND.sage : INACTIVE[UF_TONE[uf] % INACTIVE.length]}
                   data-uf={activeUfs.has(uf) ? uf : undefined}
                   // Estados com eventos acendem em sálvia numa varredura de oeste para leste.
-                  className={activeUfs.has(uf) ? "br-light cursor-pointer" : "br-drift"}
+                  className={activeUfs.has(uf) ? "br-light cursor-pointer" : undefined}
                   style={
                     activeUfs.has(uf)
                       ? {
@@ -259,22 +273,18 @@ export function PixelBrazil({
                           ["--to" as string]: BRAND.sage,
                           animationDelay: `${120 + x * 14 + ((x * 7 + y * 13) % 5) * 20}ms`,
                         }
-                      : {
-                          // Estados sem eventos: corrente lenta e sutil atravessando o país (oeste → leste).
-                          ["--c" as string]: INACTIVE[UF_TONE[uf] % INACTIVE.length],
-                          animationDelay: `${-((cols - x) * 0.12 + y * 0.05)}s`,
-                        }
+                      : undefined
                   }
                 />
               );
             }),
           )}
-          {/* Onda: anéis de módulos verdes que se acendem em degrau a partir do ponto e somem. */}
-          {ripples.map((r) => (
-            <g key={r.id} pointerEvents="none">
+          {/* Bola de escurecimento: preto com transparência, mais forte no centro e suave nas bordas. */}
+          {spot && (
+            <g pointerEvents="none" style={{ opacity: spot.on ? 1 : 0, transition: "opacity 600ms ease" }}>
               {LAND.map(([x, y]) => {
-                const d = Math.round(Math.hypot(x - r.x, y - r.y));
-                if (d > RIPPLE_R) return null;
+                const d = Math.hypot(x + 0.5 - spot.x, y + 0.5 - spot.y);
+                if (d > SPOT_R) return null;
                 return (
                   <rect
                     key={`${x}-${y}`}
@@ -282,14 +292,13 @@ export function PixelBrazil({
                     y={y + 0.1}
                     width={0.8}
                     height={0.8}
-                    fill={BRAND.green}
-                    className="br-ripple"
-                    style={{ animationDelay: `${d * 110}ms`, ["--o" as string]: String(1 - d / (RIPPLE_R + 2)) }}
+                    fill="#000"
+                    fillOpacity={0.34 * Math.pow(1 - d / SPOT_R, 0.9)}
                   />
                 );
               })}
             </g>
-          ))}
+          )}
           <path d={BORDERS} fill="none" stroke={BRAND.white} strokeWidth={0.35} strokeLinecap="square" />
           <path d={BORDERS} fill="none" stroke="rgba(0,0,0,0.55)" strokeWidth={0.12} strokeLinecap="square" />
           {blocks.map((b, i) => {
