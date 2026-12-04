@@ -112,9 +112,9 @@ p.body{font-size:26px;line-height:1.38}
 <section class="slide green">
   <div class="meta"><span>Dance Map · Parceiros</span><span>00</span></div>
   <div style="flex:1;display:flex;align-items:flex-end">
-    <h2 style="font-size:148px;line-height:.98;color:var(--sage);max-width:1500px">Quem sai não procura um ingresso. Procura para onde ir.</h2>
+    <h2 style="font-size:148px;line-height:1.06;color:var(--sage);max-width:1500px">Quem sai não procura um ingresso. Procura para onde ir.</h2>
   </div>
-  <div class="px" data-px="6x4" style="right:96px;top:150px;width:240px;height:160px"></div>
+  <div class="px" data-px="12x4" data-shape="field" style="right:96px;top:150px;width:480px;height:160px"></div>
 </section>
 
 <!-- 5 O MAPA -->
@@ -181,7 +181,7 @@ p.body{font-size:26px;line-height:1.38}
 <section class="slide">
   <div class="meta"><span>Dance Map · Parceiros</span><span>00</span></div>
   <div style="flex:1;display:flex;align-items:flex-end">
-    <h2 style="font-size:200px;line-height:.98;max-width:1700px">A cena eletrônica do Brasil num mapa só.</h2>
+    <h2 style="font-size:184px;line-height:1.08;max-width:1700px;color:var(--green)">A cena<br>eletrônica do<br>Brasil num<br>mapa só.</h2>
   </div>
 </section>
 
@@ -224,9 +224,9 @@ p.body{font-size:26px;line-height:1.38}
   <div style="padding-top:64px;display:flex;flex-direction:column;gap:36px;flex:1">
     <div class="kicker">Como funciona a parceria</div>
     <h2>Simples para o produtor.</h2>
-    <p class="lead" style="max-width:1100px">O evento entra na Dance Map sem custo e sem mudar nada na forma de vender.</p>
+    <p class="lead" style="max-width:1100px">O evento entra na Dance Map sem custo, sem trabalho extra e sem mudar nada na forma de vender.</p>
     <div class="cols" style="grid-template-columns:repeat(4,1fr);gap:48px;margin-top:auto;flex:none">
-      <div><div class="num">01</div><h3 style="margin-top:28px;border-top:2px dotted var(--rule);padding-top:24px">Envio</h3><p class="body muted" style="margin-top:14px">O produtor manda a arte, as informações e o link de venda.</p></div>
+      <div><div class="num">01</div><h3 style="margin-top:28px;border-top:2px dotted var(--rule);padding-top:24px">Identificação</h3><p class="body muted" style="margin-top:14px">Identificamos o evento e reunimos as informações. O produtor não precisa enviar nada.</p></div>
       <div><div class="num">02</div><h3 style="margin-top:28px;border-top:2px dotted var(--rule);padding-top:24px">Publicação</h3><p class="body muted" style="margin-top:14px">Subimos o evento no site e no mapa com o nosso link comissionado.</p></div>
       <div><div class="num">03</div><h3 style="margin-top:28px;border-top:2px dotted var(--rule);padding-top:24px">Descoberta</h3><p class="body muted" style="margin-top:14px">O público encontra o evento pela Dance Map e compra na ticketeira oficial.</p></div>
       <div><div class="num">04</div><h3 style="margin-top:28px;border-top:2px dotted var(--rule);padding-top:24px">Comissão</h3><p class="body muted" style="margin-top:14px">A Dance Map recebe um percentual das vendas feitas pelo seu link.</p></div>
@@ -249,7 +249,7 @@ p.body{font-size:26px;line-height:1.38}
       <li><b>Percentual sob medida</b><span>A comissão é definida projeto a projeto.</span></li>
     </ul>
   </div>
-  <div class="px" data-px="9x6" style="left:96px;bottom:80px;width:378px;height:252px"></div>
+  <div class="px" data-px="6x6" data-shape="loop" style="left:96px;bottom:80px;width:240px;height:240px"></div>
 </section>
 
 <!-- 11 DESTAQUE PARA PARCEIROS -->
@@ -290,15 +290,17 @@ p.body{font-size:26px;line-height:1.38}
 <script>
 // Numeração das páginas
 document.querySelectorAll('.slide').forEach((s,k)=>{if(k===0)return;const m=s.querySelector('.meta span:last-child');if(m)m.textContent=String(k+1).padStart(2,'0');});
-// Módulos de pixel: degraus em sálvia (como o traço do símbolo), com alguns módulos brancos.
+// Módulos de pixel: cada lâmina usa uma forma diferente (degrau, campo, contorno).
 document.querySelectorAll('[data-px]').forEach(el=>{
-  const [c,r]=el.dataset.px.split('x').map(Number);
+  const [c,r]=el.dataset.px.split('x').map(Number);const shape=el.dataset.shape||'stairs';
   el.style.gridTemplateColumns=`repeat(${c},1fr)`;el.style.gridTemplateRows=`repeat(${r},1fr)`;
-  const white=new Set(['2,3','5,1','7,4','8,2']);
-  for(let y=0;y<r;y++)for(let x=0;x<c;x++){const i=document.createElement('i');
-    const edge=Math.floor((c-1-x)/1.5); // escada descendo para a esquerda
-    const on=y>=edge-1 && y<=edge+1;
-    i.style.background=white.has(x+','+y)&&on?'#fff':(on?'#B8C6A1':'transparent');el.appendChild(i);}
+  let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let y=0;y<r;y++)for(let x=0;x<c;x++){const i=document.createElement('i');let col='transparent';
+    if(shape==='stairs'){const white=new Set(['2,3','5,1','7,4','8,2']);const edge=Math.floor((c-1-x)/1.5);const on=y>=edge-1&&y<=edge+1;
+      col=on?(white.has(x+','+y)?'#fff':'#B8C6A1'):'transparent';}
+    else if(shape==='field'){const v=rnd();const w=0.18+0.6*(x/(c-1));col=v<w*0.75?'#B8C6A1':(v<w*0.75+0.06?'#fff':'transparent');}
+    else if(shape==='loop'){const edge=x===0||y===0||x===c-1||y===r-1;col=edge?((x===c-1&&y===0)?'#fff':'#B8C6A1'):'transparent';}
+    i.style.background=col;el.appendChild(i);}
 });
 </script>
 </body>
