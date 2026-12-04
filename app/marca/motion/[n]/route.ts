@@ -84,8 +84,8 @@ const TS = 8;
 const TEXT = new Path2D(D.text);
 const TB = { x: 0, y: 0, w: 2560, h: 920 }; // caixa do texto no viewBox da logo (medida abaixo)
 (function measure() {
-  const o = document.createElement("canvas"); o.width = 1300; o.height = 360;
-  const g = o.getContext("2d"); g.scale(0.5, 0.5); g.fill(TEXT);
+  const o = document.createElement("canvas"); o.width = 1500; o.height = 520;
+  const g = o.getContext("2d"); g.scale(0.5, 0.5); g.fill(TEXT, "evenodd");
   const px = g.getImageData(0, 0, o.width, o.height).data;
   let x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0;
   for (let y = 0; y < o.height; y++) for (let x = 0; x < o.width; x++) if (px[(y * o.width + x) * 4 + 3] > 0) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
@@ -98,7 +98,7 @@ const TXT = [];
 (function sample() {
   const o = document.createElement("canvas"); o.width = W; o.height = H;
   const g = o.getContext("2d");
-  g.setTransform(TK, 0, 0, TK, TX - TB.x * TK, TY - TB.y * TK); g.fill(TEXT);
+  g.setTransform(TK, 0, 0, TK, TX - TB.x * TK, TY - TB.y * TK); g.fill(TEXT, "evenodd");
   const px = g.getImageData(0, 0, W, H).data;
   for (let y = TY; y < TY + TH; y += TS) for (let x = TX; x < TX + TW; x += TS) {
     const cx = Math.round(x + TS / 2), cy = Math.round(y + TS / 2);
@@ -155,7 +155,7 @@ function render(t) {
   const vecIn = t < T_PIX, vecOut = t >= T_VEC + 0.4;
   if (vecIn || vecOut) {
     ctx.save(); ctx.setTransform(TK, 0, 0, TK, TX - TB.x * TK, TY - TB.y * TK);
-    ctx.fillStyle = C.sage; ctx.fill(TEXT); ctx.restore();
+    ctx.fillStyle = C.sage; ctx.fill(TEXT, "evenodd"); ctx.restore();
     return;
   }
 
