@@ -34,9 +34,9 @@ export function EventList({
             </Link>
           </Title>
           {e.lineup.length > 0 && (
-            <p className="pt-2 text-sm leading-snug">
+            <p className="pt-2 text-sm font-bold uppercase leading-snug tracking-wide text-sage">
               {e.lineup.slice(0, 3).join(", ")}
-              {e.lineup.length > 3 && <span className="text-black/60">{` ${copy.event.lineupMore(e.lineup.length - 3)}`}</span>}
+              {e.lineup.length > 3 && ` ${copy.event.lineupMore(e.lineup.length - 3)}`}
             </p>
           )}
           <div className="pt-2.5">

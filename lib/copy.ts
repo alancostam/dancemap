@@ -227,7 +227,7 @@ export const copy = {
   },
   sidebar: {
     week: (n: number) => (n === 1 ? "evento nos próximos 7 dias" : "eventos nos próximos 7 dias"),
-    cities: "Cidades",
+    states: "Estados",
   },
   nearby: {
     title: (state: string) => `Perto de você · ${state}`,

@@ -4,6 +4,7 @@ import { copy } from "@/lib/copy";
 import { Rule, RuleVertical } from "./brand-graphics";
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
+import { NotOnMap } from "./not-on-map";
 import { SidebarAgenda } from "./sidebar-agenda";
 import { SiteNav } from "./site-nav";
 
@@ -35,11 +36,13 @@ export function SiteSidebar() {
       <div className="border-t border-dotted border-black pt-3">
         <SiteNav />
       </div>
-      <div className="pt-6">
-        <Suspense fallback={null}>
-          <SidebarAgenda />
-        </Suspense>
-      </div>
+      <NotOnMap>
+        <div className="pt-6">
+          <Suspense fallback={null}>
+            <SidebarAgenda />
+          </Suspense>
+        </div>
+      </NotOnMap>
       {/* Slogan no pé da barra lateral. */}
       <p className="mt-auto text-base leading-snug">{copy.brand.tagline}</p>
     </aside>
