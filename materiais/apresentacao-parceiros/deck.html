@@ -249,7 +249,7 @@ p.body{font-size:26px;line-height:1.38}
       <li><b>Percentual sob medida</b><span>A comissão é definida projeto a projeto.</span></li>
     </ul>
   </div>
-  <div class="px" data-px="6x6" data-shape="loop" style="left:96px;bottom:80px;width:240px;height:240px"></div>
+  <div class="px" data-px="8x5" data-shape="check" style="left:96px;bottom:80px;width:320px;height:200px"></div>
 </section>
 
 <!-- 11 DESTAQUE PARA PARCEIROS -->
@@ -299,6 +299,7 @@ document.querySelectorAll('[data-px]').forEach(el=>{
     if(shape==='stairs'){const white=new Set(['2,3','5,1','7,4','8,2']);const edge=Math.floor((c-1-x)/1.5);const on=y>=edge-1&&y<=edge+1;
       col=on?(white.has(x+','+y)?'#fff':'#B8C6A1'):'transparent';}
     else if(shape==='field'){const v=rnd();const w=0.18+0.6*(x/(c-1));col=v<w*0.75?'#B8C6A1':(v<w*0.75+0.06?'#fff':'transparent');}
+    else if(shape==='check'){const pts=new Set(['0,2','1,2','1,3','2,3','2,4','3,4','3,3','4,3','4,2','5,2','5,1','6,1','6,0','7,0']);col=pts.has(x+','+y)?(x===7&&y===0?'#fff':'#B8C6A1'):'transparent';}
     else if(shape==='loop'){const edge=x===0||y===0||x===c-1||y===r-1;col=edge?((x===c-1&&y===0)?'#fff':'#B8C6A1'):'transparent';}
     i.style.background=col;el.appendChild(i);}
 });
