@@ -1,0 +1,18 @@
+import type { DanceEvent } from "@/lib/types";
+
+/**
+ * Mini tag de destaque, ao lado da data. Uso raro e editorial (campo `highlight`).
+ * Sobre o branco: bloco verde com texto branco. Sobre o verde: bloco branco com texto verde.
+ */
+export function HighlightTag({ e, onGreen = false }: { e: DanceEvent; onGreen?: boolean }) {
+  if (!e.highlight) return null;
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center whitespace-nowrap px-1.5 py-1 text-[10px] font-bold uppercase leading-none tracking-wider ${
+        onGreen ? "bg-white text-green" : "bg-green text-white"
+      }`}
+    >
+      {e.highlight}
+    </span>
+  );
+}

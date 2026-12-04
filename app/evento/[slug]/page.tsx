@@ -3,6 +3,7 @@ import { Rule } from "@/components/brand-graphics";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, ViewTransition } from "react";
+import { HighlightTag } from "@/components/highlight-tag";
 import { DemoBadge } from "@/components/demo-badge";
 import { EventArt } from "@/components/event-art";
 import { EventJsonLd } from "@/components/event-json-ld";
@@ -82,7 +83,10 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
           <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
             {/* Data como âncora, no mesmo padrão dos cards: dia grande em verde, complemento pequeno. */}
             <p className="text-6xl uppercase leading-[0.8] tracking-tight text-green md:text-7xl">{stamp.day}</p>
-            <p className="pb-1 text-sm uppercase tracking-wider">{stamp.detail}</p>
+            <p className="flex items-center gap-3 pb-1 text-sm uppercase tracking-wider">
+              <HighlightTag e={e} />
+              <span>{stamp.detail}</span>
+            </p>
             <div className="flex flex-wrap items-center gap-2 pb-1">
               {e.is_demo && <DemoBadge />}
               <Suspense fallback={null}>

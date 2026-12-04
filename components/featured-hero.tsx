@@ -5,6 +5,7 @@ import { formatEventPrice } from "@/lib/money";
 import { eventPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
 import { DemoBadge } from "./demo-badge";
+import { HighlightTag } from "./highlight-tag";
 import { EventArt } from "./event-art";
 import { CarouselPixels } from "./carousel-pixels";
 import { EventPlace } from "./event-place";
@@ -15,6 +16,7 @@ function Meta({ e, big = false }: { e: DanceEvent; big?: boolean }) {
   return (
     <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sage">
       <span className={`${big ? "text-5xl" : "text-3xl"} uppercase leading-[0.85] tracking-tight`}>{day}</span>
+      <HighlightTag e={e} onGreen />
       <span className="text-xs font-medium uppercase tracking-wider">{detail}</span>
       {genresLine(e) && <span className="text-xs font-medium uppercase tracking-wider">{genresLine(e)}</span>}
     </p>

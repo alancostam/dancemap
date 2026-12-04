@@ -75,6 +75,8 @@ export type DanceEvent = {
   source?: string;
   /** Destaque da página inicial, escolhido à mão: 1 (o grande) a 4 (ordem no topo). */
   featured?: number;
+  /** Mini tag de destaque ao lado da data (ex.: "Headliner raro"). Uso raro; até 20 caracteres. */
+  highlight?: string;
   /** Relevância editorial interna, 1 a 5 (nunca aparece no site). Sem nota, conta como 3. */
   stars?: number;
   status: "published" | "pending" | "cancelled";

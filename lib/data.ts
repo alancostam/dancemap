@@ -38,8 +38,14 @@ export function rankByScore(events: DanceEvent[], now: Date = new Date()): Dance
   return [...events].sort((a, b) => eventScore(b, now) - eventScore(a, now) || a.starts_at.localeCompare(b.starts_at));
 }
 
-// Falha o build se algum evento violar o limite da descrição.
+/** Mini tags de destaque: curtas, para caber ao lado da data. */
+export const HIGHLIGHT_MAX_LENGTH = 20;
+
+// Falha o build se algum evento violar o limite da descrição ou da mini tag.
 for (const e of allEvents) {
+  if (e.highlight && e.highlight.length > HIGHLIGHT_MAX_LENGTH) {
+    throw new Error(`Evento ${e.id}: mini tag "${e.highlight}" passa de ${HIGHLIGHT_MAX_LENGTH} caracteres.`);
+  }
   if (e.description.length > DESCRIPTION_MAX_LENGTH) {
     throw new Error(
       `Evento ${e.id}: descrição com ${e.description.length} caracteres (máximo ${DESCRIPTION_MAX_LENGTH}).`,

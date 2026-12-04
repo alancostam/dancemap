@@ -72,7 +72,8 @@
       "status": "published",
       "is_demo": false,
       "featured": 3,
-      "stars": 4
+      "stars": 4,
+      "highlight": "Headliner raro"
     },
     {
       "id": "evt-0002",
@@ -150,7 +151,8 @@
       "is_demo": false,
       "description_ai": true,
       "featured": 1,
-      "stars": 5
+      "stars": 5,
+      "highlight": "On fire"
     },
     {
       "id": "evt-0003",
@@ -245,7 +247,8 @@
       "is_demo": false,
       "schedule_note": "Sexta: 22h às 4h. Sábado: 13h às 22h30, com after das 21h às 6h.",
       "featured": 2,
-      "stars": 5
+      "stars": 5,
+      "highlight": "Line histórico"
     },
     {
       "id": "evt-0004",

@@ -6,6 +6,7 @@ import { formatEventPrice } from "@/lib/money";
 import { eventPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
 import { DemoBadge } from "./demo-badge";
+import { HighlightTag } from "./highlight-tag";
 import { EventArt } from "./event-art";
 import { OfferTag } from "./offer-tag";
 import { EventPlace } from "./event-place";
@@ -79,8 +80,9 @@ function DateLine({ e }: { e: DanceEvent }) {
     <div className="relative flex items-end justify-between gap-3 border-b border-dotted border-black pb-3 pt-6">
       {/* Hover (desktop): a régua pontilhada vira linha cheia, da esquerda para a direita. */}
       <span aria-hidden="true" className="absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-black transition-transform duration-300 ease-out group-hover/card:scale-x-100 motion-reduce:transition-none" />
-      <p className="text-5xl uppercase leading-[0.8] tracking-tight text-green">{day}</p>
+      <p className="whitespace-nowrap text-5xl uppercase leading-[0.8] tracking-tight text-green">{day}</p>
       <p className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-right text-xs uppercase tracking-wider">
+        <HighlightTag e={e} />
         <span>{detail}</span>
         {genres && <span className="text-black/60">{genres}</span>}
         {e.is_demo && <DemoBadge />}
