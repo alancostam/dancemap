@@ -471,6 +471,279 @@
       "description_ai": false,
       "min_age": null,
       "stars": 2
+    },
+    {
+      "id": "evt-0008",
+      "slug": "surreal-park-5-years-camboriu-2026-12-27",
+      "title": "Surreal Park 5 Years",
+      "description": "O Surreal Park, em Camboriú, comemora cinco anos com o Surreal High Five, uma noite em três palcos. Além do Ritual, o palco principal, o Nomad recebe a label brasileira Ágape e o Bells fica com a croata Balance, dedicada ao progressive house. O line-up reúne Adam Ten b2b Mita Gami, CamelPhat, James Zabiela, Patrice Bäumel, Ranger Trucco, Ratier e Toman, ao lado de Anønimat, Diogo Accioly b2b Sheldon, Leticia Stempi, Pacs, Perote, Sarah Stenzel e Tonaco. Entrada só para maiores de 18 anos.",
+      "starts_at": "2026-12-28T01:00:00Z",
+      "ends_at": "2026-12-28T09:00:00Z",
+      "end_tbd": true,
+      "min_age": 18,
+      "genres": [
+        {
+          "slug": "house",
+          "name": "House"
+        },
+        {
+          "slug": "progressive-house",
+          "name": "Progressive House"
+        },
+        {
+          "slug": "techno",
+          "name": "Techno"
+        }
+      ],
+      "lineup": [
+        "Adam Ten b2b Mita Gami",
+        "CamelPhat",
+        "James Zabiela",
+        "Patrice Bäumel",
+        "Ranger Trucco",
+        "Ratier",
+        "Toman",
+        "Anønimat",
+        "Diogo Accioly b2b Sheldon",
+        "Leticia Stempi",
+        "Pacs",
+        "Perote",
+        "Sarah Stenzel",
+        "Tonaco"
+      ],
+      "ticket_url": "https://www.ingresse.com/27-dez-surreal-park-5-years-festival/",
+      "ticket_platform": "Ingresse",
+      "image_url": "/eventos/surreal-park-5-years-camboriu-2026-12-27.webp",
+      "source": "Post oficial de @surreal.park no Instagram (30/11/2026); horário, endereço e classificação: página oficial na Ingresse",
+      "stars": 4,
+      "city": {
+        "slug": "camboriu",
+        "name": "Camboriú",
+        "uf": "SC"
+      },
+      "venue": {
+        "name": "Surreal Park",
+        "address": "Av. João da Costa, 3051 – Rio do Meio",
+        "lat": -27.0248864,
+        "lng": -48.6805902,
+        "geo_precision": "approximate"
+      },
+      "organizers": [
+        {
+          "slug": "surreal-park",
+          "name": "Surreal Park",
+          "links": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/surreal.park/"
+            }
+          ]
+        }
+      ],
+      "is_free": false,
+      "price_min": null,
+      "currency": "BRL",
+      "offers": [],
+      "status": "published",
+      "is_demo": false
+    },
+    {
+      "id": "evt-0009",
+      "slug": "surreal-new-years-eve-camboriu-2026-12-31",
+      "title": "Surreal New Year's Eve",
+      "description": "O Réveillon do Surreal Park, em Camboriú, reúne 17 atrações nacionais e internacionais em três palcos, com programação que vai do house ao indie dance, da virada até o amanhecer de 2027. Estão no line-up CJ Jeff, Philou, Ratier b2b Gromma, Sweely, Yamagucci e Zac, além de Brume DJs, Cour T., Discotecaio, Dix, Drunky Daniels, Jame C, Laura Solar, Mari Gripa, Solare e Waltervelt.",
+      "starts_at": "2026-12-31T03:00:00Z",
+      "ends_at": "2027-01-01T02:59:00Z",
+      "time_tbd": true,
+      "genres": [
+        {
+          "slug": "house",
+          "name": "House"
+        },
+        {
+          "slug": "indie-dance",
+          "name": "Indie Dance"
+        }
+      ],
+      "lineup": [
+        "CJ Jeff",
+        "Philou",
+        "Ratier b2b Gromma",
+        "Sweely",
+        "Yamagucci",
+        "Zac",
+        "Brume DJs",
+        "Cour T.",
+        "Discotecaio",
+        "Dix",
+        "Drunky Daniels",
+        "Jame C",
+        "Laura Solar",
+        "Mari Gripa",
+        "Solare",
+        "Waltervelt"
+      ],
+      "ticket_url": null,
+      "ticket_platform": "Ingresse",
+      "image_url": null,
+      "source": "Post oficial de @surreal.park no Instagram (26/11/2026)",
+      "stars": 4,
+      "city": {
+        "slug": "camboriu",
+        "name": "Camboriú",
+        "uf": "SC"
+      },
+      "venue": {
+        "name": "Surreal Park",
+        "address": "Av. João da Costa, 3051 – Rio do Meio",
+        "lat": -27.0248864,
+        "lng": -48.6805902,
+        "geo_precision": "approximate"
+      },
+      "organizers": [
+        {
+          "slug": "surreal-park",
+          "name": "Surreal Park",
+          "links": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/surreal.park/"
+            }
+          ]
+        }
+      ],
+      "is_free": false,
+      "price_min": null,
+      "currency": "BRL",
+      "offers": [],
+      "status": "published",
+      "is_demo": false
+    },
+    {
+      "id": "evt-0010",
+      "slug": "carnaval-dream-team-festival-surreal-camboriu-2027-02-07",
+      "title": "Carnaval Dream Team Festival",
+      "description": "No domingo de Carnaval, o Surreal Park, em Camboriú, monta o Carnaval Dream Team Festival: 20 artistas em cinco palcos, cada um com uma linha própria. O Ritual, maior palco, fica com house, deep house e tech house; o Bells, com techno; o Nomad, com progressive house; o Raw Room, com minimal; e a Church, com house num formato mais intimista. O clube anuncia os nomes aos poucos, com estreias e reencontros, e quem se cadastra pelo link do perfil @surreal.park recebe cada anúncio e o acesso à pré-venda primeiro.",
+      "starts_at": "2027-02-07T03:00:00Z",
+      "ends_at": "2027-02-08T02:59:00Z",
+      "time_tbd": true,
+      "genres": [
+        {
+          "slug": "house",
+          "name": "House"
+        },
+        {
+          "slug": "tech-house",
+          "name": "Tech House"
+        },
+        {
+          "slug": "deep-house",
+          "name": "Deep House"
+        },
+        {
+          "slug": "progressive-house",
+          "name": "Progressive House"
+        },
+        {
+          "slug": "minimal",
+          "name": "Minimal"
+        },
+        {
+          "slug": "techno",
+          "name": "Techno"
+        }
+      ],
+      "lineup": [],
+      "ticket_url": null,
+      "image_url": null,
+      "source": "Post oficial de @surreal.park no Instagram (03/12/2026)",
+      "stars": 5,
+      "highlight": "👀",
+      "city": {
+        "slug": "camboriu",
+        "name": "Camboriú",
+        "uf": "SC"
+      },
+      "venue": {
+        "name": "Surreal Park",
+        "address": "Av. João da Costa, 3051 – Rio do Meio",
+        "lat": -27.0248864,
+        "lng": -48.6805902,
+        "geo_precision": "approximate"
+      },
+      "organizers": [
+        {
+          "slug": "surreal-park",
+          "name": "Surreal Park",
+          "links": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/surreal.park/"
+            }
+          ]
+        }
+      ],
+      "is_free": false,
+      "price_min": null,
+      "currency": "BRL",
+      "offers": [],
+      "status": "published",
+      "is_demo": false
+    },
+    {
+      "id": "evt-0011",
+      "slug": "ritual-indira-paganotto-surreal-camboriu-2027-01-08",
+      "title": "Ritual com Indira Paganotto",
+      "description": "O Ritual, palco principal do Surreal Park, em Camboriú, recebe na sexta-feira a DJ e produtora espanhola Indira Paganotto, conhecida pelo techno com influência de psytrance e à frente da label ARTCORE. Ela divide a noite com HNGT, e o clube anuncia mais nomes para o line-up. A data faz parte da temporada Surreal Here We Dance, verão 26/27. Entrada só para maiores de 18 anos.",
+      "starts_at": "2027-01-09T01:00:00Z",
+      "ends_at": "2027-01-09T09:00:00Z",
+      "genres": [
+        {
+          "slug": "techno",
+          "name": "Techno"
+        }
+      ],
+      "lineup": [
+        "Indira Paganotto",
+        "HNGT"
+      ],
+      "ticket_url": "https://www.ingresse.com/08-jan-surreal-park-ritual/",
+      "ticket_platform": "Ingresse",
+      "image_url": null,
+      "source": "Post oficial de @surreal.park no Instagram (dezembro de 2026); horário e classificação: página oficial na Ingresse",
+      "stars": 4,
+      "city": {
+        "slug": "camboriu",
+        "name": "Camboriú",
+        "uf": "SC"
+      },
+      "venue": {
+        "name": "Surreal Park",
+        "address": "Av. João da Costa, 3051 – Rio do Meio",
+        "lat": -27.0248864,
+        "lng": -48.6805902,
+        "geo_precision": "approximate"
+      },
+      "organizers": [
+        {
+          "slug": "surreal-park",
+          "name": "Surreal Park",
+          "links": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/surreal.park/"
+            }
+          ]
+        }
+      ],
+      "is_free": false,
+      "price_min": null,
+      "currency": "BRL",
+      "offers": [],
+      "status": "published",
+      "is_demo": false,
+      "end_tbd": true,
+      "min_age": 18
     }
   ]
 }

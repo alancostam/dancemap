@@ -14,9 +14,14 @@ export function HighlightTag({
   className?: string;
 }) {
   if (!e.highlight) return null;
+  // Tag só de emoji (ex.: "👀"): emoji maior, mesma altura do box com texto (17px).
+  const emojiOnly = !/[\p{L}\p{N}]/u.test(e.highlight);
+  const size = emojiOnly
+    ? "h-[17px] px-[4px] text-[11px]"
+    : "pb-[3px] pl-[6px] pr-[5.5px] pt-[5px] text-[9px] font-bold uppercase tracking-wider";
   return (
     <span
-      className={`inline-flex shrink-0 items-center self-start whitespace-nowrap pb-[3px] pl-[6px] pr-[5.5px] pt-[5px] text-[9px] font-bold uppercase leading-none tracking-wider ${
+      className={`inline-flex shrink-0 items-center self-start whitespace-nowrap leading-none ${size} ${
         onGreen ? "bg-white text-green" : "bg-green text-sage"
       } ${className}`}
     >
