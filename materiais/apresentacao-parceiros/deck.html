@@ -36,6 +36,8 @@ p.body{font-size:26px;line-height:1.38}
 .px{position:absolute;display:grid}
 .px i{display:block;transform:scale(1.06)}
 .logo{display:block}
+.rows li{height:150px}
+.rows li span{display:block}
 .nums li{padding:16px 0 18px}.nums .num{font-size:92px}
 .browser{position:absolute;background:#fff;border:1.5px solid rgba(0,0,0,.85);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
 .browser::before{content:"";display:block;height:34px;border-bottom:1.5px solid rgba(0,0,0,.15);background:radial-gradient(circle at 22px 17px,rgba(0,0,0,.25) 5px,transparent 6px),radial-gradient(circle at 42px 17px,rgba(0,0,0,.25) 5px,transparent 6px),radial-gradient(circle at 62px 17px,rgba(0,0,0,.25) 5px,transparent 6px)}
@@ -110,6 +112,15 @@ p.body{font-size:26px;line-height:1.38}
   </div>
 </section>
 
+<!-- FRASE 1 -->
+<section class="slide green">
+  <div class="meta"><span>Dance Map · Parceiros</span><span>00</span></div>
+  <div style="flex:1;display:flex;align-items:flex-end">
+    <h2 style="font-size:148px;line-height:.98;color:var(--sage);max-width:1500px">Quem sai não procura um ingresso. Procura para onde ir.</h2>
+  </div>
+  <div class="px" data-px="6x4" style="right:96px;top:150px;width:240px;height:160px"></div>
+</section>
+
 <!-- 5 O MAPA -->
 <section class="slide">
   <div class="meta"><span>Dance Map · Parceiros</span><span>05</span></div>
@@ -170,6 +181,14 @@ p.body{font-size:26px;line-height:1.38}
   </div>
 </section>
 
+<!-- FRASE 2 -->
+<section class="slide">
+  <div class="meta"><span>Dance Map · Parceiros</span><span>00</span></div>
+  <div style="flex:1;display:flex;align-items:flex-end">
+    <h2 style="font-size:200px;line-height:.98;max-width:1700px">A cena eletrônica do Brasil num mapa só.</h2>
+  </div>
+</section>
+
 <!-- 8 COMO O PÚBLICO CHEGA -->
 <section class="slide">
   <div class="meta"><span>Dance Map · Parceiros</span><span>08</span></div>
@@ -178,25 +197,25 @@ p.body{font-size:26px;line-height:1.38}
     <h2 style="max-width:1300px;font-size:96px">Direto no celular de quem sai.</h2>
     <p class="lead" style="max-width:1100px">O foco é o relacionamento direto: canais que o público escolheu receber, sem depender de algoritmo.</p>
     <div class="cols" style="grid-template-columns:1.2fr 1fr 1fr;gap:56px;margin-top:auto;flex:none">
-      <div style="background:var(--green);color:#fff;padding:32px 40px 12px">
+      <div style="background:var(--green);color:#fff;padding:32px 40px 32px">
         <div class="kicker" style="color:var(--sage)">Foco central</div>
-        <ul class="list" style="margin-top:24px">
+        <ul class="list rows" style="margin-top:24px">
           <li style="border-color:rgba(255,255,255,.35)"><b>Grupos de WhatsApp</b><span style="color:rgba(255,255,255,.85)">A agenda da semana e os destaques, enviados para quem quer sair.</span></li>
           <li style="border-color:rgba(255,255,255,.35)"><b>E-mail</b><span style="color:rgba(255,255,255,.85)">Relacionamento recorrente com quem pediu para receber a agenda.</span></li>
         </ul>
       </div>
       <div style="padding-top:32px">
         <div class="kicker">Alcance</div>
-        <ul class="list" style="margin-top:24px">
+        <ul class="list rows" style="margin-top:24px">
           <li><b>Alataj</b><span>Audiência e reputação na cena, do mesmo grupo.</span></li>
-          <li><b>Mídia especializada</b><span>O relacionamento da BnL como assessoria de imprensa leva a Dance Map aos veículos da cena.</span></li>
+          <li><b>Mídia especializada</b><span>A relação da BnL como assessoria de imprensa com os veículos da cena.</span></li>
         </ul>
       </div>
       <div style="padding-top:32px">
         <div class="kicker">Redes e busca</div>
-        <ul class="list" style="margin-top:24px">
+        <ul class="list rows" style="margin-top:24px">
           <li><b>Redes próprias</b><span>Perfis da Dance Map e ações de guerrilha no Instagram.</span></li>
-          <li><b>Páginas por cidade</b><span>Para quem procura no Google o que fazer em São Paulo, BH, Floripa e outras cidades.</span></li>
+          <li><b>Páginas por cidade</b><span>Para quem procura no Google o que fazer em São Paulo, BH ou Floripa.</span></li>
         </ul>
       </div>
     </div>
@@ -234,25 +253,25 @@ p.body{font-size:26px;line-height:1.38}
       <li><b>Percentual sob medida</b><span>A comissão é definida projeto a projeto.</span></li>
     </ul>
   </div>
+  <div class="px" data-px="9x6" style="left:96px;bottom:80px;width:378px;height:252px"></div>
 </section>
 
-<!-- 11 PARCEIROS FUNDADORES -->
+<!-- 11 DESTAQUE PARA PARCEIROS -->
 <section class="slide">
   <div class="meta"><span>Dance Map · Parceiros</span><span>11</span></div>
-  <div class="cols" style="grid-template-columns:1fr 1fr;padding-top:64px">
+  <div class="cols" style="grid-template-columns:700px 1fr;padding-top:64px;gap:72px">
     <div style="display:flex;flex-direction:column;gap:36px">
-      <div class="kicker">Parceiros fundadores</div>
-      <h2>Quem chega primeiro, aparece mais.</h2>
-      <p class="body" style="max-width:780px">Os primeiros eventos parceiros entram com condições especiais de lançamento.</p>
+      <div class="kicker">Destaque para parceiros</div>
+      <h2 style="font-size:96px">Parceiro aparece primeiro.</h2>
+      <ul class="list" style="margin-top:auto">
+        <li><b>Espaço garantido em Nossas Escolhas</b><span>Os eventos parceiros têm lugar reservado na seção de destaques, no topo da página inicial.</span></li>
+        <li><b>Selo de destaque</b><span>Uma tag identifica os eventos parceiros em toda a navegação do site e dá relevância a eles entre os demais.</span></li>
+      </ul>
     </div>
-    <div style="padding-top:56px">
-      <div style="background:#fff;color:#000;padding:48px;border:2px solid #181818">
-        <svg style="height:80px;color:#181818;width:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="130 181 792 717" role="img" aria-label="Alataj"><g fill="currentColor"><polygon points="387,402 539,185 691,402 634,402 539,299 480,402"/><polygon points="398,431 464,431 373,589 555,589 521,648 274,648"/><polygon points="553,648 652,431 776,648 710,648 652,546 593,648"/><polygon points="258,677 503,677 469,736 289,736 199,894 134,894"/><polygon points="412,894 539,677 664,894 597,894 539,793 480,894"/><polygon points="725,677 792,677 918,894 667,894 633,836 817,836"/></g></svg>
-        <h3 style="font-size:48px;margin-top:36px">Publicações nos stories do Alataj</h3>
-        <p class="body muted" style="margin-top:18px">Os eventos dos parceiros fundadores ganham variadas publicações nos stories do Alataj.</p>
-      </div>
-      <ul class="list" style="margin-top:40px">
-        <li><b>E novos benefícios</b><span>Em desenvolvimento, apresentados aos fundadores em primeira mão.</span></li>
+    <div style="display:flex;flex-direction:column;justify-content:space-between;padding-top:56px">
+      <div class="browser" style="position:relative;width:100%"><img src="prints/escolhas-d.png"></div>
+      <ul class="list">
+        <li><b style="font-size:24px">Parceiros fundadores</b><span>Também recebem publicações nos stories do Alataj e novos benefícios, em desenvolvimento.</span></li>
       </ul>
     </div>
   </div>
@@ -273,6 +292,8 @@ p.body{font-size:26px;line-height:1.38}
 </section>
 
 <script>
+// Numeração das páginas
+document.querySelectorAll('.slide').forEach((s,k)=>{if(k===0)return;const m=s.querySelector('.meta span:last-child');if(m)m.textContent=String(k+1).padStart(2,'0');});
 // Módulos de pixel: degraus em sálvia (como o traço do símbolo), com alguns módulos brancos.
 document.querySelectorAll('[data-px]').forEach(el=>{
   const [c,r]=el.dataset.px.split('x').map(Number);
