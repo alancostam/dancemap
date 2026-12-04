@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Rule } from "@/components/brand-graphics";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import { DemoBadge } from "@/components/demo-badge";
 import { EventArt } from "@/components/event-art";
 import { EventJsonLd } from "@/components/event-json-ld";
@@ -115,7 +115,12 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
           {/* Arte e ingresso juntos; no desktop a coluna acompanha a rolagem. */}
           <div className="flex flex-col gap-5 lg:sticky lg:top-6 lg:self-start">
             <div className="flex flex-col gap-2">
-              <EventArt event={e} size="lg" priority />
+              {/* Mesmo nome do flyer no card da agenda: a arte se desloca entre as duas páginas. */}
+              <ViewTransition name={`flyer-${e.slug}`} share="flyer" default="none">
+                <div>
+                  <EventArt event={e} size="lg" priority />
+                </div>
+              </ViewTransition>
               {e.image_credit && <p className="text-[11px] uppercase tracking-wider text-black/60">{copy.event.photoCredit(e.image_credit)}</p>}
             </div>
             <section aria-label={copy.event.tickets} className="flex flex-col gap-2">
@@ -139,9 +144,10 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
                 <a
                   href={`/r/evento/${e.id}`}
                   rel="nofollow"
-                  className="mt-1 flex items-center justify-center bg-black px-5 py-3 text-xl text-white hover:bg-green"
+                  className="group mt-1 flex items-center justify-center gap-2 bg-black px-5 py-3 text-xl text-white hover:bg-green"
                 >
-                  {copy.event.buy} ↗
+                  {copy.event.buy}
+                  <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-1 motion-reduce:transition-none">↗</span>
                 </a>
               ) : e.is_demo ? (
                 <p className="text-sm text-black/60">{copy.event.noTickets}</p>

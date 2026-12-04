@@ -7,6 +7,7 @@ import { agendaListHref, hasExploreFilters, parseExploreParams } from "@/lib/fil
 import { PixelField, Rule } from "./brand-graphics";
 import { EventList } from "./event-list";
 import { ExploreFilters } from "./explore-filters";
+import { FilterTransition } from "./filter-transition";
 
 /** Agenda: a mesma barra de filtros do mapa (data, cidade, gênero) + grade de eventos em ordem de data. */
 export async function EventsFeed({
@@ -46,7 +47,9 @@ export async function EventsFeed({
         </div>
       ) : (
         // Mesmo formato do antigo modo lista: grade de cards, sem títulos por dia.
-        <EventList events={events} />
+        <FilterTransition k={`${state.data ?? ""}|${state.cidade ?? ""}|${state.genero ?? ""}`}>
+          <EventList events={events} morph />
+        </FilterTransition>
       )}
     </div>
   );

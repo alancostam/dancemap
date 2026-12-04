@@ -79,6 +79,65 @@ h3 {
 .pixel-blink {
   animation: pixel-blink 1.2s steps(2, jump-none) infinite;
 }
+
+/* ---------- Motion da marca ---------- */
+
+/* Corrente: uma faixa diagonal atravessa o campo e troca o tom de cada módulo
+   (verde ↔ sálvia) ao passar; alguns módulos saltam uma casa e voltam. */
+@keyframes pf-wave {
+  0%, 60% { fill: var(--c); fill-opacity: 1; }
+  66% { fill: var(--c2); fill-opacity: 1; }
+  72% { fill: var(--c2); fill-opacity: 0; }
+  78%, 100% { fill: var(--c); fill-opacity: 1; }
+}
+@keyframes pf-hop {
+  0%, 30% { transform: translate(0, 0); }
+  34%, 64% { transform: translate(var(--hx), var(--hy)); }
+  68%, 100% { transform: translate(0, 0); }
+}
+/* Trocas secas (steps), sem tons intermediários: só as cores da paleta. */
+.pf-wave { animation: pf-wave var(--wave, 7s) steps(1, end) infinite; }
+.pf-hop {
+  animation: pf-wave var(--wave, 7s) steps(1, end) infinite, pf-hop var(--hop, 6s) steps(1, end) infinite;
+}
+
+/* Cobra: um rastro percorre um caminho em degraus, como o traço do símbolo. */
+@keyframes pf-trail {
+  0% { fill-opacity: 0; }
+  1% { fill-opacity: 1; fill: var(--head); }
+  8%, 30% { fill: var(--c); fill-opacity: 1; }
+  31%, 100% { fill-opacity: 0; }
+}
+.pf-trail { fill-opacity: 0; animation: pf-trail var(--loop) steps(1, end) infinite; }
+
+/* Logo: o traço do símbolo se desenha uma vez; o texto entra em seguida. */
+@keyframes logo-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes logo-text { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.logo-draw-stroke { stroke-dasharray: 1; stroke-dashoffset: 1; animation: logo-draw 1s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards; }
+.logo-draw-text { opacity: 0; animation: logo-text 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.75s forwards; }
+
+/* Lista que muda com os filtros: os cards entram em sequência. */
+@keyframes dm-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.dm-stagger > ul > li { animation: dm-rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(min(var(--i, 0), 8) * 45ms); }
+
+/* Brasil em pixel: estados com eventos acendem em sequência, de oeste para leste. */
+@keyframes br-light { from { fill: var(--from); } to { fill: var(--to); } }
+.br-light { animation: br-light 0.2s steps(1, end) both; }
+@keyframes br-pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+.br-pop { transform-box: fill-box; transform-origin: center; animation: br-pop 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+
+/* Mapa real entra logo depois do zoom do Brasil em pixel. */
+@keyframes dm-map-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+.dm-map-in { animation: dm-map-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* Card → página do evento: o flyer se desloca entre as duas posições. */
+::view-transition-group(.flyer) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+::view-transition-image-pair(.flyer) { isolation: auto; }
+
 @media (prefers-reduced-motion: reduce) {
-  .pixel-blink { animation: none; }
+  .pixel-blink, .pf-wave, .pf-hop { animation: none; }
+  .pf-trail { animation: none; fill-opacity: 1; }
+  .logo-draw-stroke { animation: none; stroke-dashoffset: 0; }
+  .logo-draw-text, .dm-stagger > ul > li, .br-light, .br-pop, .dm-map-in { animation: none; opacity: 1; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

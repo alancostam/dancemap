@@ -13,7 +13,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-30 bg-white lg:hidden">
       <div className="mx-4 flex h-16 items-center justify-between gap-4">
         <Link href="/" aria-label={`${copy.brand.name}, página inicial`} className="text-green">
-          <Logo className="h-10 w-auto" />
+          <Logo className="h-10 w-auto" draw="logo-draw-mobile" />
         </Link>
         <MobileNav />
       </div>
@@ -30,7 +30,7 @@ export function SiteSidebar() {
     <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-4 py-4 pl-4 pr-6 lg:flex">
       <RuleVertical className="absolute right-0 top-0 h-full" />
       <Link href="/" aria-label={`${copy.brand.name}, página inicial`} className="block text-green">
-        <Logo className="h-auto w-full" />
+        <Logo className="h-auto w-full" draw="logo-draw-desktop" />
       </Link>
       <div className="border-t border-dotted border-black pt-3">
         <SiteNav />

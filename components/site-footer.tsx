@@ -8,7 +8,7 @@ export async function SiteFooter() {
   const demo = await hasDemoData();
   return (
     <footer className="mx-4 mt-auto flex flex-col gap-0 pb-6 pt-10 text-sm md:mx-6">
-      <PixelField cols={64} rows={6} density={0.42} fade="up" seed={11} className="h-auto w-full" />
+      <PixelField cols={64} rows={6} density={0.42} fade="up" seed={11} motion="flow" className="h-auto w-full" />
       <Rule />
       <div className="pt-4">
         <p>

@@ -6,6 +6,7 @@ import { eventPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
 import { DemoBadge } from "./demo-badge";
 import { EventArt } from "./event-art";
+import { CarouselPixels } from "./carousel-pixels";
 import { EventPlace } from "./event-place";
 
 /** Data em dois níveis sobre o verde: dia grande em sálvia, complemento pequeno. */
@@ -23,12 +24,12 @@ function Meta({ e, big = false }: { e: DanceEvent; big?: boolean }) {
 function Actions({ e }: { e: DanceEvent }) {
   return (
     <div className="flex flex-wrap gap-2 pt-1">
-      <Link href={eventPath(e.slug)} className="bg-white px-4 py-2 text-sm text-black hover:bg-sage">
-        {copy.home.seeEvent} →
+      <Link href={eventPath(e.slug)} className="group bg-white px-4 py-2 text-sm text-black hover:bg-sage">
+        {copy.home.seeEvent} <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none">→</span>
       </Link>
       {e.ticket_url && (
-        <a href={`/r/evento/${e.id}`} rel="nofollow" className="border border-white px-4 py-2 text-sm text-white hover:bg-white hover:text-black">
-          {copy.home.buy} ↗
+        <a href={`/r/evento/${e.id}`} rel="nofollow" className="group border border-white px-4 py-2 text-sm text-white hover:bg-white hover:text-black">
+          {copy.home.buy} <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none">↗</span>
         </a>
       )}
     </div>
@@ -51,7 +52,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
         </h2>
 
         {/* Celular e tablet: carrossel */}
-        <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 md:-mx-6 md:scroll-px-6 md:px-6 lg:hidden">
+        <ul id="destaques-carrossel" className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 md:-mx-6 md:scroll-px-6 md:px-6 lg:hidden">
           {events.map((e, i) => (
             <li key={e.id} className="relative w-[82%] shrink-0 snap-start sm:w-[45%]">
               <Link href={eventPath(e.slug)} tabIndex={-1} aria-hidden="true">
@@ -69,6 +70,8 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
             </li>
           ))}
         </ul>
+
+        <CarouselPixels targetId="destaques-carrossel" labels={events.map((_, i) => `${i + 1} de ${events.length}`)} />
 
         {/* Desktop: destaque principal + dois menores */}
         <div className="hidden gap-6 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">

@@ -11,7 +11,7 @@ export default function NotFound() {
       <Link href="/" className="mt-2 self-start underline underline-offset-4">
         {copy.notFound.back}
       </Link>
-      <PixelField cols={40} rows={10} density={0.3} fade="right" seed={404} className="mt-8 h-auto w-full max-w-2xl" />
+      <PixelField cols={40} rows={10} density={0.3} fade="right" seed={404} motion="flow" className="mt-8 h-auto w-full max-w-2xl" />
     </main>
   );
 }

@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { copy } from "@/lib/copy";
 import { getEvents } from "@/lib/data";
 import { agendaListHref } from "@/lib/filters";
+import { CountUp } from "./count-up";
 
 /**
  * Resumo vivo da agenda na barra lateral do desktop: quantos eventos há nos
@@ -26,7 +27,9 @@ export async function SidebarAgenda() {
     <div className="flex flex-col gap-6">
       {week.length > 0 && (
         <Link href={agendaListHref({ data: "7-dias" })} className="group flex flex-col gap-1">
-          <span className="text-6xl leading-[0.8] tracking-tight text-green">{week.length}</span>
+          <span className="text-6xl leading-[0.8] tracking-tight text-green">
+            <CountUp value={week.length} />
+          </span>
           <span className="text-sm leading-snug group-hover:underline">{copy.sidebar.week(week.length)}</span>
         </Link>
       )}

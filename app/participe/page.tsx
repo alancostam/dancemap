@@ -21,7 +21,7 @@ export default function SignupPage() {
         <h1 className="max-w-4xl text-[clamp(2rem,7vw,4.5rem)] font-bold uppercase leading-[0.9] tracking-tight">
           {copy.signup.heading}
         </h1>
-        <PixelField cols={40} rows={3} density={0.4} fade="right" tones={["sage", "white"]} seed={17} className="mt-6 h-auto w-full max-w-xl" />
+        <PixelField cols={40} rows={3} density={0.4} fade="right" tones={["sage", "white"]} seed={17} motion="flow" className="mt-6 h-auto w-full max-w-xl" />
       </section>
 
       <div className="grid gap-10 px-4 pb-16 pt-8 md:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">

@@ -21,7 +21,7 @@ export function EventDateTile({
   return (
     <div className={`relative flex shrink-0 flex-col justify-between overflow-hidden bg-green text-sage ${box}`} aria-hidden="true">
       {size !== "md" && (
-        <PixelField cols={10} rows={10} density={0.5} fade="left" tones={["sage"]} seed={startsAt.length + Number(day)} className="absolute right-0 top-0 h-1/2 w-1/2 opacity-90" />
+        <PixelField cols={10} rows={10} density={0.5} fade="left" tones={["sage"]} seed={startsAt.length + Number(day)} motion="flow" className="absolute right-0 top-0 h-1/2 w-1/2 opacity-90" />
       )}
       <span className="text-[11px] uppercase tracking-wider">
         {formatWeekday(startsAt)}

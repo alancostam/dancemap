@@ -46,6 +46,7 @@ export function PixelField({
   fade = "none",
   className = "",
   animated = false,
+  motion = "none",
 }: {
   cols?: number;
   rows?: number;
@@ -55,9 +56,11 @@ export function PixelField({
   fade?: "none" | "left" | "right" | "up" | "down";
   className?: string;
   animated?: boolean;
+  /** "flow": corrente diagonal que troca o tom dos módulos, com alguns saltando uma casa. */
+  motion?: "none" | "flow";
 }) {
   const r = rng(seed);
-  const cells: { x: number; y: number; c: string; d: number }[] = [];
+  const cells: { x: number; y: number; c: string; c2: string; d: number; h: number }[] = [];
   for (let y = 0; y < rows; y++)
     for (let x = 0; x < cols; x++) {
       const t =
@@ -66,7 +69,10 @@ export function PixelField({
         fade === "up" ? y / (rows - 1) :
         fade === "down" ? 1 - y / (rows - 1) : 1;
       if (r() < density * (fade === "none" ? 1 : 0.15 + 0.85 * t)) {
-        cells.push({ x, y, c: COLOR[tones[Math.floor(r() * tones.length)]], d: Math.round(r() * 1200) });
+        const ti = Math.floor(r() * tones.length);
+        // Tom de troca na corrente: o próximo da lista (com um tom só: sálvia ↔ branco, verde ↔ sálvia).
+        const c2 = tones.length > 1 ? COLOR[tones[(ti + 1) % tones.length]] : tones[0] === "sage" ? COLOR.white : COLOR.sage;
+        cells.push({ x, y, c: COLOR[tones[ti]], c2, d: Math.round(r() * 1200), h: r() });
       }
     }
   return (
@@ -78,30 +84,140 @@ export function PixelField({
       shapeRendering="crispEdges"
       className={className}
     >
-      {cells.map((c, i) => (
+      {cells.map((c, i) => {
+        if (motion === "flow") {
+          // A faixa avança da esquerda para a direita, inclinada (linhas de baixo atrasam).
+          const delay = -((cols - c.x) * 0.11 + (rows - c.y) * 0.22);
+          const hops = c.h > 0.86;
+          return (
+            <rect
+              key={i}
+              x={c.x}
+              y={c.y}
+              width={1}
+              height={1}
+              className={hops ? "pf-hop" : "pf-wave"}
+              style={{
+                fill: c.c,
+                ["--c" as string]: c.c,
+                ["--c2" as string]: c.c2,
+                ["--hx" as string]: `${c.h > 0.93 ? -1 : 1}px`,
+                ["--hy" as string]: `${c.d % 3 === 0 ? (c.y > 0 ? -1 : 1) : 0}px`,
+                ["--hop" as string]: `${5 + (c.d % 5)}s`,
+                animationDelay: hops ? `${delay}s, ${-(c.d / 300)}s` : `${delay}s`,
+              }}
+            />
+          );
+        }
+        return (
+          <rect
+            key={i}
+            x={c.x}
+            y={c.y}
+            width={1}
+            height={1}
+            fill={c.c}
+            className={animated ? "pixel-blink" : undefined}
+            style={animated ? { animationDelay: `${c.d}ms` } : undefined}
+          />
+        );
+      })}
+    </svg>
+  );
+}
+
+/**
+ * Caminho em degraus pela grade, no espírito do traço do símbolo: trechos
+ * horizontais curtos alternados com subidas e descidas.
+ */
+function steppedPath(cols: number, rows: number, seed: number): [number, number][] {
+  const r = rng(seed);
+  const pts: [number, number][] = [];
+  let x = 0;
+  let y = Math.floor(rows / 2);
+  pts.push([x, y]);
+  while (x < cols - 1) {
+    const run = 1 + Math.floor(r() * 3);
+    for (let i = 0; i < run && x < cols - 1; i++) pts.push([++x, y]);
+    if (x >= cols - 1) break;
+    const dir = y <= 0 ? 1 : y >= rows - 1 ? -1 : r() < 0.5 ? -1 : 1;
+    const climb = 1 + Math.floor(r() * Math.min(2, rows - 1));
+    for (let i = 0; i < climb; i++) {
+      const ny = y + dir;
+      if (ny < 0 || ny > rows - 1) break;
+      y = ny;
+      pts.push([x, y]);
+    }
+  }
+  return pts;
+}
+
+/** Contorno de um quadrado (para os módulos pequenos, como o da chamada de cadastro). */
+function perimeterPath(n: number): [number, number][] {
+  const pts: [number, number][] = [];
+  for (let x = 0; x < n; x++) pts.push([x, 0]);
+  for (let y = 1; y < n; y++) pts.push([n - 1, y]);
+  for (let x = n - 2; x >= 0; x--) pts.push([x, n - 1]);
+  for (let y = n - 2; y > 0; y--) pts.push([0, y]);
+  return pts;
+}
+
+/**
+ * Cobra de pixels: um rastro percorre o caminho em degraus (ou o contorno do
+ * quadrado) sem parar; a cabeça vai em sálvia e o corpo se desfaz atrás dela.
+ */
+export function PixelSnake({
+  cols = 16,
+  rows = 5,
+  seed = 3,
+  shape = "steps",
+  step = 70,
+  body = "green",
+  head = "sage",
+  className = "",
+}: {
+  cols?: number;
+  rows?: number;
+  seed?: number;
+  shape?: "steps" | "loop";
+  /** Milissegundos por casa. */
+  step?: number;
+  body?: Tone;
+  head?: Tone;
+  className?: string;
+}) {
+  const path = shape === "loop" ? perimeterPath(cols) : steppedPath(cols, rows, seed);
+  const h = shape === "loop" ? cols : rows;
+  const loop = path.length * step;
+  return (
+    <svg aria-hidden="true" viewBox={`0 0 ${cols} ${h}`} shapeRendering="crispEdges" className={className}>
+      {path.map(([x, y], i) => (
         <rect
           key={i}
-          x={c.x}
-          y={c.y}
+          x={x}
+          y={y}
           width={1}
           height={1}
-          fill={c.c}
-          className={animated ? "pixel-blink" : undefined}
-          style={animated ? { animationDelay: `${c.d}ms` } : undefined}
+          className="pf-trail"
+          style={{
+            fill: COLOR[body],
+            ["--c" as string]: COLOR[body],
+            ["--head" as string]: COLOR[head],
+            ["--loop" as string]: `${loop}ms`,
+            animationDelay: `${i * step - loop}ms`,
+          }}
         />
       ))}
     </svg>
   );
 }
 
-/** Carregamento: campo de pixels piscando + texto. */
+/** Carregamento: cobra de pixels em degraus + texto. */
 export function PixelLoader({ label, className = "" }: { label: string; className?: string }) {
   return (
     <div className={`flex flex-col items-center justify-center gap-3 ${className}`} role="status">
-      <PixelField cols={12} rows={4} density={0.5} animated className="h-8 w-24" seed={3} />
+      <PixelSnake cols={16} rows={5} className="h-10 w-32" seed={3} />
       <span className="text-[11px] uppercase tracking-wider text-black/60">{label}</span>
     </div>
   );
 }
-
-

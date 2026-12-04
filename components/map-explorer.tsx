@@ -90,7 +90,7 @@ export function MapExplorer({
   };
 
   return (
-    <div className={`relative ${mapHeight}`}>
+    <div className={`dm-map-in relative ${mapHeight}`}>
       <button
         type="button"
         onClick={back}

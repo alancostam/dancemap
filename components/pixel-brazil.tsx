@@ -152,6 +152,27 @@ export function PixelBrazil({
   onSelectState: (uf: string) => void;
 }) {
   const [hover, setHover] = useState<string | null>(null);
+  // Zoom de saída: o país amplia em degraus até o ponto escolhido antes de abrir o mapa real.
+  const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
+  const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const zoomTo = (x: number, y: number, done: () => void) => {
+    if (zoom) return;
+    if (reduced()) return done();
+    setZoom({ x, y });
+    window.setTimeout(done, 520);
+  };
+  const ufCenter = (uf: string) => {
+    let sx = 0, sy = 0, n = 0;
+    cells.forEach((line, y) => [...line].forEach((ch, x) => {
+      if (ch !== "." && ufs[ALPHA.indexOf(ch)] === uf) { sx += x; sy += y; n++; }
+    }));
+    return n ? { x: sx / n + 0.5, y: sy / n + 0.5 } : { x: cols / 2, y: rows / 2 };
+  };
+  const pickCity = (b: { slug: string; x: number; y: number }) => zoomTo(b.x + BLOCK / 2, b.y + BLOCK / 2, () => onSelect(b.slug));
+  const pickState = (uf: string) => {
+    const c = ufCenter(uf);
+    zoomTo(c.x, c.y, () => onSelectState(uf));
+  };
   // Destaque só com mouse: no toque ele ficaria "preso" no bloco.
   const hoverIn = (slug: string) => (e: PointerEvent) => e.pointerType === "mouse" && setHover(slug);
   const hoverOut = (e: PointerEvent) => e.pointerType === "mouse" && setHover(null);
@@ -175,9 +196,20 @@ export function PixelBrazil({
           // Tocar em qualquer ponto de um estado com eventos abre o mapa dele.
           onClick={(e) => {
             const uf = (e.target as Element).getAttribute("data-uf");
-            if (uf) onSelectState(uf);
+            if (uf) pickState(uf);
           }}
         >
+          <g
+            style={{
+              transformBox: "view-box",
+              transformOrigin: "0 0",
+              transform: zoom
+                ? `translate(${zoom.x + 1}px, ${zoom.y + 1}px) scale(4) translate(${-(zoom.x + 1)}px, ${-(zoom.y + 1)}px)`
+                : "none",
+              opacity: zoom ? 0 : 1,
+              transition: "transform 520ms steps(6, end), opacity 220ms ease-in 300ms",
+            }}
+          >
           {cells.map((line, y) =>
             [...line].map((ch, x) => {
               if (ch === "." || isolated.has(`${x}-${y}`)) return null;
@@ -191,14 +223,24 @@ export function PixelBrazil({
                   height={0.8}
                   fill={activeUfs.has(uf) ? BRAND.sage : INACTIVE[UF_TONE[uf] % INACTIVE.length]}
                   data-uf={activeUfs.has(uf) ? uf : undefined}
-                  className={activeUfs.has(uf) ? "cursor-pointer" : undefined}
+                  // Estados com eventos acendem em sálvia numa varredura de oeste para leste.
+                  className={activeUfs.has(uf) ? "br-light cursor-pointer" : undefined}
+                  style={
+                    activeUfs.has(uf)
+                      ? {
+                          ["--from" as string]: INACTIVE[UF_TONE[uf] % INACTIVE.length],
+                          ["--to" as string]: BRAND.sage,
+                          animationDelay: `${120 + x * 14 + ((x * 7 + y * 13) % 5) * 20}ms`,
+                        }
+                      : undefined
+                  }
                 />
               );
             }),
           )}
           <path d={BORDERS} fill="none" stroke={BRAND.white} strokeWidth={0.35} strokeLinecap="square" />
           <path d={BORDERS} fill="none" stroke="rgba(0,0,0,0.55)" strokeWidth={0.12} strokeLinecap="square" />
-          {blocks.map((b) => {
+          {blocks.map((b, i) => {
             const on = hover === b.slug;
             return (
               <g
@@ -209,9 +251,9 @@ export function PixelBrazil({
                 className="cursor-pointer outline-none"
                 onClick={(e) => {
                   e.stopPropagation();
-                  onSelect(b.slug);
+                  pickCity(b);
                 }}
-                onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onSelect(b.slug))}
+                onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), pickCity(b))}
                 onPointerEnter={hoverIn(b.slug)}
                 onPointerLeave={hoverOut}
                 onFocus={() => setHover(b.slug)}
@@ -224,6 +266,8 @@ export function PixelBrazil({
                   height={HIT}
                   fill="transparent"
                 />
+                {/* Os blocos das cidades surgem depois da varredura dos estados. */}
+                <g className="br-pop" style={{ animationDelay: `${700 + i * 70}ms` }}>
                 <rect x={b.x} y={b.y} width={BLOCK} height={BLOCK} fill={on ? BRAND.black : BRAND.green} stroke={BRAND.white} strokeWidth={0.2} />
                 <text
                   x={b.x + BLOCK / 2}
@@ -237,9 +281,11 @@ export function PixelBrazil({
                 >
                   {b.count}
                 </text>
+                </g>
               </g>
             );
           })}
+          </g>
         </svg>
       </div>
 
@@ -260,7 +306,7 @@ export function PixelBrazil({
             <li key={st.uf} className="border-b border-dotted border-black">
               <button
                 type="button"
-                onClick={() => onSelectState(st.uf)}
+                onClick={() => pickState(st.uf)}
                 className="flex w-full items-baseline justify-between gap-3 py-3 text-left text-lg leading-tight hover:underline"
               >
                 <span className="font-bold uppercase">{st.name}</span>
