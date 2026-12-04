@@ -160,28 +160,6 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
           </div>
 
           <div className="flex min-w-0 flex-col gap-10">
-            {e.lineup.length > 0 && (
-              <section aria-labelledby="lineup" className="flex flex-col gap-3">
-                <h2 id="lineup" className="text-[11px] font-normal uppercase tracking-wider text-black/60">{copy.event.lineup}</h2>
-                {/* Line-up como cartaz: um por linha se for curto; em fluxo, separado por barras, se for longo. */}
-                {e.lineup.length <= 8 ? (
-                  <ul className="text-4xl font-bold uppercase leading-[0.95] tracking-tight md:text-5xl">
-                    {e.lineup.map((a) => (
-                      <li key={a}>{a}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="text-2xl font-bold uppercase leading-[1.05] tracking-tight md:text-3xl">
-                    {e.lineup.map((a, i) => (
-                      <span key={a}>
-                        {a}
-                        {i < e.lineup.length - 1 && <span className="font-normal text-green"> / </span>}
-                      </span>
-                    ))}
-                  </p>
-                )}
-              </section>
-            )}
 
             <section className="flex flex-col gap-2">
               <p className="text-xl leading-snug">{e.description}</p>
@@ -193,6 +171,15 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
                 <p className="text-lg">{formatWhenLong(e)}</p>
                 {e.schedule_note && <p className="text-base text-black/60">{e.schedule_note}</p>}
               </Row>
+              {e.lineup.length > 0 && (
+                <Row label={copy.event.lineup}>
+                  <ul className="text-2xl font-bold uppercase leading-[1.05] tracking-tight">
+                    {e.lineup.map((a) => (
+                      <li key={a}>{a}</li>
+                    ))}
+                  </ul>
+                </Row>
+              )}
               <Row label={copy.event.location}>
                 <p className="text-lg">
                   {e.venue.name && <span className="block">{e.venue.name}</span>}
