@@ -90,7 +90,9 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
         <header className="flex flex-col gap-4">
           <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
             {/* Data como âncora, no mesmo padrão dos cards: dia grande em verde, complemento pequeno. */}
-            <p className="text-6xl uppercase leading-[0.8] tracking-tight text-green md:text-7xl">
+            <p
+              className={`${stamp.day.length > 10 ? "text-[2.75rem]" : "text-6xl"} uppercase leading-[0.8] tracking-tight text-green md:text-7xl`}
+            >
               {stamp.day}
             </p>
             <p className="pb-1 text-sm uppercase tracking-wider">

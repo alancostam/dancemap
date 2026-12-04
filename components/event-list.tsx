@@ -104,7 +104,10 @@ function DateLine({ e }: { e: DanceEvent }) {
         aria-hidden="true"
         className="absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-black transition-transform duration-300 ease-out group-hover/card:scale-x-100 motion-reduce:transition-none"
       />
-      <p className="whitespace-nowrap text-5xl uppercase leading-[0.8] tracking-tight text-green">
+      {/* Datas longas (ex.: "27 DEZ–04 JAN") descem um tamanho para caber na largura do card. */}
+      <p
+        className={`whitespace-nowrap ${day.length > 10 ? "text-4xl" : "text-5xl"} uppercase leading-[0.8] tracking-tight text-green`}
+      >
         {day}
       </p>
       <p className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-right text-xs uppercase tracking-wider">

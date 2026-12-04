@@ -744,6 +744,88 @@
       "is_demo": false,
       "end_tbd": true,
       "min_age": 18
+    },
+    {
+      "id": "evt-0012",
+      "slug": "universo-paralello-19-pratigi-itubera-2026-12-27",
+      "title": "Universo Paralello",
+      "description": "O Universo Paralello chega à 19ª edição na Praia de Pratigi, em Ituberá, na Costa do Dendê (BA), com oito dias de festival na virada do ano, de 27 de dezembro a 4 de janeiro. O psytrance ocupa a pista principal, com Ajja, Avalon, GMS, Dickster, Phaxe e Djantrix, entre outros, e o techno ganha espaço com a estreia de Charlotte de Witte no festival, Indira Paganotto e ANNA. Entre os encontros especiais estão Alok b2b Vintage Culture, ANNA b2b Thatha e o projeto Age of Acid. O Palco Paralello, de frente para o mar, recebe música brasileira e alternativa, com Nação Zumbi. O ingresso vale para todos os dias, com camping coletivo incluído.",
+      "starts_at": "2026-12-27T03:00:00Z",
+      "ends_at": "2027-01-05T02:59:00Z",
+      "time_tbd": true,
+      "city": {
+        "slug": "itubera",
+        "name": "Ituberá",
+        "uf": "BA"
+      },
+      "venue": {
+        "name": "Praia de Pratigi",
+        "address": "Costa do Dendê",
+        "lat": -13.7110985,
+        "lng": -38.9932734,
+        "geo_precision": "approximate"
+      },
+      "genres": [
+        {
+          "slug": "psytrance",
+          "name": "Psytrance"
+        },
+        {
+          "slug": "techno",
+          "name": "Techno"
+        }
+      ],
+      "lineup": [
+        "Alok b2b Vintage Culture",
+        "Charlotte de Witte",
+        "ANNA b2b Thatha",
+        "Indira Paganotto",
+        "ANNA",
+        "Age of Acid",
+        "Ajja",
+        "Avalon",
+        "GMS",
+        "Dickster",
+        "Freedom Fighters",
+        "Phaxe",
+        "Djantrix",
+        "Jumpstreet",
+        "Vegas",
+        "Burn in Noise",
+        "Altruism",
+        "Becker",
+        "Synthetic",
+        "Sighter",
+        "Nação Zumbi"
+      ],
+      "organizers": [
+        {
+          "slug": "universo-paralello",
+          "name": "Universo Paralello",
+          "links": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/universoparalello/"
+            },
+            {
+              "label": "Site",
+              "url": "https://universoparalello.org/"
+            }
+          ]
+        }
+      ],
+      "is_free": false,
+      "price_min": null,
+      "currency": "BRL",
+      "ticket_url": "https://universoparalello.org/",
+      "ticket_platform": "Ingresse",
+      "image_url": "/eventos/universo-paralello-19-pratigi-itubera-2026-12-27.webp",
+      "offers": [],
+      "source": "Post oficial de @universoparalello no Instagram (09/09/2025); line-up informado pelo usuário (04/12/2026); datas, local e venda: site oficial universoparalello.org e Portal de Pratigi",
+      "status": "published",
+      "is_demo": false,
+      "stars": 5,
+      "highlight": "Histórico"
     }
   ]
 }
