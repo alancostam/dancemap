@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { copy } from "@/lib/copy";
-import { cityLine, formatWhenLong, genresLine } from "@/lib/event-format";
+import { cityLine, dateStamp, genresLine } from "@/lib/event-format";
 import { formatEventPrice } from "@/lib/money";
 import { eventPath, organizerPath } from "@/lib/site";
 import type { DanceEvent } from "@/lib/types";
@@ -23,6 +23,7 @@ export function EventPreview({
   const e = events[index];
   if (!e) return null;
   const many = events.length > 1;
+  const stamp = dateStamp(e);
 
   return (
     <section
@@ -71,10 +72,16 @@ export function EventPreview({
         <EventArt event={e} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           {e.is_demo && <DemoBadge className="self-start" />}
-          <h2 className="text-xl font-bold uppercase leading-[0.95] tracking-tight">
+          {/* Data no padrão dos cards: dia grande em verde, dia da semana e hora pequenos ao lado. */}
+          <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+            <span className="whitespace-nowrap text-3xl uppercase leading-[0.85] tracking-tight text-green">
+              {stamp.day}
+            </span>
+            <span className="text-[11px] uppercase tracking-wider">{stamp.detail}</span>
+          </p>
+          <h2 className="pt-1 text-xl font-bold uppercase leading-[0.95] tracking-tight">
             {e.title}
           </h2>
-          <p className="text-sm text-muted">{formatWhenLong(e)}</p>
           <p className="text-sm font-bold uppercase tracking-tight">{cityLine(e)}</p>
           {e.venue.name && <p className="text-sm text-black/60 md:hidden">{e.venue.name}</p>}
           {genresLine(e) && (
