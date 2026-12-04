@@ -375,20 +375,24 @@ function capRatio() { ctx.font = "700 100px N"; CAP = ctx.measureText("H").actua
 // Tamanho para a palavra ocupar exatamente a largura útil (900) ou a altura máxima de versal.
 function fitSize(text, width, cap) { const w = ink(text, 100).w; return Math.min((100 * width) / w, cap / CAP); }
 let SIZES = [], STACK = [];
-// Empilhado: cada linha de margem a margem (900); as alturas se somam e o vão que sobra
-// entre 90 e 1260 vira o espaço das réguas. Se não couber, tudo diminui por igual.
+// Hierarquia por relevância: conectivos ("É A") pequenos; a última palavra ("PISTA") é o ápice,
+// de margem a margem; as demais compartilham um tamanho (o da mais longa na largura útil).
+const isLink = (w) => w.replace(/\s/g, "").length <= 2;
 function prep() {
   capRatio();
-  SIZES = WORDS.map((w) => fitSize(w, W - 2 * M, 6 * M));
-  let sizes = WORDS.map((w) => (100 * (W - 2 * M)) / ink(w, 100).w);
+  const full = (w) => (100 * (W - 2 * M)) / ink(w, 100).w;
+  const last = WORDS.length - 1;
+  const mids = WORDS.filter((w, i) => i !== last && !isLink(w));
+  const common = Math.min(...mids.map(full));
+  // Palavra a palavra: igual, com o conectivo num quadro menor (1,5 módulo de versal).
+  SIZES = WORDS.map((w, i) => (isLink(w) ? (1.5 * M) / CAP : i === last ? fitSize(w, W - 2 * M, 6 * M) : fitSize(w, W - 2 * M, 5 * M)));
+  // Empilhado: alinhado à margem esquerda; o vão que sobra entre 90 e 1260 vira o espaço das réguas.
+  let sizes = WORDS.map((w, i) => (i === last ? full(w) : isLink(w) ? (0.6 * M) / CAP : common));
   const asc = (w, sz) => { ctx.font = "700 " + sz + "px N"; return ctx.measureText(w).actualBoundingBoxAscent; };
   const avail = H - 2 * M, minGap = 60;
   let tot = WORDS.reduce((a, w, i) => a + asc(w, sizes[i]), 0);
-  if (tot + minGap * (WORDS.length - 1) > avail) {
-    const k = (avail - minGap * (WORDS.length - 1)) / tot;
-    sizes = sizes.map((z) => z * k); tot *= k;
-  }
-  const gap = (avail - tot) / (WORDS.length - 1);
+  if (tot + minGap * last > avail) { const k = (avail - minGap * last) / tot; sizes = sizes.map((z) => z * k); tot *= k; }
+  const gap = (avail - tot) / last;
   let y = M;
   STACK = WORDS.map((w, i) => { const a = asc(w, sizes[i]); const base = y + a; y = base + gap; return { size: sizes[i], base, rule: base + gap / 2 }; });
 }
