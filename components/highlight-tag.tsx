@@ -8,7 +8,7 @@ export function HighlightTag({ e, onGreen = false }: { e: DanceEvent; onGreen?: 
   if (!e.highlight) return null;
   return (
     <span
-      className={`inline-flex shrink-0 items-center whitespace-nowrap px-1.5 py-1 text-[10px] font-bold uppercase leading-none tracking-wider ${
+      className={`inline-flex shrink-0 items-center whitespace-nowrap px-1 py-[3px] text-[9px] font-bold uppercase leading-none tracking-wider ${
         onGreen ? "bg-white text-green" : "bg-green text-white"
       }`}
     >

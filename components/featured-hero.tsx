@@ -14,7 +14,7 @@ import { EventPlace } from "./event-place";
 function Meta({ e, big = false }: { e: DanceEvent; big?: boolean }) {
   const { day, detail } = dateStamp(e);
   return (
-    <div className="flex flex-col items-start gap-2">
+    <div className="flex flex-col items-start gap-3">
       <HighlightTag e={e} onGreen />
       <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sage">
         <span

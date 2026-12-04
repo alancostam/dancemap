@@ -88,7 +88,7 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
 
       <article className="mt-4 flex flex-col gap-8">
         <header className="flex flex-col gap-4">
-          <div className="flex flex-col items-start gap-3">
+          <div className="flex flex-col items-start gap-4">
             <HighlightTag e={e} />
             <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
               {/* Data como âncora, no mesmo padrão dos cards: dia grande em verde, complemento pequeno. */}
