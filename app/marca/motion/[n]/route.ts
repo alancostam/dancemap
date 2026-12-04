@@ -286,151 +286,171 @@ function boot(render, seconds) {
 }
 `;
 
-/** 2 · Composição macro: símbolo gigante, planos de cor em degrau, réguas e escadas. */
+/** 2 · Composição macro sobre a grade de 90 px (12×15): símbolo gigante, planos em faixas, escada, símbolo. */
 const M2 = String.raw`
 const SECONDS = 10;
-const PAL = [C.black, C.sage, C.white, C.green, C.sage, C.black];
-const INK = { [C.black]: C.sage, [C.sage]: C.green, [C.white]: C.black, [C.green]: C.white };
+const M = 90, ROW = 270; // módulo e faixa (3 módulos): tudo anda em múltiplos disso
+const PAL = [C.black, C.sage, C.white, C.green, C.sage];
+const INK = { [C.black]: C.sage, [C.sage]: C.green, [C.white]: C.black, [C.green]: C.sage };
+// Réguas pontilhadas que fecham exatamente nas margens (90 → 990): 23 módulos de 20 com vãos de 20.
+function rule(y, k, col, d = 20) { const n = Math.round((W - 2 * M + d) / (2 * d)); const m = Math.round(k * n); ctx.fillStyle = col; for (let i = 0; i < m; i++) ctx.fillRect(M + i * 2 * d, y - d / 2, d, d); }
+const SYM_S = ROW / (110 * 1.0408); // traço do símbolo com a espessura de uma faixa
+
 function render(t) {
   ctx.fillStyle = C.green; ctx.fillRect(0, 0, W, H);
 
-  // A · traço do símbolo em escala gigante se desenha e sobe em degraus (0–2,6 s).
-  if (t < 2.9) {
-    const k = stepq(inout(p(t, 0.2, 1.6)), 14);
-    const up = stepq(inout(p(t, 1.9, 0.8)), 5) * 1700;
-    drawSymbol(W * 0.62, H * 0.56 - up, 2.1, k, C.sage);
-    // régua macro cruzando
-    const kr = stepq(p(t, 0.9, 0.7), 8);
-    dots(-40, H * 0.2 - up * 0.6, -40 + kr * (W + 80), 22, 22, C.white);
+  // A · símbolo gigante se desenha e sai para cima de faixa em faixa (0–2,6 s).
+  const upA = stepq(p(t, 1.9, 0.6), 5) * 5 * ROW;
+  if (t < 2.5) {
+    drawSymbol(W / 2 + M * 2, H / 2 - upA, SYM_S, stepq(inout(p(t, 0.2, 1.5)), 16), C.sage);
+    rule(ROW - upA, stepq(p(t, 1.0, 0.6), 23), C.white);
   }
 
-  // B · planos de cor entram em faixas, alternando os lados, em degraus (2,4–5 s).
-  if (t >= 2.4 && t < 5.2) {
-    const n = PAL.length, bh = H / n;
-    for (let i = 0; i < n; i++) {
-      const kin = stepq(out3(p(t, 2.4 + i * 0.08, 0.6)), 6);
-      const kout = stepq(inout(p(t, 4.4 + (n - i) * 0.05, 0.6)), 6);
-      const dir = i % 2 ? 1 : -1;
-      const x = dir * (1 - kin) * W - dir * kout * W;
-      ctx.fillStyle = PAL[i]; ctx.fillRect(x, i * bh, W + 1, bh + 1);
-      // réguas e blocos dentro das faixas, na cor de contraste
-      const ink = INK[PAL[i]];
-      const kd = stepq(p(t, 3.0 + i * 0.07, 0.6), 10);
-      dots(x + 60, i * bh + bh / 2 - 9, x + 60 + kd * (W - 120), 18, 18, ink);
-      if (i % 2 === 0) { ctx.fillStyle = ink; ctx.fillRect(x + W - 60 - 90, i * bh + 34, 90 * kin, 90); }
-    }
+  // B · cinco faixas de cor entram pelos lados alternados, em passos de 180 px, e saem igual (2,0–5,0 s).
+  for (let i = 0; i < PAL.length; i++) {
+    const kin = stepq(p(t, 2.5 + i * 0.08, 0.45), 6), kout = stepq(p(t, 4.3 + (PAL.length - 1 - i) * 0.08, 0.5), 6);
+    if (kin === 0 || kout === 1) continue;
+    const dir = i % 2 ? 1 : -1;
+    const x = dir * (1 - kin) * W - dir * kout * W;
+    const y = i * ROW;
+    ctx.save(); ctx.translate(x, 0);
+    ctx.fillStyle = PAL[i]; ctx.fillRect(0, y, W, ROW);
+    const ink = INK[PAL[i]];
+    if (i % 2 === 0) rule(y + ROW / 2, stepq(p(t, 2.9 + i * 0.08, 0.6), 23), ink);
+    else { ctx.fillStyle = ink; ctx.fillRect(W - 2 * M, y + M, M, M); }
+    ctx.restore();
   }
 
-  // C · escada macro: o degrau do símbolo atravessa a tela sobre sálvia (4,8–7,4 s).
-  if (t >= 4.8 && t < 7.6) {
-    const kin = stepq(out3(p(t, 4.8, 0.5)), 5);
-    ctx.fillStyle = C.sage; ctx.fillRect(0, H * (1 - kin), W, H * kin);
-    const steps = 6, sw = W / steps, sh = H / (steps + 1);
-    const kl = stepq(p(t, 5.2, 1.2), steps * 2);
-    ctx.strokeStyle = C.green; ctx.lineWidth = 120; ctx.lineCap = "square"; ctx.lineJoin = "miter";
-    ctx.beginPath(); ctx.moveTo(-60, H - sh * 0.6);
-    const segs = Math.floor(kl * steps * 2);
-    let x = -60, y = H - sh * 0.6;
-    for (let i = 0; i < segs; i++) { if (i % 2 === 0) x += sw; else y -= sh; ctx.lineTo(x, y); }
-    ctx.stroke();
-    // blocos pretos e brancos marcam alguns degraus
+  // C · escada sobre sálvia: traço de 1 módulo, degraus de 2×2 módulos, de canto a canto (4,6–7,4 s).
+  if (t >= 4.6 && t < 7.6) {
+    const kin = stepq(p(t, 4.6, 0.4), 5);
+    ctx.fillStyle = C.sage; ctx.fillRect(0, H - kin * H, W, kin * H);
+    const pts = [[-M / 2, H - M / 2]];
+    for (let i = 0; i < 7; i++) { const [x, y] = pts[pts.length - 1]; pts.push([x + 2 * M, y]); pts.push([x + 2 * M, y - 2 * M]); }
+    const segs = Math.floor(stepq(p(t, 5.0, 1.3), 14) * 14);
+    ctx.strokeStyle = C.green; ctx.lineWidth = M; ctx.lineCap = "square"; ctx.lineJoin = "miter";
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i <= segs; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    if (segs) ctx.stroke();
+    // blocos de 1 módulo no canto interno de alguns degraus (encostados no traço)
     for (let i = 1; i <= Math.floor(segs / 2); i++) {
       if (i % 2) continue;
+      const [cx, cy] = pts[2 * i - 1];
       ctx.fillStyle = i % 4 ? C.white : C.black;
-      ctx.fillRect(-60 + i * sw - 30, H - sh * 0.6 - i * sh - 170, 60, 60);
+      ctx.fillRect(cx - M / 2 - M, cy - M / 2 - M, M, M);
     }
-    const kout = stepq(inout(p(t, 7.0, 0.6)), 5);
-    if (kout > 0) { ctx.fillStyle = C.green; ctx.fillRect(0, 0, W, H * kout); }
+    const kout = stepq(p(t, 7.0, 0.5), 5);
+    ctx.fillStyle = C.green; ctx.fillRect(0, 0, W, kout * H);
   }
 
-  // D · fecha no símbolo inteiro, centrado, com réguas; depois se apaga em degraus (7,2–10 s).
+  // D · símbolo inteiro no centro, réguas nas margens de cima e de baixo; apaga em degraus (7,2–10 s).
   if (t >= 7.2) {
-    const k = stepq(inout(p(t, 7.3, 0.9)), 12);
     const e = stepq(p(t, 9.3, 0.5), 6);
-    drawSymbol(W / 2, H / 2, 0.78, k * (1 - e), C.sage);
-    const kr = stepq(p(t, 7.8, 0.6), 10) * (1 - e);
-    dots(120, 200, 120 + kr * (W - 240), 10, 12, C.sage);
-    dots(W - 120 - kr * (W - 240), H - 210, W - 120, 10, 12, C.sage);
+    drawSymbol(W / 2, H / 2, 0.78, stepq(inout(p(t, 7.3, 0.9)), 16) * (1 - e), C.sage);
+    const kr = stepq(p(t, 7.8, 0.6), 38) * (1 - e);
+    rule(M, kr, C.sage, 12);
+    rule(H - M, kr, C.sage, 12);
   }
 }
 boot(render, SECONDS);
 `;
 
-/** 3 · Slogan explosivo: cada palavra em tela cheia sobre um plano de cor, depois todas juntas. */
+/** 3 · Slogan explosivo na mesma grade: palavra a palavra em tela cheia, depois empilhado nas margens. */
 const M3 = String.raw`
 const SECONDS = 9.4;
+const M = 90, ROW = 270;
 const WORDS = (() => { const w = D.slogan.split(" "); const out = []; for (let i = 0; i < w.length; i++) { if (w[i].length <= 1 && w[i + 1]) { out.push(w[i] + " " + w[i + 1]); i++; } else out.push(w[i]); } return out; })();
 const PAIRS = [[C.sage, C.green], [C.black, C.white], [C.white, C.black], [C.green, C.sage]];
 const SLOT = 0.75, START = 0.3;
 const r = rng(5);
-function fit(text, maxW, maxH) {
-  ctx.font = "700 100px N"; ctx.letterSpacing = "-4px";
+function rule(y, k, col, d = 12) { const n = Math.round((W - 2 * M + d) / (2 * d)); const m = Math.round(k * n); ctx.fillStyle = col; for (let i = 0; i < m; i++) ctx.fillRect(M + i * 2 * d, y - d / 2, d, d); }
+// Métricas reais da tinta (sem as sobras laterais da fonte), para encostar nas margens.
+function ink(text, size) {
+  ctx.font = "700 " + size + "px N"; ctx.letterSpacing = "-" + (size * 0.03).toFixed(1) + "px";
   const m = ctx.measureText(text);
-  return Math.min((100 * maxW) / m.width, maxH / 0.74);
+  return { l: m.actualBoundingBoxLeft, w: m.actualBoundingBoxLeft + m.actualBoundingBoxRight };
 }
-const SIZES = WORDS.map((w) => fit(w, W - 100, H * 0.42));
-const LH = (H - 260) / WORDS.length;
-const STACK = WORDS.map((w) => fit(w, W - 140, LH * 0.6));
-// Estilhaços: módulos quadrados grandes que voam do centro a cada palavra.
-const SHARDS = WORDS.map(() => Array.from({ length: 14 }, () => ({ a: r() * Math.PI * 2, d: 380 + r() * 520, s: 30 + Math.floor(r() * 4) * 22 })));
-
-function word(text, size, x, y, col, scale = 1) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
-  ctx.font = "700 " + size + "px N"; ctx.letterSpacing = "-" + size * 0.04 + "px";
-  ctx.fillStyle = col; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  ctx.fillText(text, 0, size * 0.04);
+let CAP = 0.72;
+function capRatio() { ctx.font = "700 100px N"; CAP = ctx.measureText("H").actualBoundingBoxAscent / 100; }
+// Tamanho para a palavra ocupar exatamente a largura útil (900) ou a altura máxima de versal.
+function fitSize(text, width, cap) { const w = ink(text, 100).w; return Math.min((100 * width) / w, cap / CAP); }
+let SIZES = [], STACK = [];
+// Empilhado: cada linha de margem a margem (900); as alturas se somam e o vão que sobra
+// entre 90 e 1260 vira o espaço das réguas. Se não couber, tudo diminui por igual.
+function prep() {
+  capRatio();
+  SIZES = WORDS.map((w) => fitSize(w, W - 2 * M, 6 * M));
+  let sizes = WORDS.map((w) => (100 * (W - 2 * M)) / ink(w, 100).w);
+  const asc = (w, sz) => { ctx.font = "700 " + sz + "px N"; return ctx.measureText(w).actualBoundingBoxAscent; };
+  const avail = H - 2 * M, minGap = 60;
+  let tot = WORDS.reduce((a, w, i) => a + asc(w, sizes[i]), 0);
+  if (tot + minGap * (WORDS.length - 1) > avail) {
+    const k = (avail - minGap * (WORDS.length - 1)) / tot;
+    sizes = sizes.map((z) => z * k); tot *= k;
+  }
+  const gap = (avail - tot) / (WORDS.length - 1);
+  let y = M;
+  STACK = WORDS.map((w, i) => { const a = asc(w, sizes[i]); const base = y + a; y = base + gap; return { size: sizes[i], base, rule: base + gap / 2 }; });
+}
+// Texto com a tinta alinhada: x = borda esquerda da tinta; yBase = linha de base.
+function text(t, size, x, yBase, col, scale = 1, cx = W / 2, cy = H / 2) {
+  const m = ink(t, size);
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(scale, scale); ctx.translate(-cx, -cy);
+  ctx.fillStyle = col; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+  ctx.fillText(t, x + m.l, yBase);
   ctx.restore();
 }
+// Estilhaços: quadrados de 30/60/90 em posições da grade de 30, voam em passos.
+const SHARDS = WORDS.map(() => Array.from({ length: 12 }, () => ({ a: r() * Math.PI * 2, d: 6 + Math.floor(r() * 10), s: 30 * (1 + Math.floor(r() * 3)) })));
 
 function render(t) {
   ctx.fillStyle = C.green; ctx.fillRect(0, 0, W, H);
   const END = START + WORDS.length * SLOT;
 
-  // Palavra a palavra: o plano de cor entra de um lado em degraus, a palavra bate com um "soco" em 3 degraus.
-  if (t >= START && t < END + 0.1) {
+  if (t >= START && t < END) {
     const i = Math.min(WORDS.length - 1, Math.floor((t - START) / SLOT));
     const f = t - START - i * SLOT;
     const [bg, fg] = PAIRS[i % PAIRS.length];
-    const prev = i > 0 ? PAIRS[(i - 1) % PAIRS.length][0] : C.green;
-    ctx.fillStyle = prev; ctx.fillRect(0, 0, W, H);
-    const kw = stepq(out3(clamp(f / 0.18)), 4);
+    ctx.fillStyle = i > 0 ? PAIRS[(i - 1) % PAIRS.length][0] : C.green; ctx.fillRect(0, 0, W, H);
+    // plano novo entra faixa a faixa (5 × 270)
+    const rows = Math.round(stepq(clamp(f / 0.2), 5) * 5);
     ctx.fillStyle = bg;
-    if (i % 2) ctx.fillRect(0, 0, W, H * kw); else ctx.fillRect(0, H * (1 - kw), W, H * kw);
-    // estilhaços
-    const ks = clamp((f - 0.05) / 0.45);
-    if (ks > 0 && ks < 1) for (const s of SHARDS[i]) {
-      const d = stepq(out3(ks), 5) * s.d;
-      ctx.fillStyle = fg; ctx.globalAlpha = ks > 0.8 ? 0.5 : 1;
-      ctx.fillRect(W / 2 + Math.cos(s.a) * d - s.s / 2, H / 2 + Math.sin(s.a) * d - s.s / 2, s.s, s.s);
+    if (i % 2) ctx.fillRect(0, 0, W, rows * ROW); else ctx.fillRect(0, H - rows * ROW, W, rows * ROW);
+    if (bg !== C.black) drawSymbol(W / 2, H / 2, ROW / (110 * 1.0408), stepq(clamp(f / 0.45), 10), C.black, 0.1);
+    // estilhaços a partir do centro
+    const ks = clamp((f - 0.05) / 0.5);
+    if (ks > 0 && ks < 1) {
+      const st = Math.round(stepq(ks, 5) * 5);
+      ctx.fillStyle = fg;
+      const half = (SIZES[i] * CAP) / 2 + 45;
+      for (const s of SHARDS[i]) {
+        const d = st * s.d * 12;
+        const x = Math.round((W / 2 + Math.cos(s.a) * d) / 30) * 30, y = Math.round((H / 2 + Math.sin(s.a) * d) / 30) * 30;
+        if (Math.abs(y - H / 2) < half + s.s / 2) continue; // não cobre a palavra
+        ctx.fillRect(x - s.s / 2, y - s.s / 2, s.s, s.s);
+      }
     }
-    ctx.globalAlpha = 1;
-    // traço do símbolo gigante cruzando atrás da palavra
-    if (bg !== C.black) drawSymbol(W / 2 + (i % 2 ? -1 : 1) * 260, H / 2, 1.7, stepq(clamp(f / 0.4), 8), C.black, 0.12);
-    const punch = [1.45, 1.15, 0.96, 1][Math.min(3, Math.floor(f / 0.05))];
-    word(WORDS[i], SIZES[i], W / 2, H / 2, fg, punch);
+    // palavra: tinta de margem a margem, versal centrada na altura; soco em 3 degraus
+    const size = SIZES[i], cap = size * CAP;
+    const punch = [1.3, 1.1, 1][Math.min(2, Math.floor(f / 0.06))];
+    text(WORDS[i], size, M, H / 2 + cap / 2, fg, punch);
   }
 
-  // Todas juntas: linhas empilhadas ocupando a tela, réguas pontilhadas entre elas.
-  if (t >= END + 0.1) {
-    const g = t - END - 0.1;
-    const lh = LH;
+  if (t >= END) {
+    const g = t - END;
+    // 4 linhas de 2 módulos + réguas, de 90 a 1260: linha i ocupa [top, top+270], régua a cada 300.
     WORDS.forEach((w, i) => {
-      const k = stepq(out3(clamp((g - i * 0.1) / 0.3)), 4);
-      const out = stepq(inout(clamp((g - 3.0 - i * 0.06) / 0.5)), 5);
+      const kin = stepq(clamp((g - i * 0.1) / 0.3), 6), kout = stepq(clamp((g - 3.0 - i * 0.06) / 0.5), 6);
       const dir = i % 2 ? 1 : -1;
-      const x = W / 2 + dir * (1 - k) * W + dir * out * W * 1.2;
-      const y = 130 + lh * i + lh / 2;
-      word(w, STACK[i], x, y, i === WORDS.length - 1 ? C.white : C.sage);
-      if (i < WORDS.length - 1) {
-        const kd = stepq(clamp((g - 0.4 - i * 0.08) / 0.4), 10) * (1 - out);
-        dots(70, 130 + lh * (i + 1) - 4, 70 + kd * (W - 140), 8, 10, C.sage);
-      }
+      const x = M + dir * (1 - kin) * W + dir * kout * W;
+      const L = STACK[i];
+      text(w, L.size, x, L.base, i === WORDS.length - 1 ? C.white : C.sage);
+      if (i < WORDS.length - 1) rule(L.rule, stepq(clamp((g - 0.4 - i * 0.08) / 0.4), 38) * (1 - kout), C.sage);
     });
-    // fecha no símbolo, que se desenha quando as linhas saem
-    const ks = stepq(inout(clamp((g - 3.3) / 0.8)), 12);
     const e = stepq(clamp((g - 4.9) / 0.4), 6);
-    drawSymbol(W / 2, H / 2, 0.78, ks * (1 - e), C.sage);
+    drawSymbol(W / 2, H / 2, 0.78, stepq(inout(clamp((g - 3.3) / 0.8)), 16) * (1 - e), C.sage);
   }
 }
-boot(render, SECONDS);
+document.fonts.load("700 100px N").then(prep);
+boot((t) => { if (!SIZES.length) prep(); render(t); }, SECONDS);
 `;
