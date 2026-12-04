@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { organizerPath } from "@/lib/site";
+import { normalizeText } from "@/lib/text";
 
 /**
  * Selo do organizador: quadradinho verde em pixel + nome em caixa alta pequena.
@@ -39,16 +40,23 @@ export function OrganizerSeal({
   );
 }
 
-/** Linha "Por <selo> e <selo>" para cards. */
+/**
+ * Linha "Por <selo> e <selo>" para cards. Organizador com o mesmo nome do local
+ * (o clube que produz a própria noite) fica de fora, para não repetir o card.
+ */
 export function OrganizerLine({
-  organizers,
+  organizers: all,
+  venue,
   tone = "dark",
   className = "",
 }: {
   organizers: { slug: string; name: string }[];
+  venue?: string | null;
   tone?: "dark" | "light";
   className?: string;
 }) {
+  const v = venue ? normalizeText(venue) : null;
+  const organizers = all.filter((o) => normalizeText(o.name) !== v);
   if (organizers.length === 0) return null;
   return (
     <p className={`flex flex-wrap items-baseline gap-x-1.5 gap-y-1 text-[11px] ${tone === "light" ? "text-sage" : "text-black/60"} ${className}`}>

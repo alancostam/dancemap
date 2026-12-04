@@ -132,10 +132,15 @@ export function SiteSearch({
                 <li key={o.slug} className="border-b border-dotted border-black">
                   <Link
                     href={organizerPath(o.slug)}
-                    className="group flex items-baseline justify-between gap-4 py-3"
+                    className="org-seal group flex items-baseline justify-between gap-4 py-3"
                   >
-                    <span className="text-lg font-bold uppercase leading-tight tracking-tight group-hover:underline">
-                      {o.name}
+                    <span className="inline-flex items-baseline gap-2 text-lg font-bold uppercase leading-tight tracking-[0.06em]">
+                      <svg aria-hidden="true" viewBox="0 0 3 2" shapeRendering="crispEdges" className="-ml-[12px] h-[12px] w-[18px] shrink-0 self-center">
+                        <rect x="0" y="1" width="1.06" height="1.06" className="org-seal-px org-seal-px-1 fill-green" />
+                        <rect x="1" y="1" width="1.06" height="1.06" className="org-seal-px org-seal-px-2 fill-green" />
+                        <rect x="2" y="0" width="1.06" height="1.06" className="fill-green" />
+                      </svg>
+                      <span className="org-seal-name">{o.name}</span>
                     </span>
                     <span className="shrink-0 text-xs uppercase tracking-wider text-black/60">
                       {copy.search.organizerEvents(o.events.length)}

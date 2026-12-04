@@ -107,7 +107,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
                   </Link>
                 </h3>
                 <EventPlace event={e} tone="dark" />
-                  <OrganizerLine organizers={e.organizers} tone="light" />
+                  <OrganizerLine organizers={e.organizers} venue={e.venue.name} tone="light" />
                 {e.is_demo && <DemoBadge className="self-start bg-white" />}
                 <span className="sr-only">{`${i + 1} de ${events.length}`}</span>
               </div>
@@ -135,7 +135,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
                 </Link>
               </h3>
               <EventPlace event={main} tone="dark" size="lg" />
-              <OrganizerLine organizers={main.organizers} tone="light" />
+              <OrganizerLine organizers={main.organizers} venue={main.venue.name} tone="light" />
               {formatEventPrice(main) && (
                 <p className="text-base">{formatEventPrice(main)}</p>
               )}
@@ -161,7 +161,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
                     </Link>
                   </h3>
                   <EventPlace event={e} tone="dark" />
-                  <OrganizerLine organizers={e.organizers} tone="light" />
+                  <OrganizerLine organizers={e.organizers} venue={e.venue.name} tone="light" />
                   {e.is_demo && <DemoBadge className="self-start bg-white" />}
                 </div>
               </article>
