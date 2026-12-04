@@ -71,7 +71,8 @@
       "source": "Post oficial de @pista.clube e @zeroum.xyz no Instagram (18/11/2026); endereço do Music Park BC: Pensa no Evento e Blueticket",
       "status": "published",
       "is_demo": false,
-      "featured": 3
+      "featured": 3,
+      "stars": 3
     },
     {
       "id": "evt-0002",
@@ -148,7 +149,8 @@
       "status": "published",
       "is_demo": false,
       "description_ai": true,
-      "featured": 1
+      "featured": 1,
+      "stars": 5
     },
     {
       "id": "evt-0003",
@@ -242,7 +244,8 @@
       "status": "published",
       "is_demo": false,
       "schedule_note": "Sexta: 22h às 4h. Sábado: 13h às 22h30, com after das 21h às 6h.",
-      "featured": 2
+      "featured": 2,
+      "stars": 5
     },
     {
       "id": "evt-0004",
@@ -289,7 +292,8 @@
       "source": "Post oficial de @masterplanobh no Instagram (01/12/2026); endereço do Cento&Quatro: guias locais",
       "status": "published",
       "is_demo": false,
-      "featured": 4
+      "featured": 4,
+      "stars": 3
     },
     {
       "id": "evt-0005",
@@ -341,7 +345,8 @@
       "status": "published",
       "is_demo": false,
       "description_ai": true,
-      "end_tbd": true
+      "end_tbd": true,
+      "stars": 3
     },
     {
       "id": "evt-0006",
@@ -399,7 +404,8 @@
       "status": "published",
       "is_demo": false,
       "description_ai": true,
-      "min_age": 18
+      "min_age": 18,
+      "stars": 4
     },
     {
       "id": "evt-0007",
@@ -460,7 +466,8 @@
       "status": "published",
       "is_demo": false,
       "description_ai": false,
-      "min_age": null
+      "min_age": null,
+      "stars": 4
     }
   ]
 }

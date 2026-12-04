@@ -9,9 +9,34 @@ import type { City, DanceEvent, EventFilters, Genre, Organizer } from "./types";
 /** Regra editorial: descrição curta e objetiva. */
 export const DESCRIPTION_MAX_LENGTH = 800;
 
+/** Estrelas da curadoria (1 a 5); sem nota, 3. */
+export function eventStars(e: DanceEvent): number {
+  return Math.min(5, Math.max(1, e.stars ?? 3));
+}
+
+// Ordem de data; no mesmo dia, mais estrelas primeiro.
 const allEvents = (demo.events as DanceEvent[])
   .filter((e) => e.status === "published")
-  .sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+  .sort((a, b) => {
+    const da = dayKey(new Date(a.starts_at));
+    const db = dayKey(new Date(b.starts_at));
+    if (da !== db) return da.localeCompare(db);
+    return eventStars(b) - eventStars(a) || a.starts_at.localeCompare(b.starts_at);
+  });
+
+/**
+ * Pontuação interna: estrelas × proximidade da data. O peso cai pela metade
+ * a cada duas semanas de distância (1 nesta semana, ~0,5 em 14 dias, ~0,25 em 42).
+ */
+export function eventScore(e: DanceEvent, now: Date = new Date()): number {
+  const days = Math.max(0, (new Date(e.starts_at).getTime() - now.getTime()) / 86_400_000);
+  return eventStars(e) / (1 + days / 14);
+}
+
+/** Eventos do mais relevante para o menos (estrelas e data). */
+export function rankByScore(events: DanceEvent[], now: Date = new Date()): DanceEvent[] {
+  return [...events].sort((a, b) => eventScore(b, now) - eventScore(a, now) || a.starts_at.localeCompare(b.starts_at));
+}
 
 // Falha o build se algum evento violar o limite da descrição.
 for (const e of allEvents) {
@@ -212,8 +237,9 @@ export async function getOrganizerEvents(
 }
 
 /**
- * Quatro destaques da página inicial: os marcados com `featured` (na ordem),
- * completados pelos próximos eventos para o topo nunca ficar vazio.
+ * Quatro destaques da página inicial: sempre os escolhidos à mão com `featured`
+ * (na ordem). Se algum já passou, a vaga é coberta pela maior pontuação até
+ * haver nova escolha (a tarefa agendada avisa no Monday).
  */
 export async function getFeaturedEvents(now: Date = new Date(), count = 4): Promise<DanceEvent[]> {
   const upcoming = await getEvents({}, now);
@@ -221,6 +247,6 @@ export async function getFeaturedEvents(now: Date = new Date(), count = 4): Prom
     .filter((e) => e.featured)
     .sort((a, b) => (a.featured ?? 9) - (b.featured ?? 9))
     .slice(0, count);
-  const rest = upcoming.filter((e) => !chosen.includes(e)).slice(0, count - chosen.length);
+  const rest = rankByScore(upcoming.filter((e) => !chosen.includes(e)), now).slice(0, count - chosen.length);
   return [...chosen, ...rest];
 }

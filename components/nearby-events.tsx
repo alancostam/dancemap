@@ -23,6 +23,7 @@ function km(aLat: number, aLng: number, bLat: number, bLng: number) {
 
 /**
  * "Perto de você": eventos do estado do visitante (estimado pelo IP ou escolhido).
+ * Recebe os eventos já ordenados por relevância: mostra os 3 primeiros do estado, em ordem de data.
  * "Perto de mim" usa o GPS, só no navegador, para ordenar por distância.
  */
 export function NearbyEvents({ events, uf }: { events: DanceEvent[]; uf: string | null }) {
@@ -39,7 +40,11 @@ export function NearbyEvents({ events, uf }: { events: DanceEvent[]; uf: string 
         .map((e) => ({ e, d: km(geo.lat, geo.lng, e.venue.lat, e.venue.lng) }))
         .sort((a, b) => a.d - b.d)
         .slice(0, 3)
-    : events.filter((e) => e.city.uf === uf).slice(0, 3).map((e) => ({ e, d: null as number | null }));
+    : events
+        .filter((e) => e.city.uf === uf)
+        .slice(0, 3)
+        .sort((a, b) => a.starts_at.localeCompare(b.starts_at))
+        .map((e) => ({ e, d: null as number | null }));
 
   const chooseState = (value: string) => {
     document.cookie = `${COOKIE}=${value}; path=/; max-age=31536000; samesite=lax`;

@@ -7,7 +7,7 @@ import { NearbyEvents } from "@/components/nearby-events";
 import { SignupCta } from "@/components/signup-cta";
 import { SectionHeading } from "@/components/section-heading";
 import { copy } from "@/lib/copy";
-import { getEvents, getFeaturedEvents } from "@/lib/data";
+import { getEvents, getFeaturedEvents, rankByScore } from "@/lib/data";
 import { getVisitorUf } from "@/lib/geo";
 import { hasExploreFilters, parseExploreParams } from "@/lib/filters";
 
@@ -52,9 +52,10 @@ async function Nearby({ searchParams }: { searchParams: Params }) {
   if (hasExploreFilters(parseExploreParams(await searchParams))) return null;
   await connection();
   const [uf, events] = await Promise.all([getVisitorUf(), getEvents()]);
+  // Ordem por relevância (estrelas e data): o "Perto de você" pega os 3 primeiros do estado.
   return (
     <div className="px-4 pt-6 md:px-6">
-      <NearbyEvents events={events} uf={uf} />
+      <NearbyEvents events={rankByScore(events)} uf={uf} />
     </div>
   );
 }
