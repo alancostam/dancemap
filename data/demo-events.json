@@ -826,6 +826,67 @@
       "is_demo": false,
       "stars": 5,
       "highlight": "Histórico"
+    },
+    {
+      "id": "evt-0013",
+      "slug": "reveillon-troop-2027-fazenda-alca-florianopolis-2026-12-31",
+      "title": "Réveillon Troop 2027",
+      "description": "O Réveillon Troop chega à oitava edição e troca de casa: a virada acontece ao ar livre na Fazenda Alca, no Campeche, no sul da Ilha de Florianópolis. O headliner é o americano Daniel Bell, um dos precursores do minimal de Detroit, que já tocou numa edição de praia da festa. Completam o line-up Aninha, Caetano, Eduard, Edu & She e Ney Faustini. O bar funciona no formato open bar, das 21h às 7h.",
+      "starts_at": "2027-01-01T00:00:00Z",
+      "ends_at": "2027-01-01T10:00:00Z",
+      "city": {
+        "slug": "florianopolis",
+        "name": "Florianópolis",
+        "uf": "SC"
+      },
+      "venue": {
+        "name": "Fazenda Alca",
+        "address": "Rod. Aparício Ramos Cordeiro, 2750 – Campeche",
+        "lat": -27.6826464,
+        "lng": -48.5104688,
+        "geo_precision": "approximate"
+      },
+      "genres": [
+        {
+          "slug": "minimal",
+          "name": "Minimal"
+        },
+        {
+          "slug": "house",
+          "name": "House"
+        }
+      ],
+      "lineup": [
+        "Daniel Bell",
+        "Aninha",
+        "Caetano",
+        "Eduard",
+        "Edu & She",
+        "Ney Faustini"
+      ],
+      "organizers": [
+        {
+          "slug": "troop-project",
+          "name": "Troop Project",
+          "links": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/troopproject/"
+            }
+          ]
+        }
+      ],
+      "is_free": false,
+      "price_min": null,
+      "currency": "BRL",
+      "ticket_url": "https://www.sympla.com.br/evento/reveillon-troop-2027-8th-edition-open-bar-n-open-air-fazenda-alca-campeche/3513109",
+      "ticket_platform": "Sympla",
+      "image_url": "/eventos/reveillon-troop-2027-fazenda-alca-florianopolis-2026-12-31.webp",
+      "offers": [],
+      "source": "Post oficial de @troopproject no Instagram (13/11/2026); horário, endereço e line-up completo: página oficial na Sympla",
+      "status": "published",
+      "is_demo": false,
+      "stars": 4
     }
   ]
 }
