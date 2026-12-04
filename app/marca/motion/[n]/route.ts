@@ -386,15 +386,13 @@ function prep() {
   const common = Math.min(...mids.map(full));
   // Palavra a palavra: igual, com o conectivo num quadro menor (1,5 módulo de versal).
   SIZES = WORDS.map((w, i) => (isLink(w) ? (1.5 * M) / CAP : i === last ? fitSize(w, W - 2 * M, 6 * M) : fitSize(w, W - 2 * M, 5 * M)));
-  // Empilhado: alinhado à margem esquerda; o vão que sobra entre 90 e 1260 vira o espaço das réguas.
-  let sizes = WORDS.map((w, i) => (i === last ? full(w) : isLink(w) ? (0.6 * M) / CAP : common));
-  const asc = (w, sz) => { ctx.font = "700 " + sz + "px N"; return ctx.measureText(w).actualBoundingBoxAscent; };
-  const avail = H - 2 * M, minGap = 60;
-  let tot = WORDS.reduce((a, w, i) => a + asc(w, sizes[i]), 0);
-  if (tot + minGap * last > avail) { const k = (avail - minGap * last) / tot; sizes = sizes.map((z) => z * k); tot *= k; }
-  const gap = (avail - tot) / last;
-  let y = M;
-  STACK = WORDS.map((w, i) => { const a = asc(w, sizes[i]); const base = y + a; y = base + gap; return { size: sizes[i], base, rule: base + gap / 2 }; });
+  // Assinatura final: o slogan inteiro em duas linhas do mesmo tamanho, a mais longa de margem a margem.
+  const words = D.slogan.split(" "); let cut = words.findIndex((w, i) => i > 0 && w.length <= 1); if (cut < 1) cut = Math.ceil(words.length / 2); // quebra antes do conectivo
+  const lines = [words.slice(0, cut).join(" "), words.slice(cut).join(" ")];
+  const size = Math.min(...lines.map(full));
+  const cap = size * CAP, lead = cap + size * 0.3; // folga para o acento do É
+  const base2 = H - M, base1 = base2 - lead;
+  STACK = { lines, size, base: [base1, base2], top: base1 - cap };
 }
 // Texto com a tinta alinhada: x = borda esquerda da tinta; yBase = linha de base.
 function text(t, size, x, yBase, col, scale = 1, cx = W / 2, cy = H / 2) {
@@ -442,17 +440,21 @@ function render(t) {
 
   if (t >= END) {
     const g = t - END;
-    // 4 linhas de 2 módulos + réguas, de 90 a 1260: linha i ocupa [top, top+270], régua a cada 300.
-    WORDS.forEach((w, i) => {
-      const kin = stepq(clamp((g - i * 0.1) / 0.3), 6), kout = stepq(clamp((g - 3.0 - i * 0.06) / 0.5), 6);
-      const dir = i % 2 ? 1 : -1;
-      const x = M + dir * (1 - kin) * W + dir * kout * W;
-      const L = STACK[i];
-      text(w, L.size, x, L.base, i === WORDS.length - 1 ? C.white : C.sage);
-      if (i < WORDS.length - 1) rule(L.rule, stepq(clamp((g - 0.4 - i * 0.08) / 0.4), 38) * (1 - kout), C.sage);
+    const e = stepq(clamp((g - 4.6) / 0.5), 5); // saída: plano verde desce faixa a faixa
+    // símbolo grande no espaço de cima (de 90 até 90 acima da régua), centrado
+    const ruleY = STACK.top - M / 2;
+    const room = ruleY - M - M / 2;
+    const sc = Math.min(room / 920, (W - 2 * M) / 880);
+    drawSymbol(W / 2, M + room / 2, sc, stepq(inout(clamp(g / 0.9)), 16), C.sage);
+    // régua de margem a margem e as duas linhas do slogan, alinhadas à esquerda
+    rule(ruleY, stepq(clamp((g - 0.6) / 0.5), 38), C.sage);
+    STACK.lines.forEach((l, i) => {
+      const k = stepq(out3(clamp((g - 0.9 - i * 0.15) / 0.35)), 4);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, STACK.base[i] - STACK.size * CAP - 40, W, STACK.size * CAP + 60); ctx.clip();
+      text(l, STACK.size, M, STACK.base[i] + (1 - k) * STACK.size * CAP * 1.2, i === 1 ? C.white : C.sage);
+      ctx.restore();
     });
-    const e = stepq(clamp((g - 4.9) / 0.4), 6);
-    drawSymbol(W / 2, H / 2, 0.78, stepq(inout(clamp((g - 3.3) / 0.8)), 16) * (1 - e), C.sage);
+    if (e > 0) { ctx.fillStyle = C.green; ctx.fillRect(0, 0, W, e * H); }
   }
 }
 document.fonts.load("700 100px N").then(prep);
