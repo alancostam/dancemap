@@ -1,7 +1,7 @@
 import type { DanceEvent } from "@/lib/types";
 
 /**
- * Mini tag de destaque, ao lado da data. Uso raro e editorial (campo `highlight`).
+ * Mini tag de destaque, logo acima da data. Uso raro e editorial (campo `highlight`).
  * Sobre o branco: bloco verde com texto branco. Sobre o verde: bloco branco com texto verde.
  */
 export function HighlightTag({ e, onGreen = false }: { e: DanceEvent; onGreen?: boolean }) {

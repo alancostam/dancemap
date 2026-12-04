@@ -80,9 +80,11 @@ function DateLine({ e }: { e: DanceEvent }) {
     <div className="relative flex items-end justify-between gap-3 border-b border-dotted border-black pb-3 pt-6">
       {/* Hover (desktop): a régua pontilhada vira linha cheia, da esquerda para a direita. */}
       <span aria-hidden="true" className="absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-black transition-transform duration-300 ease-out group-hover/card:scale-x-100 motion-reduce:transition-none" />
-      <p className="whitespace-nowrap text-5xl uppercase leading-[0.8] tracking-tight text-green">{day}</p>
-      <p className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-right text-xs uppercase tracking-wider">
+      <div className="flex flex-col items-start gap-2">
         <HighlightTag e={e} />
+        <p className="whitespace-nowrap text-5xl uppercase leading-[0.8] tracking-tight text-green">{day}</p>
+      </div>
+      <p className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-right text-xs uppercase tracking-wider">
         <span>{detail}</span>
         {genres && <span className="text-black/60">{genres}</span>}
         {e.is_demo && <DemoBadge />}
