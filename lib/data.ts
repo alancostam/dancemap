@@ -38,7 +38,7 @@ export function rankByScore(events: DanceEvent[], now: Date = new Date()): Dance
   return [...events].sort((a, b) => eventScore(b, now) - eventScore(a, now) || a.starts_at.localeCompare(b.starts_at));
 }
 
-/** Mini tags de destaque: curtas, para caber acima da data. */
+/** Mini tags de destaque: curtas, para caber numa linha acima do título. */
 export const HIGHLIGHT_MAX_LENGTH = 20;
 
 // Falha o build se algum evento violar o limite da descrição ou da mini tag.

@@ -14,24 +14,21 @@ import { EventPlace } from "./event-place";
 function Meta({ e, big = false }: { e: DanceEvent; big?: boolean }) {
   const { day, detail } = dateStamp(e);
   return (
-    <div className="flex flex-col items-start gap-3">
-      <HighlightTag e={e} onGreen />
-      <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sage">
-        <span
-          className={`${big ? "text-5xl" : "text-3xl"} uppercase leading-[0.85] tracking-tight`}
-        >
-          {day}
-        </span>
+    <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sage">
+      <span
+        className={`${big ? "text-5xl" : "text-3xl"} uppercase leading-[0.85] tracking-tight`}
+      >
+        {day}
+      </span>
+      <span className="text-xs font-medium uppercase tracking-wider">
+        {detail}
+      </span>
+      {genresLine(e) && (
         <span className="text-xs font-medium uppercase tracking-wider">
-          {detail}
+          {genresLine(e)}
         </span>
-        {genresLine(e) && (
-          <span className="text-xs font-medium uppercase tracking-wider">
-            {genresLine(e)}
-          </span>
-        )}
-      </p>
-    </div>
+      )}
+    </p>
   );
 }
 
@@ -102,6 +99,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
               </Link>
               <div className="flex flex-col gap-1.5 pt-3">
                 <Meta e={e} />
+                <HighlightTag e={e} onGreen />
                 <h3 className="text-2xl font-bold uppercase leading-[0.95] tracking-tight">
                   <Link href={eventPath(e.slug)} className="hover:underline">
                     {e.title}
@@ -128,6 +126,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
             </Link>
             <div className="flex flex-col justify-end gap-3">
               <Meta e={main} big />
+              <HighlightTag e={main} onGreen />
               <h3 className="text-5xl font-bold uppercase leading-[0.9] tracking-tight">
                 <Link href={eventPath(main.slug)} className="hover:underline">
                   {main.title}
@@ -152,6 +151,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
                 </Link>
                 <div className="flex flex-col justify-center gap-1.5">
                   <Meta e={e} />
+                  <HighlightTag e={e} onGreen />
                   <h3 className="text-xl font-bold uppercase leading-[0.95] tracking-tight xl:text-2xl">
                     <Link href={eventPath(e.slug)} className="hover:underline">
                       {e.title}

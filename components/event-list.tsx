@@ -30,10 +30,23 @@ export function EventList({
   return (
     <ul className="grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 md:gap-x-8 md:gap-y-16 xl:grid-cols-3">
       {events.map((e, i) => (
-        <li key={e.id} className="group/card flex flex-col" style={{ ["--i" as string]: i }}>
-          <Link href={eventPath(e.slug)} className="group flex flex-col" tabIndex={-1} aria-hidden="true">
+        <li
+          key={e.id}
+          className="group/card flex flex-col"
+          style={{ ["--i" as string]: i }}
+        >
+          <Link
+            href={eventPath(e.slug)}
+            className="group flex flex-col"
+            tabIndex={-1}
+            aria-hidden="true"
+          >
             {morph ? (
-              <ViewTransition name={`flyer-${e.slug}`} share="flyer" default="none">
+              <ViewTransition
+                name={`flyer-${e.slug}`}
+                share="flyer"
+                default="none"
+              >
                 <div>
                   <EventArt event={e} size="card" />
                 </div>
@@ -44,7 +57,14 @@ export function EventList({
           </Link>
           {/* Data como âncora: dia grande em verde, complemento pequeno (alinhada na fileira, artes 4:5). */}
           <DateLine e={e} />
-          <Title className="pt-4 text-2xl font-bold uppercase leading-[0.95] tracking-tight">
+          {e.highlight && (
+            <div className="pt-4">
+              <HighlightTag e={e} />
+            </div>
+          )}
+          <Title
+            className={`${e.highlight ? "pt-2.5" : "pt-4"} text-2xl font-bold uppercase leading-[0.95] tracking-tight`}
+          >
             <Link href={eventPath(e.slug)} className="hover:underline">
               {e.title}
             </Link>
@@ -52,7 +72,8 @@ export function EventList({
           {e.lineup.length > 0 && (
             <p className="pt-2 text-sm font-bold uppercase leading-snug tracking-wide text-sage">
               {e.lineup.slice(0, 3).join(", ")}
-              {e.lineup.length > 3 && ` ${copy.event.lineupMore(e.lineup.length - 3)}`}
+              {e.lineup.length > 3 &&
+                ` ${copy.event.lineupMore(e.lineup.length - 3)}`}
             </p>
           )}
           <div className="pt-2.5">
@@ -77,13 +98,15 @@ function DateLine({ e }: { e: DanceEvent }) {
   const { day, detail } = dateStamp(e);
   const genres = genresLine(e);
   return (
-    <div className={`relative flex items-end justify-between gap-3 border-b border-dotted border-black pb-3 ${e.highlight ? "pt-4" : "pt-6"}`}>
+    <div className="relative flex items-end justify-between gap-3 border-b border-dotted border-black pb-3 pt-6">
       {/* Hover (desktop): a régua pontilhada vira linha cheia, da esquerda para a direita. */}
-      <span aria-hidden="true" className="absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-black transition-transform duration-300 ease-out group-hover/card:scale-x-100 motion-reduce:transition-none" />
-      <div className="flex flex-col items-start gap-3">
-        <HighlightTag e={e} />
-        <p className="whitespace-nowrap text-5xl uppercase leading-[0.8] tracking-tight text-green">{day}</p>
-      </div>
+      <span
+        aria-hidden="true"
+        className="absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-black transition-transform duration-300 ease-out group-hover/card:scale-x-100 motion-reduce:transition-none"
+      />
+      <p className="whitespace-nowrap text-5xl uppercase leading-[0.8] tracking-tight text-green">
+        {day}
+      </p>
       <p className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 text-right text-xs uppercase tracking-wider">
         <span>{detail}</span>
         {genres && <span className="text-black/60">{genres}</span>}

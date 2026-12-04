@@ -88,31 +88,31 @@ export default async function EventPage(props: PageProps<"/evento/[slug]">) {
 
       <article className="mt-4 flex flex-col gap-8">
         <header className="flex flex-col gap-4">
-          <div className="flex flex-col items-start gap-4">
-            <HighlightTag e={e} />
-            <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
-              {/* Data como âncora, no mesmo padrão dos cards: dia grande em verde, complemento pequeno. */}
-              <p className="text-6xl uppercase leading-[0.8] tracking-tight text-green md:text-7xl">
-                {stamp.day}
-              </p>
-              <p className="pb-1 text-sm uppercase tracking-wider">
-                {stamp.detail}
-              </p>
-              <div className="flex flex-wrap items-center gap-2 pb-1">
-                {e.is_demo && <DemoBadge />}
-                <Suspense fallback={null}>
-                  <EventStatus
-                    startsAt={e.starts_at}
-                    endsAt={e.ends_at}
-                    timeTbd={e.time_tbd}
-                  />
-                </Suspense>
-              </div>
+          <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
+            {/* Data como âncora, no mesmo padrão dos cards: dia grande em verde, complemento pequeno. */}
+            <p className="text-6xl uppercase leading-[0.8] tracking-tight text-green md:text-7xl">
+              {stamp.day}
+            </p>
+            <p className="pb-1 text-sm uppercase tracking-wider">
+              {stamp.detail}
+            </p>
+            <div className="flex flex-wrap items-center gap-2 pb-1">
+              {e.is_demo && <DemoBadge />}
+              <Suspense fallback={null}>
+                <EventStatus
+                  startsAt={e.starts_at}
+                  endsAt={e.ends_at}
+                  timeTbd={e.time_tbd}
+                />
+              </Suspense>
             </div>
           </div>
-          <h1 className="max-w-5xl text-[clamp(2.25rem,10vw,5.5rem)] font-bold uppercase leading-[0.88] tracking-tight">
-            {e.title}
-          </h1>
+          <div className="flex flex-col items-start gap-3">
+            <HighlightTag e={e} />
+            <h1 className="max-w-5xl text-[clamp(2.25rem,10vw,5.5rem)] font-bold uppercase leading-[0.88] tracking-tight">
+              {e.title}
+            </h1>
+          </div>
           <Link
             href={cityPath(e.city.slug)}
             className="self-start hover:underline"
