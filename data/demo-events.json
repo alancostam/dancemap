@@ -1058,9 +1058,10 @@
         "Melka b2b Luc1v4l",
         "Mahen b2b Zanisk"
       ],
-      "ticket_url": null,
+      "ticket_url": "https://shotgun.live/pt-br/events/hotbox-3-anos",
+      "ticket_platform": "Shotgun",
       "image_url": "/eventos/hotbox-3-anos-a-tela-sao-paulo-2026-12-05.webp",
-      "source": "Post oficial de @hotbox.mp3 no Instagram (18/11/2026)",
+      "source": "Post oficial de @hotbox.mp3 no Instagram (18/11/2026); link de ingresso: Shotgun, informado pelo usuário (05/12/2026)",
       "stars": 2,
       "city": {
         "slug": "sao-paulo",
