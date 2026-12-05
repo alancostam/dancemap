@@ -1042,6 +1042,65 @@
       "stars": 5,
       "highlight": "Hyped",
       "featured": 3
+    },
+    {
+      "id": "evt-0016",
+      "slug": "hotbox-3-anos-a-tela-sao-paulo-2026-12-05",
+      "title": "Hotbox 3 Anos",
+      "description": "A Hotbox, festa e coletivo paulistano, comemora três anos com uma noite no A Tela, no centro histórico de São Paulo. O line-up reúne Tuxe, Due e dois back-to-backs: Melka com Luc1v4l e Mahen com Zanisk. A pista vai das 22h às 5h. Segundo a organização, os ingressos estão à venda com lotes promocionais.",
+      "starts_at": "2026-12-06T01:00:00Z",
+      "ends_at": "2026-12-06T08:00:00Z",
+      "genres": [],
+      "lineup": [
+        "Tuxe",
+        "Due",
+        "Melka b2b Luc1v4l",
+        "Mahen b2b Zanisk"
+      ],
+      "ticket_url": null,
+      "image_url": "/eventos/hotbox-3-anos-a-tela-sao-paulo-2026-12-05.webp",
+      "source": "Post oficial de @hotbox.mp3 no Instagram (18/11/2026)",
+      "stars": 2,
+      "city": {
+        "slug": "sao-paulo",
+        "name": "São Paulo",
+        "uf": "SP"
+      },
+      "venue": {
+        "name": "A Tela",
+        "address": "R. Líbero Badaró, 137 – Centro Histórico",
+        "lat": -23.5482356,
+        "lng": -46.6373451,
+        "geo_precision": "exact"
+      },
+      "organizers": [
+        {
+          "slug": "hotbox",
+          "name": "Hotbox",
+          "links": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/hotbox.mp3/"
+            }
+          ]
+        },
+        {
+          "slug": "a-tela",
+          "name": "A Tela",
+          "links": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/a.tela_/"
+            }
+          ]
+        }
+      ],
+      "is_free": false,
+      "price_min": null,
+      "currency": "BRL",
+      "offers": [],
+      "status": "published",
+      "is_demo": false
     }
   ]
 }
