@@ -149,9 +149,8 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
                 key={e.id}
                 className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-t border-dotted border-white/50 pt-4 first:border-t-0 first:pt-0 xl:grid-cols-[7.5rem_minmax(0,1fr)]"
               >
-                <Link href={eventPath(e.slug)} tabIndex={-1} aria-hidden="true" className="relative block self-start">
+                <Link href={eventPath(e.slug)} tabIndex={-1} aria-hidden="true" className="block self-start">
                   <EventArt event={e} size="card" bare />
-                  <HighlightTag e={e} onGreen size="sm" />
                 </Link>
                 <div className="flex flex-col justify-start gap-1.5">
                   <Meta e={e} />
@@ -162,6 +161,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
                   </h3>
                   <EventPlace event={e} tone="dark" />
                   <OrganizerLine organizers={e.organizers} venue={e.venue.name} tone="light" />
+                  <HighlightTag e={e} onGreen inline className="mt-1.5" />
                   {e.is_demo && <DemoBadge className="self-start bg-white" />}
                 </div>
               </article>

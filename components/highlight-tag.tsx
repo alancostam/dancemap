@@ -10,12 +10,15 @@ export function HighlightTag({
   e,
   onGreen = false,
   size = "md",
+  inline = false,
   className = "",
 }: {
   e: DanceEvent;
   onGreen?: boolean;
-  /** "sm" só nas miniaturas da coluna de destaques. */
+  /** "sm": versão menor (hoje sem uso). */
   size?: "md" | "sm";
+  /** Fora do flyer, no fluxo do texto (abaixo do organizador nas miniaturas de Nossas Escolhas). */
+  inline?: boolean;
   className?: string;
 }) {
   if (!e.highlight) return null;
@@ -33,7 +36,7 @@ export function HighlightTag({
   const px = { sm: "h-[5px] w-[5px]", md: "h-[6px] w-[6px]", lg: "h-[7px] w-[7px]" }[tier];
   return (
     <span
-      className={`hl-tag pointer-events-none absolute left-0 top-0 z-[1] inline-flex items-center whitespace-nowrap font-bold uppercase leading-none tracking-wider ${box} ${
+      className={`hl-tag pointer-events-none ${inline ? "self-start" : "absolute left-0 top-0 z-[1]"} inline-flex items-center whitespace-nowrap font-bold uppercase leading-none tracking-wider ${box} ${
         onGreen ? "bg-white text-green" : "bg-green text-sage"
       } ${className}`}
     >
