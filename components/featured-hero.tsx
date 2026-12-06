@@ -161,7 +161,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
                   </h3>
                   <EventPlace event={e} tone="dark" />
                   <OrganizerLine organizers={e.organizers} venue={e.venue.name} tone="light" />
-                  <HighlightTag e={e} onGreen inline className="mt-1.5" />
+                  <HighlightTag e={e} onGreen inline className="mt-auto" />
                   {e.is_demo && <DemoBadge className="self-start bg-white" />}
                 </div>
               </article>
