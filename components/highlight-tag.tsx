@@ -1,8 +1,10 @@
 import type { DanceEvent } from "@/lib/types";
 
 /**
- * Mini tag de destaque, logo acima do título. Uso raro e editorial (campo `highlight`).
- * Sobre o branco: bloco verde com texto sálvia. Sobre o verde: bloco branco com texto verde.
+ * Mini tag de destaque, colada no canto superior esquerdo do flyer (não empurra o título,
+ * que fica alinhado com os dos outros cards). Uso raro e editorial (campo `highlight`).
+ * Bloco verde com texto sálvia; nos destaques sobre o verde, bloco branco com texto verde.
+ * O pai precisa ser `relative`.
  */
 export function HighlightTag({
   e,
@@ -21,7 +23,7 @@ export function HighlightTag({
     : "pb-[3px] pl-[6px] pr-[5.5px] pt-[5px] text-[9px] font-bold uppercase tracking-wider";
   return (
     <span
-      className={`inline-flex shrink-0 items-center self-start whitespace-nowrap leading-none ${size} ${
+      className={`pointer-events-none absolute left-0 top-0 z-[1] inline-flex items-center whitespace-nowrap leading-none ${size} ${
         onGreen ? "bg-white text-green" : "bg-green text-sage"
       } ${className}`}
     >

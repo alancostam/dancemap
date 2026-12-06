@@ -38,7 +38,7 @@ export function EventList({
         >
           <Link
             href={eventPath(e.slug)}
-            className="group flex flex-col"
+            className="group relative flex flex-col"
             tabIndex={-1}
             aria-hidden="true"
           >
@@ -55,16 +55,12 @@ export function EventList({
             ) : (
               <EventArt event={e} size="card" />
             )}
+            <HighlightTag e={e} />
           </Link>
           {/* Data como âncora: dia grande em verde, complemento pequeno (alinhada na fileira, artes 3:4). */}
           <DateLine e={e} />
-          {e.highlight && (
-            <div className="pt-5">
-              <HighlightTag e={e} />
-            </div>
-          )}
           <Title
-            className={`${e.highlight ? "pt-2" : "pt-4"} text-2xl font-bold uppercase leading-[0.95] tracking-tight`}
+            className={`pt-4 text-2xl font-bold uppercase leading-[0.95] tracking-tight`}
           >
             <Link href={eventPath(e.slug)} className="hover:underline">
               {e.title}

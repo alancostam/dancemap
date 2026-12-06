@@ -95,12 +95,12 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
               key={e.id}
               className="relative w-[82%] shrink-0 snap-start sm:w-[45%]"
             >
-              <Link href={eventPath(e.slug)} tabIndex={-1} aria-hidden="true">
+              <Link href={eventPath(e.slug)} tabIndex={-1} aria-hidden="true" className="relative block">
                 <EventArt event={e} size="card" bare />
+                <HighlightTag e={e} onGreen />
               </Link>
               <div className="flex flex-col gap-1.5 pt-3">
                 <Meta e={e} />
-                <HighlightTag e={e} onGreen className="mb-1.5 mt-2.5" />
                 <h3 className="text-2xl font-bold uppercase leading-[0.95] tracking-tight">
                   <Link href={eventPath(e.slug)} className="hover:underline">
                     {e.title}
@@ -123,12 +123,12 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
         {/* Desktop: destaque principal + dois menores */}
         <div className="hidden gap-6 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <article className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6">
-            <Link href={eventPath(main.slug)} tabIndex={-1} aria-hidden="true">
+            <Link href={eventPath(main.slug)} tabIndex={-1} aria-hidden="true" className="relative block">
               <EventArt event={main} size="card" priority bare />
+              <HighlightTag e={main} onGreen />
             </Link>
             <div className="flex flex-col justify-end gap-3">
               <Meta e={main} big />
-              <HighlightTag e={main} onGreen className="mb-1 mt-2" />
               <h3 className="text-5xl font-bold uppercase leading-[0.9] tracking-tight">
                 <Link href={eventPath(main.slug)} className="hover:underline">
                   {main.title}
@@ -149,12 +149,12 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
                 key={e.id}
                 className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-t border-dotted border-white/50 pt-4 first:border-t-0 first:pt-0 xl:grid-cols-[7.5rem_minmax(0,1fr)]"
               >
-                <Link href={eventPath(e.slug)} tabIndex={-1} aria-hidden="true">
+                <Link href={eventPath(e.slug)} tabIndex={-1} aria-hidden="true" className="relative block self-start">
                   <EventArt event={e} size="card" bare />
+                  <HighlightTag e={e} onGreen />
                 </Link>
                 <div className="flex flex-col justify-start gap-1.5">
                   <Meta e={e} />
-                  <HighlightTag e={e} onGreen className="mb-1.5 mt-2.5" />
                   <h3 className="text-xl font-bold uppercase leading-[0.95] tracking-tight xl:text-2xl">
                     <Link href={eventPath(e.slug)} className="hover:underline">
                       {e.title}
