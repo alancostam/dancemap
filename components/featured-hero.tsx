@@ -151,7 +151,7 @@ export function FeaturedHero({ events }: { events: DanceEvent[] }) {
               >
                 <Link href={eventPath(e.slug)} tabIndex={-1} aria-hidden="true" className="relative block self-start">
                   <EventArt event={e} size="card" bare />
-                  <HighlightTag e={e} onGreen />
+                  <HighlightTag e={e} onGreen size="sm" />
                 </Link>
                 <div className="flex flex-col justify-start gap-1.5">
                   <Meta e={e} />

@@ -158,3 +158,12 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   .org-seal-px, .org-seal-name { transition: none !important; }
 }
+
+/* Tag de destaque: entra revelada em degraus (da esquerda para a direita) e o módulo de pixel pisca. */
+@keyframes hl-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes hl-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+.hl-tag { animation: hl-reveal 420ms steps(5, end) 250ms both; }
+.hl-tag-px { animation: hl-blink 1.4s steps(1, end) 700ms infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hl-tag, .hl-tag-px { animation: none; }
+}

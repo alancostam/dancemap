@@ -9,24 +9,34 @@ import type { DanceEvent } from "@/lib/types";
 export function HighlightTag({
   e,
   onGreen = false,
+  size = "md",
   className = "",
 }: {
   e: DanceEvent;
   onGreen?: boolean;
+  /** "sm" só nas miniaturas da coluna de destaques. */
+  size?: "md" | "sm";
   className?: string;
 }) {
   if (!e.highlight) return null;
-  // Tag só de emoji (ex.: "👀"): emoji maior, mesma altura do box com texto (17px).
+  // Tag só de emoji (ex.: "👀"): emoji maior, mesma altura do box com texto.
   const emojiOnly = !/[\p{L}\p{N}]/u.test(e.highlight);
-  const size = emojiOnly
-    ? "h-[17px] px-[4px] text-[11px]"
-    : "pb-[3px] pl-[6px] pr-[5.5px] pt-[5px] text-[9px] font-bold uppercase tracking-wider";
+  const box = emojiOnly
+    ? size === "sm"
+      ? "h-[19px] px-[5px] text-[12px]"
+      : "h-[26px] px-[7px] text-[16px]"
+    : size === "sm"
+      ? "gap-[5px] pb-[4px] pl-[6px] pr-[7px] pt-[5px] text-[9px]"
+      : "gap-[7px] pb-[6px] pl-[8px] pr-[10px] pt-[7px] text-[11px]";
+  const px = size === "sm" ? "h-[5px] w-[5px]" : "h-[6px] w-[6px]";
   return (
     <span
-      className={`pointer-events-none absolute left-0 top-0 z-[1] inline-flex items-center whitespace-nowrap leading-none ${size} ${
+      className={`hl-tag pointer-events-none absolute left-0 top-0 z-[1] inline-flex items-center whitespace-nowrap font-bold uppercase leading-none tracking-wider ${box} ${
         onGreen ? "bg-white text-green" : "bg-green text-sage"
       } ${className}`}
     >
+      {/* Módulo de pixel que pisca em degrau: o sinal de "destaque", sem brilho. */}
+      {!emojiOnly && <span aria-hidden="true" className={`hl-tag-px shrink-0 bg-current ${px}`} />}
       {e.highlight}
     </span>
   );
