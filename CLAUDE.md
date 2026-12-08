@@ -30,6 +30,7 @@ Quando o usuário enviar print, post ou arte de um evento, cadastrar o evento co
 - `is_demo: false` e `source` com a origem e a data da publicação.
 - Completar o que o material não traz pesquisando na web (site oficial, página de venda, Resident Advisor, imprensa): horários, local e endereço, preço, line-up, gêneros, classificação etária e link oficial de ingresso. Usar só informação de fonte confiável e consistente; dados conflitantes entre fontes (ex.: preços de lotes diferentes) ficam de fora. Registrar as fontes em `source`.
 - Grafias oficiais de nomes de terceiros (sempre assim, inclusive em títulos e no Monday): **D-EDGE** (D-EDGE Rio, D-EDGE SP).
+- Padrões de título por casa (no site e no nome do item no Monday): **Greenvalley** → "Greenvalley com <headliner>" (ex.: "Greenvalley com Miss Monique"); nome de noite ou tema do flyer (ex.: "The Green Effect") vai só na descrição.
 - O que não for encontrado fica `null`/vazio e simplesmente não aparece na interface: nunca escrever "não informado", "não divulgado" ou "a confirmar".
 
 ### Quadro no Monday
