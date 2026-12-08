@@ -1165,6 +1165,72 @@
       "is_demo": false,
       "stars": 4,
       "highlight": "Curadoria 👌🏼"
+    },
+    {
+      "id": "evt-0018",
+      "slug": "miss-monique-the-green-effect-greenvalley-camboriu-2026-12-28",
+      "title": "Miss Monique: The Green Effect",
+      "description": "Miss Monique abre a temporada Greenvalley Summer 26/27 com a noite The Green Effect, sua primeira apresentação no Greenvalley, em Camboriú. DJ e produtora ucraniana, ela ficou conhecida pelos sets de progressive house e melodic techno do programa Siyaj e hoje circula pelos principais clubes e festivais do gênero. A noite tem ainda Victor Ruiz, nome brasileiro do techno com carreira internacional, além de Tao Andra e Luch. A temporada do clube segue com 11 datas até o Carnaval. Entrada para maiores de 18 anos.",
+      "starts_at": "2026-12-29T01:00:00Z",
+      "ends_at": "2026-12-29T09:00:00Z",
+      "end_tbd": true,
+      "time_tbd": false,
+      "min_age": 18,
+      "city": {
+        "slug": "camboriu",
+        "name": "Camboriú",
+        "uf": "SC"
+      },
+      "venue": {
+        "name": "Greenvalley",
+        "address": "R. Antônio Lopes Gonçalves Bastos, 1083 – Rio Pequeno",
+        "lat": -27.0368887,
+        "lng": -48.6264002,
+        "geo_precision": "exact"
+      },
+      "genres": [
+        {
+          "slug": "progressive-house",
+          "name": "Progressive House"
+        },
+        {
+          "slug": "techno",
+          "name": "Techno"
+        }
+      ],
+      "lineup": [
+        "Miss Monique",
+        "Victor Ruiz",
+        "Tao Andra",
+        "Luch"
+      ],
+      "organizers": [
+        {
+          "slug": "greenvalley",
+          "name": "Greenvalley",
+          "links": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/greenvalleybr/"
+            },
+            {
+              "label": "Site",
+              "url": "https://www.greenvalleybr.com/"
+            }
+          ]
+        }
+      ],
+      "is_free": false,
+      "price_min": null,
+      "currency": "BRL",
+      "ticket_url": "https://www.greenvalleybr.com/",
+      "ticket_platform": "Site oficial",
+      "image_url": "/eventos/miss-monique-the-green-effect-greenvalley-camboriu-2026-12-28.webp",
+      "offers": [],
+      "source": "Monday (print do post oficial de @greenvalleybr no Instagram, 07/12/2026); line-up e classificação: programação da temporada publicada por DJ SOUND e NSC Total; endereço: Songkick/Bandsintown e OpenStreetMap",
+      "status": "published",
+      "is_demo": false,
+      "stars": 4
     }
   ]
 }
