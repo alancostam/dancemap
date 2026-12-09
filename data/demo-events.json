@@ -1105,68 +1105,6 @@
       "is_demo": false
     },
     {
-      "id": "evt-0017",
-      "slug": "troop-apresenta-origens-florianopolis-2026-12-19",
-      "title": "TROOP apresenta Origens",
-      "description": "Origens é a temporada de verão da Troop Project, produtora de Florianópolis que faz festas de house music desde 2013, com três datas em formatos e lugares diferentes. Em 19 de dezembro, \"Descobertas\" vai do dia à noite na Fazenda Alca, no Campeche, com JUS-ED, de Berlim, à frente de Young C, Caetano e Marc-Lo. Na virada de 31 de dezembro, o Réveillon TROOP 26/27, oitava edição da festa de Ano-Novo da produtora, ocupa o mesmo espaço com open bar e o americano Daniel Bell, nome histórico do house de Detroit, ao lado de Aninha, Caetano, Edu & She, Eduard e Ney Faustini. A temporada fecha em 16 de janeiro com uma edição em barco.",
-      "starts_at": "2026-12-19T19:00:00Z",
-      "ends_at": "2027-01-17T02:59:00Z",
-      "schedule_note": "19/12, Descobertas: a partir das 16h, na Fazenda Alca (Rod. Aparício Ramos Cordeiro, 2750 – Campeche). 31/12, Réveillon 26/27: 21h às 7h, na Fazenda Alca, open bar. 16/01: edição Boat.",
-      "city": {
-        "slug": "florianopolis",
-        "name": "Florianópolis",
-        "uf": "SC"
-      },
-      "venue": {
-        "name": null,
-        "address": null,
-        "lat": -27.5954,
-        "lng": -48.548,
-        "geo_precision": "approximate"
-      },
-      "genres": [
-        {
-          "slug": "house",
-          "name": "House"
-        }
-      ],
-      "lineup": [
-        "Daniel Bell",
-        "JUS-ED",
-        "Aninha",
-        "Caetano",
-        "Edu & She",
-        "Eduard",
-        "Ney Faustini",
-        "Young C",
-        "Marc-Lo"
-      ],
-      "organizers": [
-        {
-          "slug": "troop-project",
-          "name": "Troop Project",
-          "links": [
-            {
-              "label": "Instagram",
-              "url": "https://www.instagram.com/troopproject/"
-            }
-          ]
-        }
-      ],
-      "is_free": false,
-      "price_min": null,
-      "currency": "BRL",
-      "ticket_url": "https://www.sympla.com.br/produtor/troopproject",
-      "ticket_platform": "Sympla",
-      "image_url": "/eventos/troop-apresenta-origens-florianopolis-2026-12-19.webp",
-      "offers": [],
-      "source": "Post oficial de @troopproject no Instagram (05/11/2026); horários e local das datas de dezembro: listagens da Sympla replicadas em Ingresso Link e Fervolia (06/12/2026); link de ingresso informado pelo usuário",
-      "status": "published",
-      "is_demo": false,
-      "stars": 4,
-      "highlight": "Curadoria 👌🏼"
-    },
-    {
       "id": "evt-0018",
       "slug": "miss-monique-the-green-effect-greenvalley-camboriu-2026-12-28",
       "title": "Greenvalley com Miss Monique",
