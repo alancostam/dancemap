@@ -511,7 +511,7 @@ boot((t) => { if (!SIZES.length) prep(); render(t); }, SECONDS);
 
 /** 4 · Grafismos (módulos, cobras em degrau, barra de carregamento) → COMING SOON. */
 const M4 = String.raw`
-const SECONDS = 9.8;
+const SECONDS = 8.8;
 const M = 90, ROW = 270, GC = W / M, GR = H / M;
 const r = rng(44);
 function rule(y, k, col, d = 12) { const n = Math.round((W - 2 * M + d) / (2 * d)); const m = Math.round(k * n); ctx.fillStyle = col; for (let i = 0; i < m; i++) ctx.fillRect(M + i * 2 * d, y - d / 2, d, d); }
@@ -623,14 +623,14 @@ function render(t) {
   if (t < T_S) { slam("COMING", t - T_C, C.sage, C.green, C.sage, 0, 0); return; }
   if (t < T_END) { slam("SOON", t - T_S, C.black, C.white, C.sage, 1, 1); return; }
 
-  // Assinatura: símbolo no alto, régua e COMING / SOON de margem a margem, alinhados à base.
+  // Fecho: COMING / SOON de margem a margem, centrados na tela, com a régua acima (sem a logo).
   const g = t - T_END;
   const cap = SIZE * CAP, lead = cap + SIZE * 0.22;
-  const base2 = H - M, base1 = base2 - lead, top = base1 - cap;
-  const ruleY = top - M / 2, room = ruleY - M - M / 2;
-  const sc = Math.min(room / 920, (W - 2 * M) / 880) * 0.82;
+  const block = lead + cap;
+  const top = Math.round((H - block) / 2 / M) * M; // alinhado à grade de 90
+  const base1 = top + cap, base2 = base1 + lead;
+  const ruleY = top - M / 2;
   const e = stepq(clamp((g - (SECONDS - T_END - 0.5)) / 0.5), 5); // saída em faixas, para o loop
-  drawSymbol(W / 2, M + room / 2, sc, stepq(inout(clamp(g / 0.9)), 16), C.sage);
   rule(ruleY, stepq(clamp((g - 0.5) / 0.5), 38), C.sage);
   ["COMING", "SOON"].forEach((l, i) => {
     const k = stepq(out3(clamp((g - 0.2 - i * 0.15) / 0.35)), 4);
