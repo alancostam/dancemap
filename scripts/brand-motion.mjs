@@ -23,7 +23,7 @@ const opt = (name, def) => {
   const i = args.indexOf(`--${name}`);
   return i >= 0 ? args[i + 1] : def;
 };
-if (!["1", "2", "3"].includes(n)) {
+if (!["1", "2", "3", "4"].includes(n)) {
   console.error("Uso: node scripts/brand-motion.mjs <n> [--base URL] [--out arquivo.mp4] [--fps 30]");
   process.exit(1);
 }

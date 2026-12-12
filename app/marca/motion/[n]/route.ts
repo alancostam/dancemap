@@ -21,7 +21,7 @@ const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZa";
 
 export async function GET(_req: Request, ctx: RouteContext<"/marca/motion/[n]">) {
   const { n } = await ctx.params;
-  if (!["1", "2", "3"].includes(n)) return new Response("Não encontrado", { status: 404 });
+  if (!["1", "2", "3", "4"].includes(n)) return new Response("Não encontrado", { status: 404 });
   await connection();
 
   const events = (await getEvents({})).filter((e) => !e.is_demo);
@@ -66,7 +66,7 @@ const W = ${W}, H = ${H};
 const D = ${JSON.stringify(data)};
 const C = ${JSON.stringify(BRAND)};
 ${COMMON}
-${n === "1" ? M1 : n === "2" ? M2 : M3}
+${n === "1" ? M1 : n === "2" ? M2 : n === "3" ? M3 : M4}
 </script></body></html>`;
 
   return new Response(html, {
@@ -507,4 +507,145 @@ function render(t) {
 }
 document.fonts.load("700 100px N").then(prep);
 boot((t) => { if (!SIZES.length) prep(); render(t); }, SECONDS);
+`;
+
+/** 4 · Grafismos (módulos, cobras em degrau, barra de carregamento) → COMING SOON. */
+const M4 = String.raw`
+const SECONDS = 9.8;
+const M = 90, ROW = 270, GC = W / M, GR = H / M;
+const r = rng(44);
+function rule(y, k, col, d = 12) { const n = Math.round((W - 2 * M + d) / (2 * d)); const m = Math.round(k * n); ctx.fillStyle = col; for (let i = 0; i < m; i++) ctx.fillRect(M + i * 2 * d, y - d / 2, d, d); }
+function ink(text, size) {
+  ctx.font = "700 " + size + "px N"; ctx.letterSpacing = "-" + (size * 0.03).toFixed(1) + "px";
+  const m = ctx.measureText(text);
+  return { l: m.actualBoundingBoxLeft, w: m.actualBoundingBoxLeft + m.actualBoundingBoxRight };
+}
+function text(t, size, x, yBase, col, scale = 1, cx = W / 2, cy = H / 2) {
+  const m = ink(t, size);
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(scale, scale); ctx.translate(-cx, -cy);
+  ctx.fillStyle = col; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+  ctx.fillText(t, x + m.l, yBase);
+  ctx.restore();
+}
+let CAP = 0.72, SIZE = 0;
+function prep() {
+  ctx.font = "700 100px N"; CAP = ctx.measureText("H").actualBoundingBoxAscent / 100;
+  SIZE = Math.min(...["COMING", "SOON"].map((w) => (100 * (W - 2 * M)) / ink(w, 100).w));
+}
+const WORD_SIZE = (w) => (100 * (W - 2 * M)) / ink(w, 100).w;
+
+// Abertura: campo de módulos e cobras em degrau (como o traço do símbolo).
+function snakePath(x, y, a, b, n) { const pts = []; for (let i = 0; i < n; i++) { pts.push([x, y]); if (i % 3 === 2) { x += b[0]; y += b[1]; } else { x += a[0]; y += a[1]; } } return pts; }
+const SNAKES = [
+  { pts: snakePath(-1, 2, [1, 0], [0, 1], 40), head: C.white, body: C.sage, t0: 0.1 },
+  { pts: snakePath(GC, 12, [-1, 0], [0, -1], 40), head: C.sage, body: C.black, t0: 0.3 },
+  { pts: snakePath(8, -1, [0, 1], [-1, 0], 40), head: C.white, body: C.black, t0: 0.5 },
+];
+const SPEED = 0.06, LEN = 5;
+const FIELD = Array.from({ length: 40 }, () => ({ x: Math.floor(r() * GC), y: Math.floor(r() * GR), k: r() < 0.6 ? 0 : 1, d: r(), h: r() }));
+const BAR_Y = 7 * M; // faixa do meio da grade (linha 7 de 15)
+const T_BAR = 2.0, STEP = 0.13, CELLS = 10, T_OPEN = T_BAR + CELLS * STEP + 0.25;
+const T_C = T_OPEN + 0.5, T_S = T_C + 0.85, T_END = T_S + 0.85;
+const SHARDS = [0, 1].map(() => Array.from({ length: 14 }, () => ({ a: r() * Math.PI * 2, d: 6 + Math.floor(r() * 10), s: 30 * (1 + Math.floor(r() * 3)) })));
+
+function intro(t) {
+  const fade = t > T_BAR ? clamp(1 - (t - T_BAR) / 0.6) : 1;
+  for (const c of FIELD) {
+    if (t < 0.05 + c.d * 0.5) continue;
+    if (fade < 1 && c.d > fade) continue; // o campo some em degraus quando a barra começa
+    const ph = Math.floor((t + c.d * 3) / 0.24) % 4;
+    const k = ph === 3 ? 1 - c.k : c.k;
+    let dx = 0; if (c.h > 0.75 && Math.floor((t + c.d) / 0.36) % 2) dx = c.h > 0.88 ? 1 : -1;
+    ctx.fillStyle = k ? "rgba(0,0,0,0.34)" : "rgba(0,0,0,0.16)";
+    ctx.fillRect((c.x + dx) * M, c.y * M, M, M);
+  }
+  const occ = new Map();
+  for (const sn of SNAKES) {
+    if (t < sn.t0) continue;
+    const head = Math.floor((t - sn.t0) / SPEED);
+    for (let i = LEN - 1; i >= 0; i--) {
+      const idx = head - i; if (idx < 0 || idx >= sn.pts.length) continue;
+      const [x, y] = sn.pts[idx]; const key = x + "," + y;
+      occ.set(key, (occ.get(key) || 0) + 1);
+      ctx.fillStyle = i === 0 ? sn.head : sn.body;
+      ctx.fillRect(x * M, y * M, M, M);
+    }
+  }
+  for (const [key, n] of occ) if (n > 1 && Math.floor(t / 0.06) % 2) { const [x, y] = key.split(",").map(Number); ctx.fillStyle = C.white; ctx.fillRect(x * M, y * M, M, M); }
+}
+
+// Barra de carregamento: 10 módulos de margem a margem, enchendo em degraus, com o cursor branco piscando.
+function bar(t) {
+  const n = Math.min(CELLS, Math.floor((t - T_BAR) / STEP));
+  dots(M, BAR_Y + M / 2 - 6, W - M, 12, 12, "rgba(0,0,0,0.34)");
+  ctx.fillStyle = C.sage;
+  for (let i = 0; i < n; i++) ctx.fillRect(M + i * M, BAR_Y, M * 1.02, M);
+  if (n < CELLS && Math.floor(t / 0.1) % 2) { ctx.fillStyle = C.white; ctx.fillRect(M + n * M, BAR_Y, M, M); }
+}
+
+function slam(word, f, bg, fg, prev, from, idx) {
+  ctx.fillStyle = prev; ctx.fillRect(0, 0, W, H);
+  const rows = Math.round(stepq(clamp(f / 0.2), 5) * 5);
+  ctx.fillStyle = bg;
+  if (from) ctx.fillRect(0, 0, W, rows * ROW); else ctx.fillRect(0, H - rows * ROW, W, rows * ROW);
+  if (bg !== C.black) drawSymbol(W / 2, H / 2, ROW / (110 * 1.0408), stepq(clamp(f / 0.45), 10), C.black, 0.1);
+  const size = WORD_SIZE(word), cap = size * CAP;
+  const ks = clamp((f - 0.05) / 0.5);
+  if (ks > 0 && ks < 1) {
+    const st = Math.round(stepq(ks, 5) * 5);
+    ctx.fillStyle = fg;
+    for (const s of SHARDS[idx]) {
+      const d = st * s.d * 12;
+      const x = Math.round((W / 2 + Math.cos(s.a) * d) / 30) * 30, y = Math.round((H / 2 + Math.sin(s.a) * d) / 30) * 30;
+      if (Math.abs(y - H / 2) < cap / 2 + 45 + s.s / 2) continue;
+      ctx.fillRect(x - s.s / 2, y - s.s / 2, s.s, s.s);
+    }
+  }
+  const punch = [1.3, 1.1, 1][Math.min(2, Math.floor(f / 0.06))];
+  text(word, size, M, H / 2 + cap / 2, fg, punch);
+}
+
+function render(t) {
+  ctx.fillStyle = C.green; ctx.fillRect(0, 0, W, H);
+  if (t < T_OPEN) {
+    intro(t);
+    if (t >= T_BAR) bar(t);
+    return;
+  }
+  if (t < T_C) {
+    // a barra cheia abre em faixas até virar o plano sálvia
+    const k = stepq(clamp((t - T_OPEN) / 0.4), 4);
+    const h = M + k * (H - M);
+    ctx.fillStyle = C.sage; ctx.fillRect(0, BAR_Y + M / 2 - h / 2, W, h);
+    if (k < 1) { ctx.fillStyle = C.green; ctx.fillRect(0, BAR_Y + M / 2 - h / 2, M * (1 - k), h); ctx.fillRect(W - M * (1 - k), BAR_Y + M / 2 - h / 2, M * (1 - k), h); }
+    return;
+  }
+  if (t < T_S) { slam("COMING", t - T_C, C.sage, C.green, C.sage, 0, 0); return; }
+  if (t < T_END) { slam("SOON", t - T_S, C.black, C.white, C.sage, 1, 1); return; }
+
+  // Assinatura: símbolo no alto, régua e COMING / SOON de margem a margem, alinhados à base.
+  const g = t - T_END;
+  const cap = SIZE * CAP, lead = cap + SIZE * 0.22;
+  const base2 = H - M, base1 = base2 - lead, top = base1 - cap;
+  const ruleY = top - M / 2, room = ruleY - M - M / 2;
+  const sc = Math.min(room / 920, (W - 2 * M) / 880) * 0.82;
+  const e = stepq(clamp((g - (SECONDS - T_END - 0.5)) / 0.5), 5); // saída em faixas, para o loop
+  drawSymbol(W / 2, M + room / 2, sc, stepq(inout(clamp(g / 0.9)), 16), C.sage);
+  rule(ruleY, stepq(clamp((g - 0.5) / 0.5), 38), C.sage);
+  ["COMING", "SOON"].forEach((l, i) => {
+    const k = stepq(out3(clamp((g - 0.2 - i * 0.15) / 0.35)), 4);
+    const b = [base1, base2][i];
+    ctx.save(); ctx.beginPath(); ctx.rect(0, b - cap - 40, W, cap + 60); ctx.clip();
+    text(l, SIZE, M, b + (1 - k) * cap * 1.2, i === 1 ? C.white : C.sage);
+    ctx.restore();
+  });
+  // cursor de carregamento piscando ao lado de SOON: ainda não chegou
+  if (g > 0.8) {
+    const w = ink("SOON", SIZE).w;
+    if (Math.floor(g / 0.45) % 2 === 0 && M + w + 30 + cap * 0.32 <= W - M + 1) { ctx.fillStyle = C.sage; ctx.fillRect(M + w + 30, base2 - cap * 0.32, cap * 0.32, cap * 0.32); }
+  }
+  if (e > 0) { ctx.fillStyle = C.green; ctx.fillRect(0, 0, W, e * H); }
+}
+document.fonts.load("700 100px N").then(prep);
+boot((t) => { if (!SIZE) prep(); render(t); }, SECONDS);
 `;
